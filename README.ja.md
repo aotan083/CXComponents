@@ -16,7 +16,21 @@
  [対話型AIドキュメント] (https://notebook.google.com/notebook/56c78d45-c7c5-4f17-9a81-c83314215247)
 
 
-## 部品
+## 第1章　CX Components の概要
+
+各章は、部品を用途ごとに分けて説明します。詳しい使い方は、各部品の取扱説明書（Usage）を見て下さい。
+
+| 章 | 中身 | 部品 |
+|---|---|---|
+| 第2章 | ファイル操作・検索 | TCTreeView、TCListView、TCAddressBar、TCSearchBox、TCFindFile、TCGrepFile |
+| 第3章 | 画像 | TCImage、TCImageList、TCCapture |
+| 第4章 | エディタ・ファイルツリー・ブックマーク | TCSynEdit、TCsEditor、TCMonacoEditor、TCFileTree、TCBookmark、TCPreview |
+| 第5章 | ブラウザ | TCTabBrowser |
+| 第6章 | AI・コマンド実行 | TCcmd、TCaiClient |
+| 第7章 | レイアウト・分割 | TCSideBar、TCExpandPanel、TCSplitter、TCPairSplitter、TCCheckListBox、TCGroupBox、TCCheckGroupBox |
+| 第8章 | タブ化・拡張コントロール | TCTitleBar + TCPageControl、TCTabBar |
+
+### 部品
 
 | 部品 | 中身 | 取扱説明書 | 設計書 |
 |---|---|---|---|
@@ -44,7 +58,7 @@
 | TCsEditor・TCsFindDialog | TCSynEdit をタブで複数持つエディタ。使い方は TCMonacoEditor と同じ（検索・置換ダイアログ・ミニマップ・タブの分離を含む）。標準アクション 25 個 | [Usage](docs/TCsEditor_Usage.md) | [Design](docs/TCsEditor_Design.md) |
 | TCPreview | TCsEditor のプレビュー（Markdown・コード）と印刷（PDF 保存）。エディタとは別の場所に置き、複数のエディタで共有できる | [Usage](docs/TCPreview_Usage.md) | [Design](docs/TCPreview_Design.md) |
 | TCcmd | フォームの中のコマンドプロンプト（cmd.exe・PowerShell・ssh・vi などをエミレート。リダイレクト・パイプが使える。ログ・コマンド履歴のファイル保存、`RunCapture` でコマンドの結果の取得） | [Usage](docs/TCcmd_Usage.md) | [Design](docs/TCcmd_Design.md) |
-| TCaiClient | AI の API を呼ぶ部品（画面なし）。文と添付ファイル（テキスト・CSV・PDF・画像）を送り、回答を文字列で受け取る。`AskAndWaitText`（普通の文章）・`AskAndWaitMD`（Markdown）が、回答が来るまで待って返す（待つ間も画面は固まらない）。混雑・回数制限は自動でやり直す。API キーは環境変数に入れる。Gemini・Ollama（自分の PC で動かす LLM）・ChatGPT・Meta・Claude の 5 つに対応（ChatGPT・Meta・Claude は形式を確認済みで、実サービスでの確認はこれから） | [Usage](docs/TCaiClient_Usage.md) | [Design](docs/TCaiClient_Design.md) |
+| TCaiClient | AI の API を呼ぶ部品（画面なし）。文と添付ファイル（テキスト・CSV・PDF・画像）を送り、回答を文字列で受け取る。`AskAndWaitText`（普通の文章）・`AskAndWaitMD`（Markdown）が、回答が来るまで待って返す（待つ間も画面は固まらない）。混雑・回数制限は自動でやり直す。API キーは環境変数に入れる。Gemini・Ollama（自分の PC で動かす LLM）・ChatGPT・Meta・Claude の 5 つに対応（ChatGPT・Meta・Claude は疎通確認済み） | [Usage](docs/TCaiClient_Usage.md) | [Design](docs/TCaiClient_Design.md) |
 | TCBookmark | Firefox のようなブックマーク管理（TCTabBrowser・TCMonacoEditor で開く） | [Usage](docs/TCBookmark_Usage.md) | [Design](docs/TCBookmark_Design.md) |
 | CXLang（日英切り替え） | すべての部品の画面の文字（メニュー・ボタン・メッセージ）を、日本語と英語で切り替える。WebView2.ini の `[CX]` の `Language` で指定する（使い方は各部品の取扱説明書の 2章） | ― | [Design](docs/CXLang_Design.md) |
 
@@ -53,7 +67,7 @@
 
 ![コンポーネントパレット](demo/Lazarus/20261028-122432-コンポーネントパレット.jpg)
 ---
-## 動作環境
+### 動作環境
 
 | 項目 | 内容 |
 |---|---|
@@ -61,7 +75,7 @@
 | FPC | 3.2.2 |
 | OS | Windows 11（64 ビット） |
 
-## フォルダー
+### フォルダー
 
 | フォルダー | 中身 |
 |---|---|
@@ -73,7 +87,7 @@
 | `runtime` | WebView2 の部品が実行時に使うファイル（`monaco`・`preview`） |
 | `demo` | 部品ごとのサンプル |
 
-## インストール
+### インストール
 
 1. 先に、次のパッケージを Lazarus に入れる。
    - WebView4Delphi の Lazarus 用パッケージ（https://github.com/salvadordf/WebView4Delphi）
@@ -82,7 +96,7 @@
 3. `packages\cxdsgn.lpk` を開き、「インストール」する（IDE が作り直される）。
 4. 再起動後、パレット [CX] に部品が出る。
 
-## アプリで使う
+### アプリで使う
 
 - 部品をフォームに置くと、プロジェクトの必要パッケージに `cx` が自動で追加される（`cxdsgn` はアプリには要らない）。
 - .lpr には何も書かない。
@@ -123,9 +137,9 @@ Language=
 - 実行には Microsoft Edge WebView2 ランタイム（Windows 11 には最初から入っている）が要る。
 - TCsEditor だけなら、実行時のファイルは要らない。TCPreview を使うときだけ置く。
 
-### TCaiClient を使うとき
+#### TCaiClient を使うとき
 
-TCaiClient は WebView2 を使わない（`WebView2Loader.dll`・`monaco\` などは要らない）。EXE と同じフォルダーの `WebView2.ini` に、AI ごとのセクションを書く。通信は Windows の WinHTTP を使うので、DLL は要らない。
+TCaiClient は WebView2 を使わない（`WebView2Loader.dll`・`monaco\` などは要らない）。EXE と同じフォルダーの `WebView2.ini` に、AI ごとのセクションを書く。通信は Windows の WinHTTP を使うので、DLL は不要。
 
 ```ini
 [CaiClient]
@@ -143,7 +157,7 @@ ApiKeyEnv=GEMINI_API_KEY
 - **API キーは ini に書かない**（`WebView2.ini` は GitHub に上がるため）。`ApiKeyEnv` に書いた名前の環境変数に、キーを入れる。環境変数が無いときは `ceSettings` のエラーになり、送信しない。
 - キーの入れ方と、全キーの説明は [TCaiClient の取扱説明書](docs/TCaiClient_Usage.md) の 3 章。
 
-### 画面の言語（日本語・English）
+#### 画面の言語（日本語・English）
 
 すべての部品の画面の文字（メニュー・ボタン・メッセージ）は、日本語か英語で出る。言語は、EXE と同じフォルダーの `WebView2.ini` の `[CX]` の `Language` で決める（`ja`・`en`）。書かないときは Windows の表示言語に合わせる。
 
@@ -155,24 +169,22 @@ Language=en
 - WebView2 を使わないアプリでも、言語を指定するときは `WebView2.ini` を置く（`[CX]` だけを書けばよい）。
 - 起動してから最初に文字を出すときに 1 回だけ読む。くわしくは各部品の取扱説明書の 2章と [CXLang の設計書](docs/CXLang_Design.md)。
 
-## ライセンス
+### ライセンス
 
 MIT ライセンス（[LICENSE](LICENSE)）。外部のライブラリのライセンスは [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) にある。
-
----
 
 > ⚡ **1分で構築！コード0行（ノーコード）でアプリにプロ品質のモダンUIを標準搭載**  
 > フォームに配置してプロパティを繋ぐだけ。タブの切り離し（Tear-off）、Drag & Drop、完全なWindows Explorer機能、Markdown/Mermaidプレビューなどが、**Pascalコードを1行も書かずに**動作します。
 
 ---
 
-## ⚡ なぜ CXComponents なのか？（RAD体験の革命）
+### ⚡ なぜ CXComponents なのか？（RAD体験の革命）
 
 従来のLazarus開発では、Windows Explorer同等のファイル操作やVS Code風のタブ切り離し、Markdownプレビューなどを実現するために、**数千行の複雑なコードやShell API呼び出しをガリガリ書く必要**がありました。
 
 **CXComponents** は、すべての実体処理・イベントハンドラ・標準アクションをコンポーネント内部に完全内蔵しています。そのため、**「配置してプロパティを繋ぐだけ」の完全ノーコード**で、プロ仕様のモダンアプリケーションを即座に構築できます。
 
-### 📊 開発効率の対比（Before / After）
+#### 📊 開発効率の対比（Before / After）
 
 | 機能・動作 | 従来のLazarus開発 | CXComponents（ノーコード） |
 | :--- | :--- | :--- |
@@ -185,23 +197,13 @@ MIT ライセンス（[LICENSE](LICENSE)）。外部のライブラリのライ�
 | **タイトルバー一体型タブ & サイドバー** | ウィンドウ非クライアント領域の複雑な自作描画 | **コード0行**（`TCTitleBar` + `TCSideBar` を配置するだけ） |
 | **コマンドプロンプト** | cmd.exeの完全なエミレート自作描画 | **コード0行**（`TCcmd` を配置するだけ） |
 
-
-
 ---
 
-## ⚡ 1分でわかる！ノーコードで搭載できる機能一覧
+## 第2章　ファイル操作・検索
 
-```pascal
-// 【実装コード例：0 Lines】
-// Pascalコードの記述は一切不要です！
-// フォームにコンポーネントを配置し、オブジェクトインスペクタで接続するだけで全機能が動作します。
-```
+エクスプローラーと同じ操作を、フォームに置くだけで使えます。
 
----
-
-### 📂 ファイル・フォルダ操作コンポーネント
-
-#### `TCTreeView` / `TCListView`
+### `TCTreeView` / `TCListView`
 * **見た目も動作も、完全に Windows Explorer そのもの！**
 * ファイルのコピー、移動、削除、新規作成、名前変更などの**実体処理を完全内蔵**。
 * エクスプローラー左ペイン（ナビゲーションウィンドウ）＆右クリックコンテキストメニュー（「新規作成」「送る」等）にフル対応。
@@ -209,53 +211,53 @@ MIT ライセンス（[LICENSE](LICENSE)）。外部のライブラリのライ�
 * Windows Theme（ダークモード/ライトモード）に完全追従。
 * ⚡ **ノーコード効果**: フォームに貼るだけで、本格的なエクスプローラー機能があなたのアプリの標準機能になります。
 
-#### `TCAddressBar`
+### `TCAddressBar`
 * エクスプローラーのアドレスバーと同じ、**パンくず**（名前をクリックで移動、「>」でその下のフォルダーの一覧）。幅が足りないときは「...」にまとまる。
 * クリックして**パスを直接入力**できる（Ctrl+L・Alt+D・F4）。`"` 付き・環境変数（`%USERPROFILE%`）・`/` 区切りも受ける。
 * **戻る・進む・上へ・更新**、右端の「v」で**最近の場所**（履歴）の一覧。Alt+←・Alt+→・Alt+↑・F5 に対応。
 * `TCListView`・`TCTreeView` のどちらか（または両方）を選ぶだけで連動し、一覧・ツリーで移ったときも、自動で変わる。
 * ⚡ **ノーコード効果**: 貼って、一覧とツリーを選ぶだけで、エクスプローラーと同じアドレスバーが付きます。
 
-#### `TCGrepFile`
-* **ファイルの中身で探す（grep 検索）**。対象のファイルを名前（`*.pas;*.lfm`）で絞り、行ごとに、部分一致・正規表現で探す。
-* 文字コード（UTF-8・UTF-16・Shift-JIS）は自動で判定。バイナリと大きすぎるファイルは飛ばす。別スレッドで探すので、画面は止まらない。
-* 結果は「パス(行番号): 文字」の形（タグジャンプに使える形）。`OnFound` で受け取るか、ファイルへ書き出す（`OutputMode`）。あとから `SaveResults` で保存もできる。
-* `TCMonacoEditor`・`TCsEditor` の `TagJump` に、結果の 1 行を渡すと、そのファイルを開いて、その行へ飛ぶ。
-* ⚡ **ノーコード効果**: 置いて、フォルダーと探す文字を決めるだけで、grep 検索が付きます。
-
-#### `TCSearchBox` / `TCFindFile`
+### `TCSearchBox` / `TCFindFile`
 * エクスプローラーの検索ボックスと同じ操作。**Enter でフォルダーの中を、名前で探す**（入力のたびには探さない）。
 * 探し方は、**部分一致・ワイルドカード（`*.pas;*.lfm`）・正規表現**。大文字・小文字、サブフォルダー、隠しファイルの扱いも、虫眼鏡のメニューで切り替えられる。
 * 探す処理は別スレッドで動くので、画面は止まらない。見つかったものは少しずつ、`TCListView` の**検索結果の表示**（名前と場所が並ぶ）に出る。開く・コピー・削除なども、ふつうの一覧と同じようにできる。
 * 探す部品 `TCFindFile` は、画面を持たない部品として単独でも使える（`OnFound`・`OnFinished`、`FindAll`）。
 * ⚡ **ノーコード効果**: 貼って、一覧を選ぶだけで、エクスプローラーと同じ検索が付きます。
 
-#### `TCImage` / `TCImageList`
+### `TCGrepFile`
+* **ファイルの中身で探す（grep 検索）**。対象のファイルを名前（`*.pas;*.lfm`）で絞り、行ごとに、部分一致・正規表現で探す。
+* 文字コード（UTF-8・UTF-16・Shift-JIS）は自動で判定。バイナリと大きすぎるファイルは飛ばす。別スレッドで探すので、画面は止まらない。
+* 結果は「パス(行番号): 文字」の形（タグジャンプに使える形）。`OnFound` で受け取るか、ファイルへ書き出す（`OutputMode`）。あとから `SaveResults` で保存もできる。
+* `TCMonacoEditor`・`TCsEditor` の `TagJump` に、結果の 1 行を渡すと、そのファイルを開いて、その行へ飛ぶ。
+* ⚡ **ノーコード効果**: 置いて、フォルダーと探す文字を決めるだけで、grep 検索が付きます。
+
+---
+
+## 第3章　画像
+
+画像の読み書き・変換・一覧、画面の取り込みです。
+
+### `TCImage` / `TCImageList`
 * `TImage`・`TImageList` と同じ使い方で、**bmp・jpg(jpeg)・png・svg・tif(tiff)・ico** を扱える。
 * `SaveToFile` は、保存先の拡張子の形式に**変換して保存**し、フォルダーがなければ作る（bmp → jpg など。svg は読み込みだけ）。
 * `TCImageList` は、`AddFromFile`・`AddFromImage`・`AddFromFolder` で画像を足せる。大きさは縦横比を保って合わせ、透明も保つ。
 * `TImageList` の子クラスなので、`TCPageControl`・`TCSideBar`・`TCExpandPanel` などの `Images` に、そのまま選べる。
 * ⚡ **ノーコード効果**: 置いて、フォルダーを指定するだけで、アイコンの一覧が付きます。
 
-#### `TCCapture`
+### `TCCapture`
 * デスクトップの画面を**取り込んで、ファイルに保存**する（画面なし）。bmp・jpg・png・tif・ico で保存。
 * 範囲は、**デスクトップ全体（複数モニター可）・アクティブなウィンドウ・任意の長方形（x, y, x1, y1）**。
 * `SaveToFile` は、フォルダーがなければ作り、拡張子の形式に変換する。`LoadFromFile` で、画像を読むこともできる。
 * マウスカーソルを含める、取り込む前に待つ（`Delay`）、jpg の画質、にも対応。
 
-#### `TCaiClient`
-* **AI の API を呼ぶ**部品（画面なし）。文と添付ファイル（テキスト・CSV・PDF・画像）を送り、回答を文字列で受け取る。
-* `AskAndWaitText`（Markdown の記号を使わない文章）と `AskAndWaitMD`（Markdown）の 2 つだけ。**回答が来るまで戻る**ので、`S := CaiClient1.AskAndWaitMD(Memo1.Text);` のように書ける。待つ間も画面は固まらず、`Cancel` で止められる。
-* 混雑（HTTP 503）・回数制限（429）・通信の失敗は、**自動でやり直す**。待ち時間・やり直す回数は `WebView2.ini` で指定する。
-* API キーは `WebView2.ini` に書かず、**環境変数**に入れる（`ApiKeyEnv`）。通信は Windows の WinHTTP なので、DLL は要らない。
-* `TCMonacoEditor` と組み合わせて、エディタの文を AI に送り、回答をエディタへ入れる、といった使い方ができる。
-* Gemini・Ollama（ローカル LLM。API キーも課金も不要）・ChatGPT・Meta・Claude の 5 つに対応。ChatGPT・Meta・Claude は、Ollama の互換の入口とダミーのサーバーで形式を確認済みで、本物の OpenAI・Meta・Claude での確認はこれから。
-* ⚡ **ノーコード効果**: 置いて ini に URL・モデル・環境変数の名前を書くだけで、AI への質問が 1 行で書けます。
 ---
 
-### 📝 テキスト・コードエディタコンポーネント
+## 第4章　エディタ・ファイルツリー・ブックマーク
 
-#### `TCSynEdit`
+SynEdit と Monaco Editor のエディタ、フォルダーのツリー、ブックマーク、プレビューです。つなぐだけで、ファイル管理つきのエディタ環境ができます。
+
+### `TCSynEdit`
 * フォームに貼るだけで、**新規作成 / 名前を付けて保存 / 上書き保存チェック / 検索・置換** が即座に利用可能。
 * 拡張子を自動判別し、**26種類のプログラミング言語・ファイル形式の構文ハイライト**に対応。
 * **Markdown標準対応**、文字エンコーディング・BOMの自動判別。
@@ -263,7 +265,7 @@ MIT ライセンス（[LICENSE](LICENSE)）。外部のライブラリのライ�
 * Windows Explorerからの Drag & Drop、Windows Theme にフル対応。
 * ⚡ **ノーコード効果**: 1行もコードを書かずに、プロ仕様の単体コードエディタが完成します。
 
-#### `TCSEditor`
+### `TCSEditor`
 * `TCSynEdit` の全機能を備えた**マルチタブエディタ**。
 * Tear-off（タブ切り離し）/ Tear-on（ドッキング）をコード0行で実現。
 * `TCPreview` と連動したリアルタイムプレビュー対応。
@@ -271,7 +273,7 @@ MIT ライセンス（[LICENSE](LICENSE)）。外部のライブラリのライ�
 * `TCMonacoEditor` とイベント・プロパティの**完全互換性**を確保（コンポーネントを張り替えるだけでエディタエンジンの切り替えが可能）。
 * ⚡ **ノーコード効果**: 置くだけでタブ型マルチウィンドウエディタがあなたのアプリの標準機能になります。
 
-#### `TCMonacoEditor`
+### `TCMonacoEditor`
 * VS Codeの核である **Monaco Editor** をLazarusアプリに組み込み。
 * ミニマップ表示、Markdownプレビュー、プレビューからの**PDF印刷**に対応。
 * シングル/タブ切り替え、**Tear-off / Tear-on**、新規作成・開く・全ファイル一括保存・エンコード自動判別。
@@ -279,7 +281,29 @@ MIT ライセンス（[LICENSE](LICENSE)）。外部のライブラリのライ�
 * Windows Explorerからの Drag & Drop、Windows Theme にフル対応。
 * ⚡ **ノーコード効果**: コード0行で本物のVS Code開発環境をアプリ内に再現できます。
 
-#### `TCSEditor` / `TCMonacoEditor` の組み合わせ
+### `TCFileTree`
+* 指定したフォルダーを根にして、**フォルダーとファイルを 1 本のツリー**に並べる（VS Code のエクスプローラーのように使える。`TCListView` は不要）。
+* 操作・ドラッグ＆ドロップ・右クリックメニュー・開く動作が、コードを書かずに動く。
+* `TCMonacoEditor`・`TCsEditor`・`TCTabBrowser` とつなぐだけで、ダブルクリックや右クリックで開ける。
+* ⚡ **ノーコード効果**: 置いて、エディタをつなぐだけで、ファイル一覧つきのエディタが完成します。
+
+### `TCBookmark`
+* **Firefox のようなブックマーク管理**。URL のリンクと、ローカル PC のファイルのリンクの 2 種類に、フォルダーと区切り線が使える。
+* URL は `TCTabBrowser`、ファイルは `TCMonacoEditor` で開く（左クリック・右クリックメニュー・Enter）。
+* 追加・編集・削除・切取り・コピー・貼り付け・ドラッグでの移動、名前と URL・ファイルパスの検索ができる。
+* エクスプローラーのファイル・フォルダー・.url・ショートカット、ブラウザの URL をドロップして登録できる。
+* Chrome・Edge・Firefox と、HTML ファイルでインポート・エクスポートできる。
+* 操作のたびに自動で保存し、次に起動したとき、フォルダーの開閉も含めて元どおりに表示する。
+* ⚡ **ノーコード効果**: 置いて、開く先をつなぐだけで、ブックマーク管理が付きます。
+
+### `TCPreview`
+* **Markdown & Mermaid図**に完全対応した高性能プレビューエンジン。
+* **対応Mermaid図（11種類）**: フローチャート（上下/左右）、シーケンス図、ユースケース図、クラス図、ER図、Gitグラフ、ユーザージャーニー、XYグラフ（棒・折れ線）、象限図、アーキテクチャ図。
+* 拡大・縮小、同期スクロール＆スクロール幅調整、外部URL画像取得のON/OFF制御。
+* **PDF印刷・出力**に対応。Windows Theme にフル対応。
+* ⚡ **ノーコード効果**: コード0行でドキュメントや図形のインタラクティブなプレビュー環境を実現します。
+
+### `TCSEditor` / `TCMonacoEditor` の組み合わせ
 * **`TCFileTree` と組み合わせる**と、ファイル編集機能付きのタブテキストエディターが、ノーコードで完成します。
 * **`TCBookmark` と組み合わせる**と、ファイルのバインダ管理と、編集・プレビュー・印刷（PDF 出力）まで行えます。`TCBookmark` は元のファイルの所在を集めたリンク集として働くので、元のファイルの所在を気にする必要がありません。テキスト・HTML・Markdown のどれでも、グループごとにフォルダーで分類して管理できます。
 * 折り畳み・折り返し・行番号の ON/OFF はもちろん、ハイライトと `TagJump` にも標準で対応しています。
@@ -287,9 +311,11 @@ MIT ライセンス（[LICENSE](LICENSE)）。外部のライブラリのライ�
 
 ---
 
-### 🌐 ブラウザ & プレビューコンポーネント
+## 第5章　ブラウザ
 
-#### `TCTabBrowser`
+WebView2 を使った、タブ付きの Web ブラウザです。
+
+### `TCTabBrowser`
 * WebView2ベースの**モダンタブブラウザ**。
 * 表示中ページのHTMLソース取得、ファイル保存・読み込み機能。
 * タブのドラッグ移動・破棄、右クリックポップアップメニューの独自カスタマイズ。
@@ -300,16 +326,16 @@ MIT ライセンス（[LICENSE](LICENSE)）。外部のライブラリのライ�
 * 表示したページの HTML コードの取得、`UserAgent` の指定もできます。
 * ページを表示したあとで **JavaScript を実行**できるので、Web ページの解析ができます。ブラウザのデバッグ機能（開発者ツール）も呼び出せます。
 * 自作アプリの中に、Web ページの解析・編集・表示の機能を作り込めます。
+* **`SingleTab`**（既定値 `True`）: 1 枚固定の Web ブラウザとして動く（タブ列を隠し、新しいウィンドウの要求も同じタブで開く）。`False` にすると、タブブラウザとして動く。
 * ⚡ **ノーコード効果**: コード0行で高機能なWebブラウザ環境をアプリに統合できます。
 
-#### `TCPreview`
-* **Markdown & Mermaid図**に完全対応した高性能プレビューエンジン。
-* **対応Mermaid図（11種類）**: フローチャート（上下/左右）、シーケンス図、ユースケース図、クラス図、ER図、Gitグラフ、ユーザージャーニー、XYグラフ（棒・折れ線）、象限図、アーキテクチャ図。
-* 拡大・縮小、同期スクロール＆スクロール幅調整、外部URL画像取得のON/OFF制御。
-* **PDF印刷・出力**に対応。Windows Theme にフル対応。
-* ⚡ **ノーコード効果**: コード0行でドキュメントや図形のインタラクティブなプレビュー環境を実現します。
+---
 
-#### `TCcmd`
+## 第6章　AI・コマンド実行
+
+コマンドプロンプトと、AI の API を呼ぶ部品です。
+
+### `TCcmd`
 * **フォームの中で動くコマンドプロンプト**。cmd.exe・PowerShell・ssh・vi・python などエミレート（色・カーソル・全角・選択・検索）します。
 * リダイレクト（`>`・`2>&1`）とパイプ（`|`）は cmd.exe と同じように動く。コンソールの窓は出ない。
 * 出力のログとコマンド履歴をファイルに保存。`RunCapture` で、コマンドの標準出力・エラー出力・終了コードを別々に受け取れる。
@@ -319,51 +345,72 @@ MIT ライセンス（[LICENSE](LICENSE)）。外部のライブラリのライ�
 * `TCSEditor`・`TCMonacoEditor` と組み合わせると、コード編集＋コンソールでの git 操作、その場での Python 実行などの機能を、ほんの数行で自作アプリに組み込めます。
 * ⚡ **ノーコード効果**: 置くだけで、アプリにコマンドプロンプトが付く。
 
+### `TCaiClient`
+* **AI の API を呼ぶ**部品（画面なし）。文と添付ファイル（テキスト・CSV・PDF・画像）を送り、回答を文字列で受け取る。
+* `AskAndWaitText`（Markdown の記号を使わない文章）と `AskAndWaitMD`（Markdown）の 2 つだけ。**回答が来るまで戻る**ので、`S := CaiClient1.AskAndWaitMD(Memo1.Text);` のように書ける。待つ間も画面は固まらず、`Cancel` で止められる。
+* 混雑（HTTP 503）・回数制限（429）・通信の失敗は、**自動でやり直す**。待ち時間・やり直す回数は `WebView2.ini` で指定する。
+* API キーは `WebView2.ini` に書かず、**環境変数**に入れる（`ApiKeyEnv`）。通信は Windows の WinHTTP なので、DLL は要らない。
+* `TCMonacoEditor` と組み合わせて、エディタの文を AI に送り、回答をエディタへ入れる、といった使い方ができる。
+* Gemini・Ollama（ローカル LLM。API キーも課金も不要）・ChatGPT・Meta・Claude の 5 つに対応。ChatGPT・Meta・Claude は、Ollama の互換の入口で疎通確認済み。
+* ⚡ **ノーコード効果**: 置いて ini に URL・モデル・環境変数の名前を書くだけで、AI への質問が 1 行で書けます。
+
 ---
 
-### ⚡ UIレイアウト・ナビゲーションコンポーネント
+## 第7章　レイアウト・分割
 
-#### `TCSideBar`
+サイドバー・伸縮するパネル・分割線・グループボックスなど、画面を組み立てる部品です。
+
+### `TCSideBar`
 * VS Codeスタイルの**ナビゲーションサイドバー**を即座に構築。
 * 表示・非表示切り替え、表示幅の可変変更など、サイドバーに必要な全機能を標準装備。
 * Windows Theme にフル対応。
 * ⚡ **ノーコード効果**: 貼るだけでプロフェッショナルなサイドバーレイアウトが完成します。
 
-#### `TCExpandPanel`
+### `TCExpandPanel`
 * アコーディオンのように**伸縮・折りたたみが可能なPanel**。
 * パネルの間の境界を**マウスでドラッグして大きさを変更**（実行時・設計時）。開いている最後のパネルが、余った場所を自動で埋める。
 * Windows Theme にフル対応。
 
-#### `TCSplitter`
+### `TCSplitter`
 * 標準 `TSplitter` と同じ使い方で、**マウスを乗せたとき・ドラッグ中に青い線が出る**分割線。線の色（`HighlightColor`）とカーソル（`SplitCursor`）を指定でき、`OnMouseEnter`・`OnMouseLeave` も使える。
 
-#### `TCPairSplitter`
+### `TCPairSplitter`
 * 標準の `TPairSplitter` と同じ使い方で、2 つの側（`Side1`・`Side2`）とその間の境目を持つ。
 * **側ごとに隠す・出すことができる**（`Side1.Visible := False`・`Show`・`Hide`）。片方を隠すともう片方が全体に広がり、出すと元に戻る。両方は隠せない（全体は `TCPairSplitter` の `Visible` で隠す）。
 * `TCSplitter` と同じ、**マウスを乗せたとき・ドラッグ中に青い線**が出る。線の色（`HighlightColor`）は設計時に変えられ、フォームデザイナで境目をドラッグできる。
 * ⚡ **ノーコード効果**: 置くだけで、隠す・出すができる 2 画面のレイアウトが完成します。
 
-#### `TCTitleBar` + `TCPageControl`
+### `TCCheckListBox`
+* シングルライン / マルチライン選択に対応。Windows Theme にフル対応。
+
+### `TCGroupBox`
+* 標準 `TGroupBox` の描画不具合を改善した高品質バージョン。Windows Theme にフル対応。
+
+### `TCCheckGroupBox`
+* GroupBoxとCheckBoxが一体化。チェック状態に応じて**子コントロールの活性/非活性をコード0行で自動連動**。
+* Windows Theme にフル対応。
+
+---
+
+## 第8章　タブ化・拡張コントロール
+
+ブラウザのようなタブを作る部品です。ページごとに部品を置くなら `TCPageControl`、タブの管理だけで画面の切り替えは自分で行うなら `TCTabBar` を使います。
+
+### `TCTitleBar` + `TCPageControl`
 * ウィンドウの**タイトルバー上にタブを直接配置**。
 * タイトルバー内にポップアップメニュー、アイコン、スピードボタンを直接搭載可能。
 * タブの移動・削除・タイトル変更・スクロール表示に対応。
 * Windows Theme にフル対応。
+* ページごとに部品を置く使い方（切り替えは部品がやる）。**既定では、タブを閉じられない**（設計時に作ったページが実行時に壊れないため）。［×］・［＋］は `Options`（`nboShowCloseButtons`・`nboShowAddTabButton`）で足す。［∨］の一覧の［×］と右クリックの「タブを閉じる」も、これに連動する。
+* 外部のタブ部品は使わず、CX 自前の描画。システムの色に従う。
 * ⚡ **ノーコード効果**: ChromeやEdgeのようなタイトルバー一体型タブUIがコード0行で実現します。
 
----
-
-### 🛠 拡張標準コントロール
-
-#### `TCCheckListBox`
-* シングルライン / マルチライン選択に対応。Windows Theme にフル対応。
-
-#### `TCGroupBox`
-* 標準 `TGroupBox` の描画不具合を改善した高品質バージョン。Windows Theme にフル対応。
-
-#### `TCCheckGroupBox`
-* GroupBoxとCheckBoxが一体化。チェック状態に応じて**子コントロールの活性/非活性をコード0行で自動連動**。
-* Windows Theme にフル対応。
-
+### `TCTabBar`
+* **ページを持たない、タブ列だけ**の部品（`TCPageControl` の子クラス）。エディタのタブのように、**画面の切り替えはアプリが自前で行う**とき使う。
+* 新規（［＋］）・閉じる（［×］・中ボタン）・並べ替え（ドラッグ）・名前の変更（右クリック）などのタブ操作を受け持つ。ページの中身の生成・表示の切り替え・破棄は、アプリが書く。
+* `OnTabClick`・`OnTabPlusClick`・`OnTabMouseUp`・`OnTabDragOut`（タブをドラッグして列の外で離した）と、`OnPageClose`・`OnPageMoved` で受ける。タブの分離・結合の処理は、アプリが行う。
+* `TCsEditor`・`TCMonacoEditor` のタブに使われている。
+* ⚡ **ノーコード効果**: 置くだけで、ブラウザのようなタブ列が付きます。
 
 ---
 * デモアプリのキャプチャー画像
@@ -397,6 +444,3 @@ MIT ライセンス（[LICENSE](LICENSE)）。外部のライブラリのライ�
 ![tcFileTree](demo/Lazarus/20261105-173106-tcFileTree.jpg)
 
 ![tcCmd](demo/Lazarus/20261107-221839-tcCmd.jpg)
-
-
----
