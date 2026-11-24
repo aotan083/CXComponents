@@ -10,7 +10,7 @@
 [English Documentation](README.md) | [日本語ドキュメント](README.ja.md)
 
 
-* 対話型AIドキュメント（Q&amp;Aポータル） 本リポジトリの設計書・使い方ガイド全49本を学習した 
+* 対話型AIドキュメント（Q&amp;Aポータル） 
 * **AIマニュアルポータル** を公開しています。 コンポーネントの組み合わせ方やプロパティの仕様について、AIに直接質問・検索できます。
 
  [対話型AIドキュメント] (https://notebook.google.com/notebook/56c78d45-c7c5-4f17-9a81-c83314215247)
