@@ -20,3 +20,5 @@ test/
 THIRD_PARTY/
 RULES.md
 CLAUDE.md
+runtime/WebView2Data/
+docs/CXComponets_解説/

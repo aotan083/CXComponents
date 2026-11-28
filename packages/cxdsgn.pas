@@ -8,7 +8,8 @@ unit cxdsgn;
 interface
 
 uses
-  uCXReg, uCSideBarReg, uCExpandPanelReg, uCPageControl_reg, uCbookmark_reg, uCFileTreeReg, LazarusPackageIntf;
+  uCXReg, uCSideBarReg, uCExpandPanelReg, uCPageControl_reg, 
+  uCbookmark_reg, uCFileTreeReg, LazarusPackageIntf;
 
 implementation
 

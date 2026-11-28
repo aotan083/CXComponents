@@ -1,8 +1,8 @@
 # CXLang (Japanese/English Support) Design Document
 
 Author: aotan083
-Date: 2026-11-23
-Version: 1.1
+Date: 2026-11-27
+Version: 1.3 (from 1.2: the TCedit settings dialog exception removed from chapter 8; TCedit moved to a non-public package)
 
 ---
 
