@@ -17,7 +17,7 @@ interface
 uses
   Classes, SysUtils, Controls, ComCtrls, Windows, ActiveX, ShlObj, ShellAPI, Messages,
   Graphics, Dialogs, Forms, LMessages, ExtCtrls, Menus, CommCtrl,
-  uCmonacos, uCsEditor, uCTabBrowser,
+  uCmonacos, uCsEditor, uCTabBrowser, uCStatusBar,
   SyncObjs, CShellMenu, CShellDragDrop, CShellOleDrop, CShellOleDrag;
 
 const
@@ -77,8 +77,9 @@ type
 
   { TCFileTree }
 
-  TCFileTree = class(TCustomTreeView)
+  TCFileTree = class(TCustomTreeView, ICMessageSource)
   private
+    FStatusNotifier: TCStatusNotifier;   // TCStatusBar への知らせ先（使うときに作る）
     FRootPath: string;
     FShowHidden: Boolean;
     FTargetEditor: TControl;
@@ -207,6 +208,9 @@ type
     function IsDirNode(ANode: TTreeNode): Boolean;
     // 選んでいるノードのパス（なければ ''）
     function SelectedPath: string;
+    // TCStatusBar 用（ICMessageSource）：選んでいるパスの文と、変わったことを知らせる先
+    function GetStatusNotifier: TCStatusNotifier;
+    function GetStatusMessage: string;
     // 選んでいる項目すべてのパス（同じフォルダーの中のものだけ）
     procedure GetSelectedPaths(APaths: TStrings);
     procedure CopySelected;
@@ -607,6 +611,7 @@ end;
 
 destructor TCFileTree.Destroy;
 begin
+  FreeAndNil(FStatusNotifier);
   if FNotifyTimer <> nil then FNotifyTimer.Enabled := False;
   if FDragTimer <> nil then FDragTimer.Enabled := False;
   // 自分がドラッグ元のまま破棄される場合に備えて解除する
@@ -1130,6 +1135,17 @@ begin
 end;
 
 { 選べるのは、同じフォルダーの中の項目だけ。選んだものの親が違うものは、選択から外す }
+function TCFileTree.GetStatusNotifier: TCStatusNotifier;
+begin
+  if FStatusNotifier = nil then FStatusNotifier := TCStatusNotifier.Create;
+  Result := FStatusNotifier;
+end;
+
+function TCFileTree.GetStatusMessage: string;
+begin
+  Result := SelectedPath;
+end;
+
 procedure TCFileTree.DoSelectionChanged;
 var
   L: TList;
@@ -1155,6 +1171,7 @@ begin
     end;
   end;
   inherited DoSelectionChanged;
+  if FStatusNotifier <> nil then FStatusNotifier.Notify(Self);   // TCStatusBar へ
 end;
 
 { ------------------------------------------------------------------ }

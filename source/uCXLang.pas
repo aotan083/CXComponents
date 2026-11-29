@@ -85,7 +85,10 @@ type
     sAiErrTimeout, sAiErrHttp, sAiErrBlocked, sAiErrParse,
     sAiErrCanceled, sAiErrNoText,
     sAiMsgStart, sAiMsgRetry, sAiMsgDone, sAiMsgError,
-    sAiErrFileAI, sAiErrOllamaConnect, sAiHintGateway
+    sAiErrFileAI, sAiErrOllamaConnect, sAiHintGateway,
+    { TCStatusBar（ステータスバー） }
+    sStbInsert, sStbOverwrite, sStbPosition, sStbSelection, sStbLines,
+    sStbItems, sStbSelItems, sStbSearching, sStbFound, sStbFoundMax
   );
 
 { 今の言語。最初に呼ばれたとき決め、あとは同じ値を返す }
@@ -706,7 +709,27 @@ const
      En: 'Cannot connect to Ollama. Check that ollama serve is running (WinHTTP %d)'),
     { TCaiClient：HTTP 504（ゲートウェイの待ち時間切れ）のとき、エラーの文の最後に添える対処 }
     (Ja: 'ゲートウェイの待ち時間を過ぎました。入力を短くするか、MaxTokens を小さくするか、別のモデルを試してください';
-     En: 'The gateway timed out. Shorten the input, make MaxTokens smaller, or try another model')
+     En: 'The gateway timed out. Shorten the input, make MaxTokens smaller, or try another model'),
+    { TCStatusBar：挿入モード }
+    (Ja: '挿入'; En: 'INS'),
+    { TCStatusBar：上書きモード }
+    (Ja: '上書'; En: 'OVR'),
+    { TCStatusBar：カーソルの行・桁 }
+    (Ja: '%d 行 : %d 桁'; En: 'Ln %d, Col %d'),
+    { TCStatusBar：選択した文字数と総行数 }
+    (Ja: '選択 %d 文字 / 全 %d 行'; En: 'Sel %d chars / %d lines'),
+    { TCStatusBar：総行数（選択なし） }
+    (Ja: '全 %d 行'; En: '%d lines'),
+    { TCStatusBar：一覧の項目数 }
+    (Ja: '%d 個の項目'; En: '%d items'),
+    { TCStatusBar：一覧の選択数 }
+    (Ja: '%d 個の項目を選択'; En: '%d items selected'),
+    { TCStatusBar：検索中 }
+    (Ja: '検索中… %d 件'; En: 'Searching... %d found'),
+    { TCStatusBar：検索の結果 }
+    (Ja: '%d 件'; En: '%d found'),
+    { TCStatusBar：検索の結果（上限に達した） }
+    (Ja: '%d 件（上限に達しました）'; En: '%d found (limit reached)')
   );
 
 var

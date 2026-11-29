@@ -26,6 +26,7 @@ uses
   uCmonacos, CMonacoFindDlg, CMonacoActions,  // TCMonacoEditor・TCMFindDialog・アクション
   CCheckListBox,                              // TCCheckListBox
   uCGroupBox, uCCheckGroupBox,                // TCGroupBox・TCCheckGroupBox
+  uCStatusBar,                                // TCStatusBar
   uCsEditor, uCPreview,                       // TCsEditor・TCsFindDialog・アクション・TCPreview
   uCSplitter,                                 // TCSplitter
   uCcmd,                                      // TCcmd
@@ -48,7 +49,7 @@ begin
     TCMonacoEditor, TCMFindDialog, TCCheckListBox, TCGroupBox, TCCheckGroupBox,
     TCsEditor, TCsFindDialog, TCPreview, TCSplitter, TCPairSplitter, TCcmd,
     TCAddressBar, TCSearchBox, TCFindFile, TCGrepFile,
-    TCImage, TCImageList, TCCapture, TCaiClient]);
+    TCImage, TCImageList, TCCapture, TCaiClient, TCStatusBar]);
   RegisterNoIcon([TCPairSplitterSide]);          // 側は、境目が自分で作る（パレットには出さない）
 
   // アクションリストエディタの [CX] カテゴリへ、エディタ操作のアクション25個を登録する
@@ -92,5 +93,6 @@ initialization
   {$I cimage_icon.lrs}            // TCImage・TCImageList・TCCapture の 24/36/48px
   {$I cnavigation_icon.lrs}       // TCAddressBar・TCSearchBox・TCFindFile・TCGrepFile の 24/36/48px
   {$I caiclient_icon.lrs}         // TCaiClient の 24/36/48px
+  {$I cstatusbar_icon.lrs}        // TCStatusBar の 24/36/48px（test\make_statusbar_icon.ps1 で作る）
 
 end.

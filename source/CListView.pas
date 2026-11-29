@@ -11,7 +11,7 @@ interface
 uses
   Classes, SysUtils, Controls, ComCtrls, ShellCtrls, Windows, ActiveX,
   ShlObj, ShellAPI, Messages, Graphics, Dialogs, Forms, Clipbrd, LMessages,
-  LazUTF8, ExtCtrls, CommCtrl, Menus, CShellNotify, CShellMenu, CShellDragDrop, CShellOleDrop, CShellOleDrag;
+  LazUTF8, ExtCtrls, CommCtrl, Menus, uCStatusBar, CShellNotify, CShellMenu, CShellDragDrop, CShellOleDrop, CShellOleDrag;
 
 type
 
@@ -31,8 +31,9 @@ type
     IsDir: Boolean;
   end;
 
-  TCListView = class(TShellListView)
+  TCListView = class(TShellListView, ICMessageSource)
   private
+    FStatusNotifier: TCStatusNotifier;   // TCStatusBar への知らせ先（使うときに作る）
     FOnFolderChanged: TNotifyEvent;    // フォルダー変更イベント
     FFolderLinks: array of TNotifyEvent; // フォルダーが変わった知らせの受け手（AddFolderLink）
     // --- 検索結果の表示 ---
@@ -179,6 +180,10 @@ type
   public
     constructor Create(AOwner: TComponent); override;
     destructor Destroy; override;
+
+    // TCStatusBar 用（ICMessageSource）：項目の数・選んだ数の文と、変わったことを知らせる先
+    function GetStatusNotifier: TCStatusNotifier;
+    function GetStatusMessage: string;
 
     // フォルダー移動の窓口。内部の移動はすべてここを通す。
     // （リンクした ShellTreeView など外部からの Root 変更も、イベントは同様に発行される）
@@ -382,6 +387,7 @@ end;
 
 destructor TCListView.Destroy;
 begin
+  FreeAndNil(FStatusNotifier);
   if FNotifyTimer <> nil then
     FNotifyTimer.Enabled := False;
   if FDragTimer <> nil then
@@ -819,6 +825,20 @@ begin
   FSelectNewItems := True;
 end;
 
+function TCListView.GetStatusNotifier: TCStatusNotifier;
+begin
+  if FStatusNotifier = nil then FStatusNotifier := TCStatusNotifier.Create;
+  Result := FStatusNotifier;
+end;
+
+function TCListView.GetStatusMessage: string;
+begin
+  if SelCount > 0 then
+    Result := Format(CXT(sStbSelItems), [SelCount])
+  else
+    Result := Format(CXT(sStbItems), [Items.Count]);
+end;
+
 procedure TCListView.NotifyFolderChanged;
 var
   Links: array of TNotifyEvent;
@@ -826,6 +846,7 @@ var
 begin
   if Assigned(FOnFolderChanged) then
     FOnFolderChanged(Self);
+  if FStatusNotifier <> nil then FStatusNotifier.Notify(Self);   // TCStatusBar へ
   // 受け手の中で AddFolderLink・RemoveFolderLink が呼ばれても大丈夫なように、写しに対して呼ぶ
   Links := Copy(FFolderLinks);
   for I := 0 to High(Links) do
@@ -901,6 +922,7 @@ begin
     FSelectionDirty := False;
     if Assigned(FOnSelectionChanged) then
       FOnSelectionChanged(Self);
+    if FStatusNotifier <> nil then FStatusNotifier.Notify(Self);   // TCStatusBar へ
   end;
 end;
 

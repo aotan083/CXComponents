@@ -20,7 +20,7 @@ interface
 
 uses
   Windows, Classes, SysUtils, Types, Math, Controls, Graphics, Forms, Menus, StdCtrls, ExtCtrls, LCLType,
-  LCLIntf, LMessages, uCXLang, uCTitleBar, uCFindFile, CListView, CTreeView;
+  LCLIntf, LMessages, uCXLang, uCStatusBar, uCTitleBar, uCFindFile, CListView, CTreeView;
 
 type
   TCSearchResultEvent = procedure(Sender: TObject; const APath: string; AIsDir: Boolean) of object;
@@ -28,7 +28,7 @@ type
   TCSearchErrorEvent = procedure(Sender: TObject; const AMessage: string) of object;
 
   { TCSearchBox }
-  TCSearchBox = class(TCustomControl)
+  TCSearchBox = class(TCustomControl, ICMessageSource)
   private
     FListView: TCListView;
     FTreeView: TCTreeView;
@@ -42,6 +42,9 @@ type
     FMaxResults: Integer;
     FShowOptionsMenu: Boolean;
     FSearching: Boolean;
+    FStatusNotifier: TCStatusNotifier;  // TCStatusBar への知らせ先（使うときに作る）
+    FFinished: Boolean;               // 検索が終わっていて、結果の件数を出せる
+    FFinishReason: TCFindStopReason;  // 終わった理由（上限に達したかを見る）
     FResultCount: Integer;
     FResultsActive: Boolean;          // 検索結果を、ListView に出している
     FSearchFolder: string;            // 探したフォルダー
@@ -82,6 +85,7 @@ type
     procedure FinderFinished(Sender: TObject; AFound: Integer; AReason: TCFindStopReason);
     procedure SpinTick(Sender: TObject);
     procedure FlushTick(Sender: TObject);
+    procedure NotifyStatus;
     procedure EditChange(Sender: TObject);
     procedure EditKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
     procedure EditEnter(Sender: TObject);
@@ -105,6 +109,9 @@ type
   public
     constructor Create(TheOwner: TComponent); override;
     destructor Destroy; override;
+    // TCStatusBar 用（ICMessageSource）：検索の件数の文と、変わったことを知らせる先
+    function GetStatusNotifier: TCStatusNotifier;
+    function GetStatusMessage: string;
     // Enter と同じ。今の Text で、探し始める
     procedure Search;
     // 探している最中なら止める（結果は残す）
@@ -202,6 +209,7 @@ end;
 
 destructor TCSearchBox.Destroy;
 begin
+  FreeAndNil(FStatusNotifier);
   if FKeyHandlerAdded then Application.RemoveOnKeyDownHandler(@AppKeyDown);
   if FFinder <> nil then
   begin
@@ -442,6 +450,7 @@ begin
   end;
   FPending.Clear;
   FResultCount := 0;
+  FFinished := False;
   if FListView <> nil then
   begin
     FListView.BeginResults(Folder);
@@ -455,6 +464,7 @@ begin
     if FSpinTimer <> nil then FSpinTimer.Enabled := True;
     if FFlushTimer <> nil then FFlushTimer.Enabled := True;
     if Assigned(FOnSearchStart) then FOnSearchStart(Self);
+    NotifyStatus;
     Invalidate;
   end;
 end;
@@ -468,6 +478,7 @@ procedure TCSearchBox.ClearSearch;
 begin
   if FSearching then FFinder.Stop;
   FPending.Clear;
+  FFinished := False;
   FErrorText := '';
   if FResultsActive then
   begin
@@ -475,6 +486,7 @@ begin
     if FListView <> nil then FListView.EndResults;
   end;
   SetSearchText('');
+  NotifyStatus;
   Invalidate;
 end;
 
@@ -497,6 +509,32 @@ end;
 procedure TCSearchBox.FlushTick(Sender: TObject);
 begin
   FlushPending;
+  NotifyStatus;     // 検索中の件数を、少しずつ更新する（見つけるたびには知らせない）
+end;
+
+{ ---- TCStatusBar 用 ---- }
+
+function TCSearchBox.GetStatusNotifier: TCStatusNotifier;
+begin
+  if FStatusNotifier = nil then FStatusNotifier := TCStatusNotifier.Create;
+  Result := FStatusNotifier;
+end;
+
+function TCSearchBox.GetStatusMessage: string;
+begin
+  if FSearching then
+    Result := Format(CXT(sStbSearching), [FResultCount])
+  else if FFinished and (FFinishReason = frLimit) then
+    Result := Format(CXT(sStbFoundMax), [FResultCount])
+  else if FFinished then
+    Result := Format(CXT(sStbFound), [FResultCount])
+  else
+    Result := '';
+end;
+
+procedure TCSearchBox.NotifyStatus;
+begin
+  if FStatusNotifier <> nil then FStatusNotifier.Notify(Self);
 end;
 
 procedure TCSearchBox.SpinTick(Sender: TObject);
@@ -516,7 +554,10 @@ begin
   end;
   if FSpinTimer <> nil then FSpinTimer.Enabled := False;
   if FFlushTimer <> nil then FFlushTimer.Enabled := False;
+  FFinished := True;
+  FFinishReason := AReason;
   Invalidate;
+  NotifyStatus;
   if Assigned(FOnSearchFinished) then FOnSearchFinished(Self, AFound, AReason);
 end;
 

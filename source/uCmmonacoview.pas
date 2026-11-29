@@ -290,6 +290,7 @@ type
     property CursorLineSeq: Cardinal read FCursorLineSeq;   { 【2.13】CursorLineText が変わるたびに増える番号 }
     property SelStart: Integer read FSelStart;     { 【段階6】選択の開始位置（未選択ならカーソル位置）。先頭から 0 始まり、UTF-16 単位 }
     property SelLength: Integer read FSelLength;   { 【段階6】選択の長さ。0 なら未選択 }
+    property Overwrite: Boolean read FOverwrite;   { 上書きモードか（TCStatusBar 用。読み取りのみ） }
     property CanUndo: Boolean read FCanUndo;       { 【段階6】表示中の文書で Undo できるか }
     property CanRedo: Boolean read FCanRedo;       { 【2.17】表示中の文書で Redo できるか }
 

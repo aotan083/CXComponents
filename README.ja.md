@@ -24,7 +24,7 @@
 |---|---|---|
 | 第2章 | ファイル操作・検索 | TCTreeView、TCListView、TCAddressBar、TCSearchBox、TCFindFile、TCGrepFile |
 | 第3章 | 画像 | TCImage、TCImageList、TCCapture |
-| 第4章 | エディタ・ファイルツリー・ブックマーク | TCSynEdit、TCsEditor、TCMonacoEditor、TCFileTree、TCBookmark、TCPreview |
+| 第4章 | エディタ・ファイルツリー・ブックマーク | TCSynEdit、TCsEditor、TCMonacoEditor、TCStatusBar、TCFileTree、TCBookmark、TCPreview |
 | 第5章 | ブラウザ | TCTabBrowser |
 | 第6章 | AI・コマンド実行 | TCcmd、TCaiClient |
 | 第7章 | レイアウト・分割 | TCSideBar、TCExpandPanel、TCSplitter、TCPairSplitter、TCCheckListBox、TCGroupBox、TCCheckGroupBox |
@@ -57,6 +57,7 @@
 | TCMonacoEditor・TCMFindDialog | WebView2 と Monaco Editor によるエディタ（タブ・プレビュー・検索・印刷を内蔵）と、標準アクション 25 個 | [Usage](docs/TCMonacoEditor_Usage.md) | [Design](docs/TCMonacoEditor_Design.md) |
 | TCsEditor・TCsFindDialog | TCSynEdit をタブで複数持つエディタ。使い方は TCMonacoEditor と同じ（検索・置換ダイアログ・ミニマップ・タブの分離を含む）。標準アクション 25 個 | [Usage](docs/TCsEditor_Usage.md) | [Design](docs/TCsEditor_Design.md) |
 | TCPreview | TCsEditor のプレビュー（Markdown・コード）と印刷（PDF 保存）。エディタとは別の場所に置き、複数のエディタで共有できる | [Usage](docs/TCPreview_Usage.md) | [Design](docs/TCPreview_Design.md) |
+| TCStatusBar | エディタを結ぶだけで、挿入／上書・行と桁・文字コード・選択した文字数と総行数・言語をステータスバーに出す部品。TCMonacoEditor・TCSynEdit・TCsEditor に対応。TCListView・TCFileTree・TCSearchBox も結ぶと、項目の数・選んでいるパス・検索の件数を、メッセージのパネルに出す | [Usage](docs/TCStatusBar_Usage.md) | [Design](docs/TCStatusBar_Design.md) |
 | TCcmd | フォームの中のコマンドプロンプト（cmd.exe・PowerShell・ssh・vi などをエミレート。リダイレクト・パイプが使える。ログ・コマンド履歴のファイル保存、`RunCapture` でコマンドの結果の取得） | [Usage](docs/TCcmd_Usage.md) | [Design](docs/TCcmd_Design.md) |
 | TCaiClient | AI の API を呼ぶ部品（画面なし）。文と添付ファイル（テキスト・CSV・PDF・画像）を送り、回答を文字列で受け取る。`AskAndWaitText`（普通の文章）・`AskAndWaitMD`（Markdown）が、回答が来るまで待って返す（待つ間も画面は固まらない）。混雑・回数制限は自動でやり直す。API キーは環境変数に入れる。Gemini・Ollama（自分の PC で動かす LLM）・ChatGPT・Meta・Claude の 5 つに対応（ChatGPT・Meta・Claude は疎通確認済み） | [Usage](docs/TCaiClient_Usage.md) | [Design](docs/TCaiClient_Design.md) |
 | TCBookmark | Firefox のようなブックマーク管理（TCTabBrowser・TCMonacoEditor で開く） | [Usage](docs/TCBookmark_Usage.md) | [Design](docs/TCBookmark_Design.md) |
@@ -195,6 +196,7 @@ MIT ライセンス（[LICENSE](LICENSE)）。外部のライブラリのライ�
 | **Markdown & Mermaid図プレビュー** | 外部描画エンジンの組み込み・同期スクロールコードの記述 | **コード0行**（`TCPreview` を配置するだけ） |
 | **WebView2ベース タブブラウザ** | WebView呼び出し、ソース取得、PDF出力処理を実装 | **コード0行**（`TCTabBrowser` を配置するだけ） |
 | **タイトルバー一体型タブ & サイドバー** | ウィンドウ非クライアント領域の複雑な自作描画 | **コード0行**（`TCTitleBar` + `TCSideBar` を配置するだけ） |
+| **エディタのステータスバー** | 各エディタのイベントから、カーソル・モード・文字コード・選択をパネルに書く処理を自作 | **コード0行**（`TCStatusBar` を貼って、エディタを選ぶだけ） |
 | **コマンドプロンプト** | cmd.exeの完全なエミレート自作描画 | **コード0行**（`TCcmd` を配置するだけ） |
 
 ---
@@ -302,6 +304,13 @@ SynEdit と Monaco Editor のエディタ、フォルダーのツリー、ブッ
 * 拡大・縮小、同期スクロール＆スクロール幅調整、外部URL画像取得のON/OFF制御。
 * **PDF印刷・出力**に対応。Windows Theme にフル対応。
 * ⚡ **ノーコード効果**: コード0行でドキュメントや図形のインタラクティブなプレビュー環境を実現します。
+
+### `TCStatusBar`
+* **エディタ（`Editor`）を選ぶだけ**で、挿入／上書・行と桁・文字コード・選択した文字数と総行数・言語を、ステータスバーに出します。`TCMonacoEditor`・`TCSynEdit`・`TCsEditor` に対応し、エディタの付け替えも代入 1 回です。
+* `OnCursorChange` などアプリ側のイベントは横取りしません（エディタ側に足した通知に、ステータスバーが登録する形です）。
+* `ListView`・`FileTree`・`SearchBox` も選ぶと、項目の数・選んだ数、選んでいるパス、検索の件数（「検索中… 128 件」）を、メッセージのパネルに出します。
+* パネルの番号は `ModePanel`・`PositionPanel` などで変えられ（`-1` でその項目を出さない）、文字は CXLang の言語（日本語・英語）に従います。
+* ⚡ **ノーコード効果**: 置いてエディタを選ぶだけで、ステータスバーが完成します。
 
 ### `TCSEditor` / `TCMonacoEditor` の組み合わせ
 * **`TCFileTree` と組み合わせる**と、ファイル編集機能付きのタブテキストエディターが、ノーコードで完成します。

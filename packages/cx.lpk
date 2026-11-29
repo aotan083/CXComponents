@@ -166,6 +166,10 @@
         <Filename Value="../source/uCaiClient.pas"/>
         <UnitName Value="uCaiClient"/>
       </Item>
+      <Item>
+        <Filename Value="../source/uCStatusBar.pas"/>
+        <UnitName Value="uCStatusBar"/>
+      </Item>
     </Files>
     <RequiredPkgs>
       <Item>

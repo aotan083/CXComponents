@@ -23,7 +23,7 @@ The following chapters explain the components grouped by purpose. For detailed u
 |---|---|---|
 | Chapter 2 | File operations and search | TCTreeView, TCListView, TCAddressBar, TCSearchBox, TCFindFile, TCGrepFile |
 | Chapter 3 | Images | TCImage, TCImageList, TCCapture |
-| Chapter 4 | Editors, file tree, and bookmarks | TCSynEdit, TCsEditor, TCMonacoEditor, TCFileTree, TCBookmark, TCPreview |
+| Chapter 4 | Editors, file tree, and bookmarks | TCSynEdit, TCsEditor, TCMonacoEditor, TCStatusBar, TCFileTree, TCBookmark, TCPreview |
 | Chapter 5 | Browser | TCTabBrowser |
 | Chapter 6 | AI and command execution | TCcmd, TCaiClient |
 | Chapter 7 | Layout and splitting | TCSideBar, TCExpandPanel, TCSplitter, TCPairSplitter, TCCheckListBox, TCGroupBox, TCCheckGroupBox |
@@ -56,6 +56,7 @@ The following chapters explain the components grouped by purpose. For detailed u
 | TCMonacoEditor / TCMFindDialog | An editor based on WebView2 and Monaco Editor (with built-in tabs, preview, search, and printing), and 25 standard actions | [Usage](docs/en/TCMonacoEditor_Usage.md) | [Design](docs/en/TCMonacoEditor_Design.md) |
 | TCsEditor / TCsFindDialog | An editor that holds multiple TCSynEdit instances in tabs. Usage is the same as TCMonacoEditor (including search and replace dialogs, minimap, and detachable tabs). 25 standard actions | [Usage](docs/en/TCsEditor_Usage.md) | [Design](docs/en/TCsEditor_Design.md) |
 | TCPreview | Preview (Markdown and code) and printing (save as PDF) for TCsEditor. Placed separately from the editor, and can be shared by multiple editors | [Usage](docs/en/TCPreview_Usage.md) | [Design](docs/en/TCPreview_Design.md) |
+| TCStatusBar | A status bar that shows the state of an editor just by linking it: insert / overwrite, line and column, character encoding, selected characters and total lines, and language. TCMonacoEditor, TCSynEdit and TCsEditor are supported. Linking TCListView, TCFileTree or TCSearchBox also shows the item count, the selected path, or the search count in its message panel | [Usage](docs/en/TCStatusBar_Usage.md) | [Design](docs/en/TCStatusBar_Design.md) |
 | TCcmd | A command prompt in a form (emulates cmd.exe, PowerShell, ssh, vi, etc.; redirection and pipes work; log and command history files; `RunCapture` returns the result of a command) | [Usage](docs/en/TCcmd_Usage.md) | [Design](docs/en/TCcmd_Design.md) |
 | TCaiClient | A non-visual component that calls an AI API. It sends text and attached files (text, CSV, PDF, images) and receives the answer as a string. `AskAndWaitText` (plain prose) and `AskAndWaitMD` (Markdown) wait for the answer and return it (the screen does not freeze while waiting). Congestion and rate limiting are retried automatically. The API key is kept in an environment variable. Five AIs are supported: Gemini, Ollama (an LLM that runs on your own PC), ChatGPT, Meta, and Claude (connection to ChatGPT, Meta, and Claude has been confirmed) | [Usage](docs/en/TCaiClient_Usage.md) | [Design](docs/en/TCaiClient_Design.md) |
 | TCBookmark | Bookmark management like Firefox's (opens links in TCTabBrowser or TCMonacoEditor) | [Usage](docs/en/TCBookmark_Usage.md) | [Design](docs/en/TCBookmark_Design.md) |
@@ -195,6 +196,7 @@ In traditional Lazarus development, to implement Explorer-equivalent file operat
 | **Markdown & Mermaid diagram preview** | Embedding an external rendering engine and writing scroll-sync code | **0 lines of code** (just place `TCPreview`) |
 | **WebView2-based tabbed browser** | WebView calls, source retrieval, and PDF output processing implemented by hand | **0 lines of code** (just place `TCTabBrowser`) |
 | **Title-bar-integrated tabs & sidebar** | Complex custom drawing of the non-client area of the window | **0 lines of code** (just place `TCTitleBar` + `TCSideBar`) |
+| **Status bar for editors** | Writing the caret, mode, encoding and selection into panels from each editor's events by hand | **0 lines of code** (just place `TCStatusBar` and choose the editor) |
 | **Command Prompt** | Fully emulating cmd.exe with hand-written drawing | **0 lines of code** (just place `TCcmd`) |
 
 ---
@@ -302,6 +304,13 @@ Editors based on SynEdit and Monaco Editor, a folder tree, bookmarks, and previe
 * Zoom in and out, synchronized scrolling and scroll-width adjustment, and ON/OFF control for loading external URL images.
 * Supports **PDF printing and output**. Full support for the Windows theme.
 * ⚡ **No-code effect**: Interactive preview of documents and diagrams with 0 lines of code.
+
+### `TCStatusBar`
+* **Just choose the editor** (`Editor`) and the status bar shows insert / overwrite, line and column, character encoding, selected characters with total lines, and language. `TCMonacoEditor`, `TCSynEdit` and `TCsEditor` are supported, and switching the editor is a single assignment.
+* It does not take over your own events such as `OnCursorChange`; the editors only gain a notification that the bar registers with.
+* Choose `ListView`, `FileTree` or `SearchBox` as well, and the message panel shows the item count or selected count, the selected path, or the search count ("Searching... 128 found").
+* Panel numbers are set with `ModePanel`, `PositionPanel` and so on (`-1` hides an item), and the text follows the CXLang language (Japanese / English).
+* ⚡ **No-code effect**: Place it and choose the editor, and the status bar is complete.
 
 ### Combining `TCSEditor` / `TCMonacoEditor`
 * **Combined with `TCFileTree`**, a tabbed text editor with file editing is complete with no code.

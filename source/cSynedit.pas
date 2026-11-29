@@ -27,6 +27,7 @@ uses
   Clipbrd,
   LazUTF8,
   Math,
+  uCStatusBar,
   SynEdit,
   SynEditKeyCmds,
   SynEditHighlighter,
@@ -159,8 +160,9 @@ type
   end;
 
   { TCSynEdit コンポーネント定義 }
-  TCSynEdit = class(TSynEdit)
+  TCSynEdit = class(TSynEdit, ICEditStatusSource)
   private
+    FStatusNotifier: TCStatusNotifier;   // TCStatusBar への知らせ先（使うときに作る）
     FFileName: string;
     FGutterSelecting: Boolean;  // 行番号の欄のドラッグで、行ごとに選んでいる（Monaco と同じ）
     FGutterAnchor: Integer;     // そのとき、押した行（1 始まり。折り返しの行ではなく、文書の行）
@@ -304,9 +306,14 @@ type
     procedure DoDropFiles(const AFiles: array of string); virtual;
 
     procedure Loaded; override;
+    procedure SetEncodingType(AValue: TCFileEncoding);
   public
     constructor Create(AOwner: TComponent); override;
     destructor Destroy; override;
+
+    { TCStatusBar 用（ICEditStatusSource）：状態を返す・状態が変わったことを知らせる先 }
+    function GetStatusNotifier: TCStatusNotifier;
+    procedure GetEditStatus(out AStatus: TCEditStatus);
 
     { ファイル入出力メソッド }
     procedure LoadFromFile(const AFileName: string);
@@ -344,7 +351,7 @@ type
     property InsMode: Boolean read GetInsModeValue write SetInsModeValue default True;
 
     { 文字コード・改行コード保持用プロパティ }
-    property EncodingType: TCFileEncoding read FEncodingType write FEncodingType default feUTF8;
+    property EncodingType: TCFileEncoding read FEncodingType write SetEncodingType default feUTF8;
     property HasBOM: Boolean read FHasBOM write FHasBOM default False;
     property LineEndingType: TCLineEnding read FLineEndingType write FLineEndingType default leCRLF;
 
@@ -701,10 +708,52 @@ end;
 
 destructor TCSynEdit.Destroy;
 begin
+  FreeAndNil(FStatusNotifier);
   UnlockFile;
   FreeAndNil(FPopupMenu);
 
   inherited Destroy;
+end;
+
+function TCSynEdit.GetStatusNotifier: TCStatusNotifier;
+begin
+  if FStatusNotifier = nil then FStatusNotifier := TCStatusNotifier.Create;
+  Result := FStatusNotifier;
+end;
+
+function EncodingName(AValue: TCFileEncoding): string;
+begin
+  case AValue of
+    feUTF8: Result := 'UTF-8';
+    feANSI_SJIS: Result := 'Shift_JIS';
+    feUTF16LE: Result := 'UTF-16 LE';
+    feUTF16BE: Result := 'UTF-16 BE';
+    feEUCJP: Result := 'EUC-JP';
+  else
+    Result := '';
+  end;
+end;
+
+procedure TCSynEdit.GetEditStatus(out AStatus: TCEditStatus);
+begin
+  AStatus.Ready := True;
+  AStatus.Line := CaretY;
+  AStatus.Column := CaretX;
+  AStatus.Overwrite := not InsertMode;
+  AStatus.SelLength := UTF8Length(SelText);
+  AStatus.LineCount := Lines.Count;
+  AStatus.Language := FLanguage;
+  if (FEncodingType = feUTF8) and FHasBOM then
+    AStatus.Encoding := 'UTF-8 BOM'
+  else
+    AStatus.Encoding := EncodingName(FEncodingType);
+end;
+
+procedure TCSynEdit.SetEncodingType(AValue: TCFileEncoding);
+begin
+  if FEncodingType = AValue then Exit;
+  FEncodingType := AValue;
+  if FStatusNotifier <> nil then FStatusNotifier.Notify(Self);
 end;
 
 procedure TCSynEdit.Loaded;
@@ -1349,6 +1398,7 @@ begin
   FLanguage := V;
   // 入れ替えても配色を保つ（1.0 では既定の色に戻っていた）
   ApplyEditStyle;
+  if FStatusNotifier <> nil then FStatusNotifier.Notify(Self);
 end;
 
 { 7.4.3 上書き用の属性か：元の属性（コメント・文字列など）の色の上に重ねて使う属性。
@@ -1519,6 +1569,7 @@ begin
   LockFile(AFileName);
 
   OnLoadFromFile(FFileName);
+  if FStatusNotifier <> nil then FStatusNotifier.Notify(Self);
 end;
 
 procedure TCSynEdit.SaveToFile(const AFileName: string);
@@ -1815,6 +1866,9 @@ begin
 
     OnSelectionChange(CurSelText, CurSelStart, CurSelLen, CurX, CurY);
   end;
+
+  // TCStatusBar へ。カーソル・モード・選択・行数など、どれが変わっても同じ（変わらない表示は書き直さない）
+  if FStatusNotifier <> nil then FStatusNotifier.Notify(Self);
 end;
 
 { 秀丸風内蔵ポップアップメニュー生成 }

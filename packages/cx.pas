@@ -14,7 +14,7 @@ uses
   uCPageControl, uCXRuntime, uCXLang, uCTabBrowser, uCmmonacoview, 
   uCmdpreview, CMonacoTabs, CMonacoPreview, CMonacoFindDlg, uCmonacos, 
   CMonacoActions, uCbookmark, uCPreview, uCcmd, uCsEditor, uCFindFile, 
-  uCAddressBar, uCSearchBox, uCGrepFile, uCImages, uCCapture, uCaiClient;
+  uCAddressBar, uCSearchBox, uCGrepFile, uCImages, uCCapture, uCaiClient, uCStatusBar;
 
 implementation
 

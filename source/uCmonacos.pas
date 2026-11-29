@@ -34,7 +34,7 @@ interface
 uses
   Windows, Classes, SysUtils, Controls, Forms, ExtCtrls, Graphics, Dialogs, Menus,
   LCLType, ActnList, Registry, ShellApi,
-  uCPageControl, ucmmonacoview, ucmdpreview, CMonacoTabs, CMonacoPreview, CMonacoFindDlg;
+  uCPageControl, uCStatusBar, ucmmonacoview, ucmdpreview, CMonacoTabs, CMonacoPreview, CMonacoFindDlg;
 
 type
   { アプリ側が ucmonacos だけを uses すれば済むように、よく使う型を再公開する }
@@ -124,8 +124,10 @@ type
 
   { TCMonacoEditor }
 
-  TCMonacoEditor = class(TCustomPanel)
+  TCMonacoEditor = class(TCustomPanel, ICEditStatusSource)
   private
+    FStatusNotifier: TCStatusNotifier;   { TCStatusBar への知らせ先（使うときに作る） }
+    FStatusLines: Integer;               { 表示中の文書の行数（本文が変わったときだけ数え直す） }
     FMonaco: TCMMonacoView;
     FPreview: TCMMarkdownPreview;
     FSplitter: TSplitter;
@@ -215,6 +217,8 @@ type
     procedure MonacoChange(Sender: TObject);
     procedure MonacoCursorChange(Sender: TObject; Line, Column: Integer);
     procedure MonacoModeChange(Sender: TObject; IsOverwrite: Boolean);
+    procedure NotifyStatus(ARecount: Boolean);
+    function GetOverwrite: Boolean;
     procedure MonacoSave(Sender: TObject; const AFileName: string);
     procedure MonacoModifiedChange(Sender: TObject);
     procedure MonacoActiveChange(Sender: TObject);
@@ -444,6 +448,10 @@ type
     procedure SelectAll;
     procedure ToggleOverwrite;
 
+    { TCStatusBar 用（ICEditStatusSource）：状態を返す・状態が変わったことを知らせる先 }
+    function GetStatusNotifier: TCStatusNotifier;
+    procedure GetEditStatus(out AStatus: TCEditStatus);
+
     { ---- 検索・置換・印刷 ---- }
     procedure Find(const S: string; AOptions: TCMFindOptions; AForward: Boolean = True);
     procedure FindNext;
@@ -462,6 +470,7 @@ type
     property SelStart: Integer read GetSelStart;                 { 選択の開始位置（未選択ならカーソル位置）。0 始まり、UTF-16 }
     property SelLength: Integer read GetSelLength;               { 選択の長さ。0 なら未選択 }
     property CanUndo: Boolean read GetCanUndo;                   { Undo できるか }
+    property Overwrite: Boolean read GetOverwrite;               { 上書きモードか（読み取りのみ。切り替えは ToggleOverwrite） }
     property CanRedo: Boolean read GetCanRedo;                   { 【2.17】Redo（やり直し）できるか。CanUndo と同じく、操作の直後は一瞬古いことがある }
     { 【2.9】見えているタブの情報（Pages[n] の同じ名前と同じ）。Text・Caption は TControl のものを隠す }
     property Text: string read GetEdText write SetEdText;            { 本文 }
@@ -1009,6 +1018,7 @@ var
   I: Integer;
 begin
   Application.RemoveAsyncCalls(Self);
+  FreeAndNil(FStatusNotifier);
   if FHook <> nil then FHook.RemoveEditor(Self);
   FErrQueue.Free;
   FreeAndNil(FLineWords);                 { 【2.13】 }
@@ -1599,9 +1609,9 @@ function TCMonacoEditor.GetEdCaption: string; begin Result := CurPage.Caption; e
 function TCMonacoEditor.GetEdFileName: string; begin Result := CurPage.FileName; end;
 function TCMonacoEditor.GetEdModified: Boolean; begin Result := CurPage.Modified; end;
 function TCMonacoEditor.GetEdEncoding: TCMEncoding; begin Result := CurPage.Encoding; end;
-procedure TCMonacoEditor.SetEdEncoding(AValue: TCMEncoding); begin CurPage.Encoding := AValue; end;
+procedure TCMonacoEditor.SetEdEncoding(AValue: TCMEncoding); begin CurPage.Encoding := AValue; NotifyStatus(False); end;
 function TCMonacoEditor.GetEdLanguage: string; begin Result := CurPage.Language; end;
-procedure TCMonacoEditor.SetEdLanguage(const AValue: string); begin CurPage.Language := AValue; end;
+procedure TCMonacoEditor.SetEdLanguage(const AValue: string); begin CurPage.Language := AValue; NotifyStatus(False); end;
 function TCMonacoEditor.GetEdLineCount: Integer; begin Result := CurPage.LineCount; end;
 
 function TCMonacoEditor.LoadFromFile(const AFileName: string): Boolean; begin Result := CurPage.LoadFromFile(AFileName); end;
@@ -2749,27 +2759,73 @@ end;
 
 { ---------- 中の部品からの通知の中継 ---------- }
 
+{ ---------- TCStatusBar 用 ---------- }
+
+function TCMonacoEditor.GetStatusNotifier: TCStatusNotifier;
+begin
+  if FStatusNotifier = nil then FStatusNotifier := TCStatusNotifier.Create;
+  Result := FStatusNotifier;
+end;
+
+function TCMonacoEditor.GetOverwrite: Boolean;
+begin
+  Result := FMonaco.Overwrite;
+end;
+
+{ TCStatusBar へ知らせる。ARecount=True なら、先に行数を数え直す（本文が変わったとき・文書が替わったとき） }
+procedure TCMonacoEditor.NotifyStatus(ARecount: Boolean);
+begin
+  if FStatusNotifier = nil then Exit;
+  if ARecount then
+  begin
+    if (FMonaco.DocumentCount > 0) and (FMonaco.ActiveIndex >= 0) then FStatusLines := CurPage.LineCount else FStatusLines := 0;
+  end;
+  FStatusNotifier.Notify(Self);
+end;
+
+procedure TCMonacoEditor.GetEditStatus(out AStatus: TCEditStatus);
+const
+  EncNames: array[TCMEncoding] of string = ('UTF-8', 'UTF-8 BOM', 'UTF-16 LE', 'UTF-16 BE', 'Shift_JIS');
+begin
+  AStatus.Ready := FMonaco.Ready and (FMonaco.DocumentCount > 0) and (FMonaco.ActiveIndex >= 0);
+  AStatus.Line := 1;
+  AStatus.Column := 1;
+  AStatus.Overwrite := FMonaco.Overwrite;
+  AStatus.SelLength := FMonaco.SelLength;
+  AStatus.LineCount := FStatusLines;
+  AStatus.Encoding := '';
+  AStatus.Language := '';
+  if not AStatus.Ready then Exit;
+  GetCursorPos(AStatus.Line, AStatus.Column);
+  AStatus.Encoding := EncNames[CurPage.Encoding];
+  AStatus.Language := CurPage.Language;
+end;
+
 procedure TCMonacoEditor.MonacoReady(Sender: TObject);
 begin
   { 【2.20】コードで作ったエディタは Loaded が呼ばれないので、ここで受け取る（フォームは表示の後で動く） }
   if not FTearOffPending and TryClaimTearOff then MoveFormToTearOff;
   { 【2.20】受け取っていれば、利用者の OnReady の前にタブを作る }
   if FTearOffPending then ApplyTearOff;
+  NotifyStatus(True);
   if Assigned(FOnReady) then FOnReady(Self);
 end;
 
 procedure TCMonacoEditor.MonacoChange(Sender: TObject);
 begin
+  NotifyStatus(True);
   if Assigned(FOnChange) then FOnChange(Self);
 end;
 
 procedure TCMonacoEditor.MonacoCursorChange(Sender: TObject; Line, Column: Integer);
 begin
+  NotifyStatus(False);
   if Assigned(FOnCursorChange) then FOnCursorChange(Self, Line, Column);
 end;
 
 procedure TCMonacoEditor.MonacoModeChange(Sender: TObject; IsOverwrite: Boolean);
 begin
+  NotifyStatus(False);
   if Assigned(FOnModeChange) then FOnModeChange(Self, IsOverwrite);
 end;
 
@@ -2791,12 +2847,14 @@ begin
   UpdatePreview;
   D := CurrentFindDialog(False);
   if (D <> nil) and (D.Target = FMonaco) then D.UpdateCaption;
+  NotifyStatus(True);
   if Assigned(FOnActiveChange) then FOnActiveChange(Self);
 end;
 
 procedure TCMonacoEditor.MonacoDocListChange(Sender: TObject);
 begin
   UpdatePreview;
+  NotifyStatus(True);
   if Assigned(FOnDocListChange) then FOnDocListChange(Self);
 end;
 
@@ -2810,6 +2868,7 @@ begin
     D := CurrentFindDialog(False);
     if (D <> nil) and (D.Target = FMonaco) then D.UpdateCaption;
   end;
+  if Index = FMonaco.ActiveIndex then NotifyStatus(True);
   if Assigned(FOnDocumentChange) then FOnDocumentChange(Self, Index);
 end;
 

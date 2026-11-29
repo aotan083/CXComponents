@@ -19,7 +19,7 @@ interface
 uses
   Windows, Classes, SysUtils, Controls, Forms, ExtCtrls, StdCtrls, Graphics, Dialogs, Menus,
   LCLType, LCLIntf, LMessages, ActnList, Clipbrd, Registry, ShellApi,
-  uCPageControl, SynEdit, SynEditTypes, SynEditKeyCmds, SynEditMouseCmds, SynEditMarkupWordGroup,
+  uCPageControl, uCStatusBar, SynEdit, SynEditTypes, SynEditKeyCmds, SynEditMouseCmds, SynEditMarkupWordGroup,
   SynEditMarkupHighAll, SynEditWrappedView, csynedit, ucmmonacoview, CMonacoTabs, uCmonacos, uCPreview;
 
 type
@@ -242,8 +242,9 @@ type
 
   { TCsEditor }
 
-  TCsEditor = class(TCustomPanel)
+  TCsEditor = class(TCustomPanel, ICEditStatusSource)
   private
+    FStatusNotifier: TCStatusNotifier;   { TCStatusBar への知らせ先（使うときに作る） }
     FPages: TList;                  { 今あるタブ（並びの順） }
     FAllPages: TList;               { 作ったページすべて（閉じたものも。壊すときに解放する） }
     FCur: TCsPage;                  { 見えているタブ }
@@ -385,6 +386,8 @@ type
     procedure CheckModified(P: TCsPage);
     procedure DocChanged(P: TCsPage);
     procedure DoDocListChange;
+    procedure NotifyStatus;
+    function GetOverwrite: Boolean;
     procedure InnerEnter(S: TCsSynEdit);
     procedure InnerExit(S: TCsSynEdit);
     procedure QueueDrop(const AFiles: array of string);
@@ -541,6 +544,9 @@ type
     procedure DeleteToStart;
     procedure DuplicateLine;
     procedure ToggleOverwrite;
+    { TCStatusBar 用（ICEditStatusSource）：状態を返す・状態が変わったことを知らせる先 }
+    function GetStatusNotifier: TCStatusNotifier;
+    procedure GetEditStatus(out AStatus: TCEditStatus);
     procedure Find(const S: string; AOptions: TCMFindOptions; AForward: Boolean = True);
     procedure FindNext;
     procedure FindPrev;
@@ -569,6 +575,7 @@ type
     property SelText: string read GetSelText write SetSelText;
     property SelStart: Integer read GetSelStart;
     property SelLength: Integer read GetSelLength;
+    property Overwrite: Boolean read GetOverwrite;   { 上書きモードか（読み取りのみ。切り替えは ToggleOverwrite） }
     property CanUndo: Boolean read GetCanUndo;
     property CanRedo: Boolean read GetCanRedo;
     property LineText: string read GetLineText;
@@ -2098,6 +2105,7 @@ var
   P: TCsPage;
 begin
   Application.RemoveAsyncCalls(Self);
+  FreeAndNil(FStatusNotifier);
   if FHook <> nil then FHook.RemoveEditor(Self);
   if GEditors <> nil then GEditors.Remove(Self);
   if FPreview <> nil then
@@ -2174,11 +2182,51 @@ begin
   end;
 end;
 
+{ ---------- TCStatusBar 用 ---------- }
+
+function TCsEditor.GetStatusNotifier: TCStatusNotifier;
+begin
+  if FStatusNotifier = nil then FStatusNotifier := TCStatusNotifier.Create;
+  Result := FStatusNotifier;
+end;
+
+procedure TCsEditor.NotifyStatus;
+begin
+  if FStatusNotifier <> nil then FStatusNotifier.Notify(Self);
+end;
+
+function TCsEditor.GetOverwrite: Boolean;
+begin
+  Result := (FCur <> nil) and (not FCur.FSyn.InsertMode);
+end;
+
+procedure TCsEditor.GetEditStatus(out AStatus: TCEditStatus);
+const
+  EncNames: array[TCMEncoding] of string = ('UTF-8', 'UTF-8 BOM', 'UTF-16 LE', 'UTF-16 BE', 'Shift_JIS');
+begin
+  AStatus.Ready := FCur <> nil;
+  AStatus.Line := 1;
+  AStatus.Column := 1;
+  AStatus.Overwrite := False;
+  AStatus.SelLength := 0;
+  AStatus.LineCount := 0;
+  AStatus.Encoding := '';
+  AStatus.Language := '';
+  if FCur = nil then Exit;
+  GetCursorPos(AStatus.Line, AStatus.Column);
+  AStatus.Overwrite := not FCur.FSyn.InsertMode;
+  if FCur.FSyn.SelAvail then AStatus.SelLength := GetSelLength;
+  AStatus.LineCount := FCur.FSyn.Lines.Count;
+  AStatus.Encoding := EncNames[FCur.Encoding];
+  AStatus.Language := FCur.Language;
+end;
+
 procedure TCsEditor.AsyncReady(Data: PtrInt);
 begin
   { コードで作ったエディタは Loaded を通らないので、ここで分離を受け取る }
   if not FTearOffPending and TryClaimTearOff then MoveFormToTearOff;
   if FTearOffPending then ApplyTearOff;
+  NotifyStatus;
   if Assigned(FOnReady) then FOnReady(Self);
   if (FPreview <> nil) and (FPreview.Source = nil) then FPreview.SetSource(Self);
 end;
@@ -2318,6 +2366,7 @@ begin
   UpdateVBar;
   if CurrentFindDialog(False) <> nil then CurrentFindDialog(False).UpdateCaption;
   if FPreview <> nil then FPreview.SourceSwitched(Self);
+  NotifyStatus;
   if Old <> nil then
     if Assigned(FOnActiveChange) then FOnActiveChange(Self);
 end;
@@ -2362,6 +2411,7 @@ begin
     UpdateVBar;
     if CurrentFindDialog(False) <> nil then CurrentFindDialog(False).UpdateCaption;
     if FPreview <> nil then FPreview.SourceSwitched(Self);
+    NotifyStatus;
     if Assigned(FOnActiveChange) then FOnActiveChange(Self);
   end;
 end;
@@ -3180,6 +3230,7 @@ end;
 procedure TCsEditor.SetEdEncoding(AValue: TCMEncoding);
 begin
   if FCur <> nil then FCur.Encoding := AValue;
+  NotifyStatus;
 end;
 
 function TCsEditor.GetEdLanguage: string;
@@ -3190,6 +3241,7 @@ end;
 procedure TCsEditor.SetEdLanguage(const AValue: string);
 begin
   if FCur <> nil then FCur.Language := AValue;
+  NotifyStatus;
 end;
 
 function TCsEditor.GetEdLineCount: Integer;
@@ -3298,6 +3350,7 @@ begin
     if (FMinimap <> nil) and FMinimap.Visible then FMinimap.Rebuild;
   end;
   if Changes * [scTopLine, scLinesInWindow] <> [] then UpdateVBar;
+  NotifyStatus;   { TCStatusBar へ（変わらない表示は書き直さない） }
 end;
 
 { ' *' が付いた・消えたときだけ、タブ・OnModifiedChange・OnDocumentChange }
@@ -3321,10 +3374,12 @@ begin
   if Assigned(FOnDocumentChange) then FOnDocumentChange(Self, FPages.IndexOf(P));
   if (P = FCur) and (FPreview <> nil) then FPreview.SourceSwitched(Self);
   if (P = FCur) and (CurrentFindDialog(False) <> nil) then CurrentFindDialog(False).UpdateCaption;
+  if P = FCur then NotifyStatus;
 end;
 
 procedure TCsEditor.DoDocListChange;
 begin
+  NotifyStatus;
   if Assigned(FOnDocListChange) then FOnDocListChange(Self);
 end;
 
