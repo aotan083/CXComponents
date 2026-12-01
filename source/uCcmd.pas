@@ -184,6 +184,7 @@ type
     procedure FontChanged(Sender: TObject); override;
     procedure CMColorChanged(var Message: TLMessage); message CM_COLORCHANGED;
     procedure Paint; override;
+    procedure BrowserGotFocus(Sender: TObject);
   public
     constructor Create(AOwner: TComponent); override;
     destructor Destroy; override;
@@ -843,6 +844,7 @@ begin
   FBrowser.OnAfterCreated := @BrowserAfterCreated;
   FBrowser.OnInitializationError := @BrowserInitError;
   FBrowser.OnWebMessageReceived := @BrowserWebMessageReceived;
+  FBrowser.OnGotFocus := @BrowserGotFocus;
   FBrowser.AreBrowserAcceleratorKeysEnabled := False;
   FBrowser.ZoomControlEnabled := False;
   FBrowser.DevToolsEnabled := False;
@@ -1648,6 +1650,13 @@ begin
   RequestBufferText;
 end;
 
+{ WebView2 がフォーカスを受けた（クリックなどで）。この WebView にフォーカスがあると覚える
+  （IME の窓が画面の左上に出る不具合への対処。uCXRuntime の説明） }
+procedure TCcmd.BrowserGotFocus(Sender: TObject);
+begin
+  TCXWVWindowParent(FWindowParent).NoteFocus(True, False);
+end;
+
 procedure TCcmd.SetFocus;
 begin
   if (not InDesigner) and FReady then
@@ -1655,6 +1664,7 @@ begin
     if FWindowParent.CanFocus then FWindowParent.SetFocus;
     FBrowser.SetFocus;
     SendCmd('focus', '');
+    TCXWVWindowParent(FWindowParent).NoteFocus(False, True);   { この WebView にフォーカスがあると覚え、少し遅らせて、もう一度 MoveFocus する（uCXRuntime の説明） }
   end
   else
     inherited SetFocus;

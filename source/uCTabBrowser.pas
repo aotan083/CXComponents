@@ -181,6 +181,9 @@ type
     // F5キー押下検知ハンドラ（Reload実行用）
     procedure BrowserAcceleratorKeyPressed(ASender: TObject; const AController: ICoreWebView2Controller; const AArgs: ICoreWebView2AcceleratorKeyPressedEventArgs);
 
+    // WebView2 がフォーカスを受けた：このタブの WebView にフォーカスがあると覚える（IME の窓の位置・アプリ復帰のため。uCXRuntime の説明）
+    procedure BrowserGotFocus(Sender: TObject);
+
     // 【項番22】 恒久的なOnNavigationCompletedハンドラ（OnDocumentCompleteへ橋渡し）
     procedure BrowserNavigationCompleted(ASender: TObject; const AWebView: ICoreWebView2; const AArgs: ICoreWebView2NavigationCompletedEventArgs);
 
@@ -658,6 +661,17 @@ begin
   end;
 end;
 
+procedure TCTabBrowser.BrowserGotFocus(Sender: TObject);
+var
+  WP: TWVWindowParent;
+begin
+  if (Sender is TWVBrowser) and (TWVBrowser(Sender).Owner is TCTabSheet) then
+  begin
+    WP := FindWindowParent(TCTabSheet(TWVBrowser(Sender).Owner));
+    if WP is TCXWVWindowParent then TCXWVWindowParent(WP).NoteFocus(True, False);
+  end;
+end;
+
 function TCTabBrowser.FindWindowParent(ATabSheet: TCTabSheet): TWVWindowParent;
 var
   i: Integer;
@@ -744,6 +758,7 @@ begin
   NewBrowser := TWVBrowser.Create(NewTabSheet);
   NewBrowser.OnAfterCreated := BrowserAfterCreated;
   NewBrowser.OnAcceleratorKeyPressed := BrowserAcceleratorKeyPressed;
+  NewBrowser.OnGotFocus := BrowserGotFocus;
   // 【項番22】 恒久的なフック（NavigateAndWait等が一時的に上書きしても、
   // 処理完了後にPrevHandler経由でこのハンドラに復元される設計）
   NewBrowser.OnNavigationCompleted := BrowserNavigationCompleted;
@@ -2139,10 +2154,26 @@ begin
 end;
 
 procedure TCTabBrowser.Change;
+var
+  HadFocus: Boolean;
+  WP: TWVWindowParent;
 begin
   inherited Change;
+  { タブを切り替えると、今まで見えていた WebView は隠れ、フォーカスが外へ出る。ページにフォーカスがあった（または、
+    タブ見出しをクリックした）ときは、切り替えた先のページへフォーカスを移す（移さないと、日本語入力の変換候補の窓が、
+    画面の左上に出たり、入力が別の部品に入ったりする。uCXRuntime の説明） }
+  HadFocus := (Screen.ActiveControl = Self) or CXWebFocusInside(Self);
   SynchronizeBounds;
   SynchronizeVisibility;
+  if HadFocus and (ActivePageIndex >= 0) then
+  begin
+    WP := FindWindowParent(ActivePage);
+    if (WP is TCXWVWindowParent) and WP.CanFocus then
+    begin
+      WP.SetFocus;
+      TCXWVWindowParent(WP).NoteFocus(False, True);
+    end;
+  end;
 end;
 
 end.

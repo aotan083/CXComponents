@@ -159,6 +159,7 @@ type
     procedure BrowserInitError(Sender: TObject; aErrorCode: HRESULT; const aErrorMessage: wvstring);
     procedure BrowserAcceleratorKeyPressed(Sender: TObject; const aController: ICoreWebView2Controller;
       const aArgs: ICoreWebView2AcceleratorKeyPressedEventArgs);
+    procedure BrowserGotFocus(Sender: TObject);
     procedure BrowserWebMessageReceived(Sender: TObject; const aWebView: ICoreWebView2;
       const aArgs: ICoreWebView2WebMessageReceivedEventArgs);
     procedure InitTimerTick(Sender: TObject);
@@ -854,6 +855,7 @@ begin
   FBrowser.OnInitializationError := @BrowserInitError;
   FBrowser.OnWebMessageReceived := @BrowserWebMessageReceived;
   FBrowser.OnAcceleratorKeyPressed := @BrowserAcceleratorKeyPressed;
+  FBrowser.OnGotFocus := @BrowserGotFocus;
   FBrowser.AreBrowserAcceleratorKeysEnabled := False;   { F5/F11/F12/Ctrl+S 等の既定動作を無効化 }
   FBrowser.ZoomControlEnabled := False;
   FBrowser.DevToolsEnabled := False;
@@ -1506,6 +1508,12 @@ begin
   if HandleAllocated and (GetFocus = Handle) then SetFocus;   { まだこの枠にある（別のアプリへ移っていない）ときだけ }
 end;
 
+{ WebView2 がフォーカスを受けた（クリックなどで）。この WebView にフォーカスがあると覚える（uCXRuntime の説明） }
+procedure TCMMonacoView.BrowserGotFocus(Sender: TObject);
+begin
+  TCXWVWindowParent(FWindowParent).NoteFocus(True, False);
+end;
+
 procedure TCMMonacoView.SetFocus;
 begin
   if FReady then
@@ -1518,6 +1526,7 @@ begin
     if FWindowParent.CanFocus then FWindowParent.SetFocus;
     FBrowser.SetFocus;   { WebView4Delphi の SetFocus ＝ Controller.MoveFocus(COREWEBVIEW2_MOVE_FOCUS_REASON_PROGRAMMATIC) }
     SendCmd('focus');
+    TCXWVWindowParent(FWindowParent).NoteFocus(False, True);   { ④ この WebView にフォーカスがあると覚え、少し遅らせて、もう一度 MoveFocus する（uCXRuntime の説明） }
   end
   else
     inherited SetFocus;

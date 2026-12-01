@@ -27,7 +27,11 @@
   GlobalWebView2Loader は、WebView4Delphi の uWVLoader の finalization が解放する。
 
   TCXWVWindowParent（TCTabBrowser_Design.md 9.1）：WebView2 を載せる窓。
-  窓が作り直されても（AnchorDocking でのドック・切り離しなど）、WebView2 を付け直す。 }
+  窓が作り直されても（AnchorDocking でのドック・切り離しなど）、WebView2 を付け直す。
+
+  WebView のフォーカスの覚え書き（TCXWebFocusTracker、TCTabBrowser_Design.md 9.2）：どの WebView にフォーカスがあるかを
+  アプリに 1 つ覚え、別のアプリから戻ったとき・LCL の部品から移したときに、MoveFocus を入れ直す（IME の窓が画面の左上に出る不具合・
+  入力が別の部品に入る不具合への対処）。 }
 unit uCXRuntime;
 
 {$mode objfpc}{$H+}
@@ -50,7 +54,18 @@ type
   protected
     procedure CreateWnd; override;
     procedure DestroyWnd; override;
+  public
+    { この窓の WebView にフォーカスがある、と覚える（フォーカスは別のプロセスの窓にあるので、LCL からは分からない）。
+      AFromEvent=True：WebView2 の OnGotFocus から呼ぶ（本当に WebView にフォーカスがあるときだけ覚える）
+      ASchedule=True：少し遅らせて、もう一度 MoveFocus する（SetFocus で移したあとに使う）
+      アプリが別のアプリから戻ったとき、戻る前に覚えていた WebView へ、フォーカスを入れ直す（下の説明） }
+    procedure NoteFocus(AFromEvent, ASchedule: Boolean);
+    procedure RegisterForFocusTracking;
   end;
+
+{ AControl の中の WebView に、フォーカスがあるか（フォーカスがあると覚えているか、実際にフォーカスがあるか）。
+  タブを切り替えたときに、切り替えた先のページへフォーカスを移すか、決めるのに使う }
+function CXWebFocusInside(AControl: TWinControl): Boolean;
 
 { AValue の中の %名前% を、置き換えた文字列を返す。
   ・名前の探し方：① AValues（「キー=値」の行。nil でもよい）のキー（大文字・小文字は区別しない）、② 無ければ Windows の環境変数
@@ -84,7 +99,7 @@ implementation
 
 uses
   uCXLang,
-  SysUtils, IniFiles, uWVLoader;
+  Windows, Forms, ExtCtrls, SysUtils, IniFiles, uWVLoader, uWVBrowserBase;
 
 const
   INI_NAME = 'WebView2.ini';
@@ -304,6 +319,7 @@ end;
 procedure TCXWVWindowParent.CreateWnd;
 begin
   inherited CreateWnd;
+  RegisterForFocusTracking;
   if not FParked then Exit;
   FParked := False;
   if (Browser <> nil) and Browser.Initialized then
@@ -312,6 +328,218 @@ begin
     Browser.IsVisible := FParkedVisible;
     UpdateSize;
   end;
+end;
+
+{ ================================================================== }
+{ WebView のフォーカスの覚え書き（IME の窓が画面の左上に出る不具合への対処）                 }
+{ ================================================================== }
+{ 【症状】別のアプリへ切り替えて戻る、LCL の部品（タブなど）から WebView2 へ SetFocus する、のあとに日本語を入力すると、
+  IME の変換候補の窓が、入力位置ではなく、画面の左上に出る。同じ MoveFocus をもう一度、少し遅らせて出すと直る。
+  なぜ 1 回だけだと崩れるのかは、確認できていない（WebView2 の中の動き）。
+  【もう一つの問題】別のアプリから戻ると、Windows は、LCL が知っている最後のフォーカス（TMemo など）へ戻してしまい、
+  WebView（TCMonacoEditor・TCcmd・TCTabBrowser）を操作していても、入力が別の部品へ入る。
+  LCL は、WebView の中のフォーカスを知らない（クリックは、別のプロセスの窓が受ける）。
+  【対処】どの WebView にフォーカスがあるかを、ここ 1 か所で覚える（アプリに 1 つ）。
+   ・WebView2 の OnGotFocus、または SetFocus の呼び出しで「この窓にある」と覚える
+   ・LCL の別の部品（入力欄など）にフォーカスが移ったら、忘れる
+   ・アプリが非アクティブになる時点で覚えていた窓を取っておき、アクティブに戻ったら、その窓の WebView へ MoveFocus する。
+     少し遅らせて、もう一度 MoveFocus する
+  その場では行わず、タイマーで、処理が終わってから行う（通知の途中でフォーカスを移すと IME が乱れる）。 }
+type
+  TCXWebFocusTracker = class(TComponent)
+  private
+    FOwner: TCXWVWindowParent;      { WebView にフォーカスがあると覚えている窓 }
+    FSnapshot: TCXWVWindowParent;   { アプリが非アクティブになった時点の FOwner }
+    FTimer: TTimer;
+    FPoll: TTimer;                  { 200ms ごとに、どの WebView にフォーカスがあるかを見る }
+    FList: TList;                   { 登録された WebView の窓 }
+    FStep: Integer;                 { 1=戻った直後の MoveFocus 待ち 2=2 回目の MoveFocus 待ち }
+    procedure Start(AStep, AInterval: Integer);
+    procedure TimerTick(Sender: TObject);
+    procedure PollTick(Sender: TObject);
+    procedure AppDeactivate(Sender: TObject);
+    procedure AppActivate(Sender: TObject);
+    procedure ActiveControlChanged(Sender: TObject; LastControl: TControl);
+  protected
+    procedure Notification(AComponent: TComponent; Operation: TOperation); override;
+  public
+    constructor Create(AOwner: TComponent); override;
+    destructor Destroy; override;
+    procedure Register(AWin: TCXWVWindowParent);
+    procedure Note(AWin: TCXWVWindowParent; AFromEvent, ASchedule: Boolean);
+    function OwnerInside(AControl: TWinControl): Boolean;
+  end;
+
+const
+  REFOCUS_FIRST_MS = 30;     { アプリが戻ってから、最初の MoveFocus までの時間（ミリ秒） }
+  REFOCUS_DELAY_MS = 150;    { 最初の MoveFocus から、2 回目の MoveFocus までの時間（ミリ秒） }
+
+var
+  GFocusTracker: TCXWebFocusTracker = nil;
+
+{ WebView の窓にフォーカスがあるか（フォーカスは別のプロセスの窓にあるが、入力の流れは同じなので GetFocus で分かる） }
+function HasWebFocus(AWin: TCXWVWindowParent): Boolean;
+var
+  H: HWND;
+begin
+  Result := False;
+  if (AWin = nil) or not AWin.HandleAllocated then Exit;
+  H := Windows.GetFocus;
+  Result := (H <> 0) and ((H = AWin.Handle) or IsChild(AWin.Handle, H));
+end;
+
+procedure MoveFocusTo(AWin: TCXWVWindowParent);
+begin
+  if (AWin = nil) or (AWin.Browser = nil) or not AWin.Browser.Initialized or not AWin.Visible then Exit;
+  { 先に LCL のフォーカスもこの窓にする（Windows は、アプリが戻ったとき、LCL が知っている最後のフォーカスへ戻すため） }
+  if AWin.CanFocus then AWin.SetFocus;
+  AWin.Browser.SetFocus;   { WebView4Delphi の SetFocus ＝ Controller.MoveFocus }
+end;
+
+constructor TCXWebFocusTracker.Create(AOwner: TComponent);
+begin
+  inherited Create(AOwner);
+  FTimer := TTimer.Create(Self);
+  FTimer.Enabled := False;
+  FTimer.OnTimer := @TimerTick;
+  FList := TList.Create;
+  FPoll := TTimer.Create(Self);
+  FPoll.Interval := 200;
+  FPoll.OnTimer := @PollTick;
+  FPoll.Enabled := True;
+  Application.AddOnDeactivateHandler(@AppDeactivate);
+  Application.AddOnActivateHandler(@AppActivate);
+  Screen.AddHandlerActiveControlChanged(@ActiveControlChanged);
+end;
+
+destructor TCXWebFocusTracker.Destroy;
+begin
+  Application.RemoveOnDeactivateHandler(@AppDeactivate);
+  Application.RemoveOnActivateHandler(@AppActivate);
+  Screen.RemoveHandlerActiveControlChanged(@ActiveControlChanged);
+  FList.Free;
+  FList := nil;
+  inherited Destroy;
+end;
+
+procedure TCXWebFocusTracker.Register(AWin: TCXWVWindowParent);
+begin
+  if (AWin = nil) or (FList.IndexOf(AWin) >= 0) then Exit;
+  FList.Add(AWin);
+  AWin.FreeNotification(Self);
+end;
+
+{ クリックで WebView にフォーカスが入っても、OnGotFocus が届かないことがある。
+  そこで、アプリが前面にあるあいだ、登録された窓の中に、フォーカスのある窓があれば、それを覚える }
+procedure TCXWebFocusTracker.PollTick(Sender: TObject);
+var
+  I: Integer;
+begin
+  if (FStep <> 0) or (Screen.ActiveForm = nil) then Exit;
+  for I := 0 to FList.Count - 1 do
+    if HasWebFocus(TCXWVWindowParent(FList[I])) then
+    begin
+      FOwner := TCXWVWindowParent(FList[I]);
+      Exit;
+    end;
+end;
+
+procedure TCXWebFocusTracker.Notification(AComponent: TComponent; Operation: TOperation);
+begin
+  inherited Notification(AComponent, Operation);
+  if Operation = opRemove then
+  begin
+    if AComponent = FOwner then FOwner := nil;
+    if AComponent = FSnapshot then FSnapshot := nil;
+    if FList <> nil then FList.Remove(AComponent);
+  end;
+end;
+
+procedure TCXWebFocusTracker.Start(AStep, AInterval: Integer);
+begin
+  FTimer.Enabled := False;
+  FStep := AStep;
+  FTimer.Interval := AInterval;
+  FTimer.Enabled := True;
+end;
+
+procedure TCXWebFocusTracker.Note(AWin: TCXWVWindowParent; AFromEvent, ASchedule: Boolean);
+begin
+  if AWin = nil then Exit;
+  { 入れ直しの最中（アプリが戻った直後、または SetFocus の直後）に届く OnGotFocus は、覚えない。
+    アプリが戻るとき、Windows が、以前フォーカスのあった別の WebView を選び直して、その通知が届くことがあるため }
+  if AFromEvent and (FStep <> 0) then Exit;
+  FOwner := AWin;
+  AWin.FreeNotification(Self);
+  if ASchedule then Start(2, REFOCUS_DELAY_MS);
+end;
+
+function TCXWebFocusTracker.OwnerInside(AControl: TWinControl): Boolean;
+var
+  I: Integer;
+begin
+  Result := False;
+  if AControl = nil then Exit;
+  if (FOwner <> nil) and AControl.IsParentOf(FOwner) then Exit(True);
+  for I := 0 to FList.Count - 1 do
+    if AControl.IsParentOf(TCXWVWindowParent(FList[I])) and HasWebFocus(TCXWVWindowParent(FList[I])) then Exit(True);
+end;
+
+procedure TCXWebFocusTracker.AppDeactivate(Sender: TObject);
+begin
+  FSnapshot := FOwner;
+end;
+
+procedure TCXWebFocusTracker.AppActivate(Sender: TObject);
+begin
+  if FSnapshot = nil then Exit;
+  FOwner := FSnapshot;
+  Start(1, REFOCUS_FIRST_MS);
+end;
+
+procedure TCXWebFocusTracker.TimerTick(Sender: TObject);
+var
+  Step: Integer;
+begin
+  FTimer.Enabled := False;
+  Step := FStep;
+  FStep := 0;
+  if (FOwner = nil) or (csDestroying in FOwner.ComponentState) then Exit;
+  { 2 回目は、まだ覚えている窓に、フォーカスがあるときだけ（その間に別の所へ移っていたら行わない） }
+  if (Step = 2) and not HasWebFocus(FOwner) then Exit;
+  MoveFocusTo(FOwner);
+  if Step = 1 then Start(2, REFOCUS_DELAY_MS);
+end;
+
+{ LCL の別の部品（入力欄など）にフォーカスが移ったら、WebView にはもうフォーカスがない }
+procedure TCXWebFocusTracker.ActiveControlChanged(Sender: TObject; LastControl: TControl);
+var
+  C: TControl;
+begin
+  if FOwner = nil then Exit;
+  C := Screen.ActiveControl;
+  if (C = nil) or (C = FOwner) or FOwner.IsParentOf(C) or C.IsParentOf(FOwner) then Exit;
+  FOwner := nil;
+end;
+
+function CXWebFocusInside(AControl: TWinControl): Boolean;
+begin
+  Result := (GFocusTracker <> nil) and GFocusTracker.OwnerInside(AControl);
+end;
+
+procedure TCXWVWindowParent.RegisterForFocusTracking;
+begin
+  if csDesigning in ComponentState then Exit;
+  if GFocusTracker = nil then GFocusTracker := TCXWebFocusTracker.Create(Application);
+  GFocusTracker.Register(Self);
+end;
+
+procedure TCXWVWindowParent.NoteFocus(AFromEvent, ASchedule: Boolean);
+begin
+  if csDesigning in ComponentState then Exit;
+  { 追跡係は、最初に使うときに 1 回だけ作る（このユニットは initialization を持たない。IDE の中では何も作らない） }
+  if GFocusTracker = nil then GFocusTracker := TCXWebFocusTracker.Create(Application);
+  GFocusTracker.Note(Self, AFromEvent, ASchedule);
 end;
 
 end.
