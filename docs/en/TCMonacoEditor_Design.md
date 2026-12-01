@@ -1,8 +1,8 @@
 # TCMonacoEditor Design Document
 
 Author: aotan083
-Date: 2026-11-24
-Version: 1.5
+Date: 2026-12-01
+Version: 1.6
 
 ---
 
@@ -781,6 +781,7 @@ view.OnDocListChange etc.
 - Focus is first moved to the editor's outer frame, and then WebView2's `MoveFocus` is asked to move it inside (the window inside WebView2 belongs to a separate Edge process, so it is not moved directly with Windows `SetFocus`).
 - If focus is moved to WebView2 in the middle of a notification or a button click, the IME state gets disturbed and input becomes impossible (the conversion window goes off screen). Therefore `ed.SetFocus` is done after the current processing ends via `QueueAsyncCall(AsyncSetFocus)`. Nothing is done for an editor that is invisible or unusable.
 - Because focus is inside WebView2, it cannot be tracked with `Form.ActiveControl`. When Monaco receives focus it notifies with `gotfocus`, and `TCMFormHook` records it.
+- When returning from another application, etc., Windows may give focus to the editor's outer frame (`TCMonacoEditor`, `TCMMonacoView`). It is not given to the window inside WebView2, so input does not arrive as it is (Japanese cannot be entered even with the IME on). It is received with `WM_SETFOCUS` (`WMSetFocus`) of the outer frame, not moved on the spot, and moved inside WebView2 after the current processing ends (`AsyncSetFocus`, `AsyncRefocus`). It is moved only if focus is still on the outer frame at that point (if it has moved to another application in the meantime, nothing is done).
 
 ### 5.6 Key Handling (MonacoAccelKeyDown)
 
@@ -1008,6 +1009,7 @@ end;
 | ` *` appears / does not disappear | `doc.settextifdiff`, `textsync`, `doc.dirty`, `marksaved` (4.2, 5.3) |
 | Freezes on dialogs or menus | Whether they are shown in the middle of a notification (5.4) |
 | The IME window goes off screen / input is impossible | Whether `SetFocus` is being called directly in the middle of a notification (5.5) |
+| Input is impossible after returning from another application | Whether `WMSetFocus` of the outer frame (`TCMonacoEditor`, `TCMMonacoView`) moves focus to WebView2 (5.5, 15) |
 | Form shortcuts do not work / run twice | The order in `MonacoAccelKeyDown`, `IsBuiltinKey` (5.6) |
 | Printing outputs the editor screen as is | Handling of `Ctrl+P` and `Ctrl+Shift+P` (5.6, 7.3) |
 | Mermaid diagrams are cut off in printing | `prepareprint`, `printready`, `@media print` (7.3) |
@@ -1072,3 +1074,24 @@ Steps for creating the code. Not included in the user manual.
 
 - `CMDarkBackColor(AColor)` (`uCmonacos.pas`): `CXDarkEditorBack` if `AColor = DefPreviewBackColorDark`, otherwise `AColor`.
 - The default values of the properties do not change (so reading `.lfm` is not affected). Light, and applications without a dark display, do not change.
+
+## 15. Changes in This Version (Input After Returning from Another Application)
+
+Steps for building the code. Not included in the user manual.
+
+### 15.1 Now and After
+
+| No | Item | Now (1.5): behavior and problem | After (1.6) | Reason for the change | Risk |
+|---|---|---|---|---|---|
+| 1 | When switching to another application and coming back | Windows gives focus to the editor's outer frame (`TCMonacoEditor`, `TCMMonacoView`). The outer frame does not move it inside WebView2, so keys do not reach Monaco and Japanese cannot be entered even with the IME on. In the test application, input after switching back did not arrive in 10 out of 10 tries | The outer frame receives `WM_SETFOCUS` and, after the current processing ends, moves focus inside WebView2 (5.5). In the same application, Japanese could be entered in 10 out of 10 tries | Input becomes impossible when switching between another application and this one while turning the IME on and off | Focus arrives slightly later. Switching by hand (Alt+Tab, etc.) and the position of the conversion candidate window itself were not checked |
+| 2 | `TCXWVWindowParent` (`uCXRuntime.pas`) | It was confirmed that `WM_SETFOCUS` does not arrive in the situation of switching back | Not changed | The cause is the outer frame, not this window | None |
+
+### 15.2 What to Change
+
+| No | File | Change |
+|---|---|---|
+| 1 | `uCmonacos.pas` | Add `LMessages` to uses. Add `WMSetFocus` (`message LM_SETFOCUS`) to `TCMonacoEditor`. After `inherited`, if `FMonaco` exists, is ready (`Ready`), and is not being destroyed (`csDestroying`), call `SetFocus` (it reserves, and moves focus with `AsyncSetFocus` after the current processing ends; 5.5) |
+| 2 | `uCmmonacoview.pas` | Add `LMessages` to uses. Add to `TCMMonacoView` the reservation flag `FRefocusPending`, `WMSetFocus` (`message LM_SETFOCUS`), and `AsyncRefocus`. `WMSetFocus`: after `inherited`, if `FReady`, nothing is reserved, and it is not being destroyed, `Application.QueueAsyncCall(@AsyncRefocus, 0)`. `AsyncRefocus`: clear the flag, and only if the window exists and `GetFocus = Handle` (focus is still on this outer frame), call `SetFocus` (the existing procedure). The reservation is canceled by `Application.RemoveAsyncCalls(Self)` in `Destroy` |
+| 3 | Other files | No change |
+
+- Published properties, methods, and events do not change.

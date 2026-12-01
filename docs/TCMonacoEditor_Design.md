@@ -1,8 +1,8 @@
 # TCMonacoEditor 設計書
 
 作者: aotan083
-日付: 2026-11-24
-版: 1.5
+日付: 2026-12-01
+版: 1.6
 
 ---
 
@@ -780,6 +780,7 @@ view.OnDocListChange など
 - フォーカスは、エディタの外枠に移してから、WebView2 の `MoveFocus` で中へ移してもらう（WebView2 の中のウィンドウは Edge の別のプロセスのものなので、Windows の `SetFocus` で直接移さない）。
 - 知らせの途中やボタンのクリックの途中でフォーカスを WebView2 に移すと、IME の状態が乱れて入力できなくなる（変換の窓が画面の外に出る）。そのため `ed.SetFocus` は `QueueAsyncCall(AsyncSetFocus)` で、今の処理が終わってから行う。見えない・使えないエディタでは何もしない。
 - フォーカスは WebView2 の中にあるため `Form.ActiveControl` では追えない。Monaco がフォーカスを受けたら `gotfocus` で知らせ、`TCMFormHook` が記録する。
+- 別のアプリから戻ったときなど、Windows がエディタの外枠（`TCMonacoEditor`・`TCMMonacoView`）にフォーカスを渡すことがある。WebView2 の中のウィンドウには渡らないため、そのままでは入力が届かない（IME をオンにしても日本語が入らない）。外枠の `WM_SETFOCUS`（`WMSetFocus`）で受け、その場では移さず、今の処理が終わってから WebView2 の中へ移す（`AsyncSetFocus`・`AsyncRefocus`）。移す時点でまだ外枠にフォーカスがあるときだけ移す（その間に別のアプリへ移っていれば何もしない）。
 
 ### 5.6 キーの処理（MonacoAccelKeyDown）
 
@@ -1007,6 +1008,7 @@ end;
 | ` *` が付く・消えない | `doc.settextifdiff`・`textsync`・`doc.dirty`・`marksaved`（4.2・5.3） |
 | ダイアログ・メニューで固まる | 知らせの途中で出していないか（5.4） |
 | IME の窓が画面の外に出る・入力できない | `SetFocus` を知らせの途中で直接していないか（5.5） |
+| 別のアプリから戻ると入力できない | 外枠（`TCMonacoEditor`・`TCMMonacoView`）の `WMSetFocus` が、WebView2 へ移しているか（5.5・15） |
 | フォームのショートカットが効かない・二重に動く | `MonacoAccelKeyDown` の順番、`IsBuiltinKey`（5.6） |
 | 印刷でエディタの画面がそのまま出る | `Ctrl+P`・`Ctrl+Shift+P` の扱い（5.6・7.3） |
 | Mermaid の図が印刷で欠ける | `prepareprint`・`printready`・`@media print`（7.3） |
@@ -1071,3 +1073,24 @@ end;
 
 - `CMDarkBackColor(AColor)`（`uCmonacos.pas`）：`AColor = DefPreviewBackColorDark` なら `CXDarkEditorBack`、そうでなければ `AColor`。
 - プロパティの既定値は変えない（`.lfm` の読み込みに影響しない）。ライトと、ダーク表示でないアプリは変わらない。
+
+## 15. この版の変更（別のアプリから戻ったときの入力）
+
+コードを作るための手順。取説には入れない。
+
+### 15.1 今と変更後
+
+| No | 項目 | 今（1.5）の動作・問題点 | 変更後（1.6） | 変える理由 | リスク |
+|---|---|---|---|---|---|
+| 1 | 別のアプリへ切り替えて戻ったとき | Windows が、エディタの外枠（`TCMonacoEditor`・`TCMMonacoView`）にフォーカスを渡す。外枠は WebView2 の中へ移さないので、キーが Monaco に届かず、IME をオンにしても日本語が入力できない。確認用のアプリで、切り替えて戻った後の入力が 10 回中 10 回とも届かなかった | 外枠が `WM_SETFOCUS` を受け、今の処理が終わってから WebView2 の中へ移す（5.5）。同じアプリで、10 回中 10 回、日本語を入力できた | 別のアプリと切り替えながら、IME をオン・オフして日本語を入力する使い方で、入力できなくなるため | フォーカスが、わずかに遅れて入る。手作業（Alt+Tab など）での切り替えと、変換候補の窓の位置そのものは、確かめていない |
+| 2 | `TCXWVWindowParent`（`uCXRuntime.pas`） | 切り替えて戻る場面では、`WM_SETFOCUS` が届かないことを確かめた | 変えない | 原因は外枠で、この窓ではないため | なし |
+
+### 15.2 直す所
+
+| No | ファイル | 変更 |
+|---|---|---|
+| 1 | `uCmonacos.pas` | uses に `LMessages` を足す。`TCMonacoEditor` に `WMSetFocus`（`message LM_SETFOCUS`）を足す。`inherited` のあと、`FMonaco` があり、準備ができていて（`Ready`）、壊している途中（`csDestroying`）でなければ、`SetFocus`（予約して、今の処理が終わってから `AsyncSetFocus` で移す。5.5）を呼ぶ |
+| 2 | `uCmmonacoview.pas` | uses に `LMessages` を足す。`TCMMonacoView` に、予約済みの印 `FRefocusPending`、`WMSetFocus`（`message LM_SETFOCUS`）、`AsyncRefocus` を足す。`WMSetFocus`：`inherited` のあと、`FReady` で、予約がなく、壊している途中でなければ、`Application.QueueAsyncCall(@AsyncRefocus, 0)`。`AsyncRefocus`：予約の印を戻し、窓があって `GetFocus = Handle`（まだこの外枠にフォーカスがある）ときだけ、`SetFocus`（既存の手順）を呼ぶ。`Destroy` の `Application.RemoveAsyncCalls(Self)` で、予約は取り消される |
+| 3 | ほかのファイル | 変更なし |
+
+- 公開しているプロパティ・メソッド・イベントは変えない。

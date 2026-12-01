@@ -33,7 +33,7 @@ interface
 
 uses
   Windows, Classes, SysUtils, Controls, Forms, ExtCtrls, Graphics, Dialogs, Menus,
-  LCLType, ActnList, Registry, ShellApi,
+  LCLType, LMessages, ActnList, Registry, ShellApi,
   uCPageControl, uCStatusBar, ucmmonacoview, ucmdpreview, CMonacoTabs, CMonacoPreview, CMonacoFindDlg;
 
 type
@@ -407,6 +407,7 @@ type
     procedure Notification(AComponent: TComponent; Operation: TOperation); override;
     { ショートカット用のキー。override して inherited を呼ぶと OnKeyDown が呼ばれる（TWinControl と同じ） }
     procedure KeyDown(var Key: Word; Shift: TShiftState); override;
+    procedure WMSetFocus(var Msg: TLMSetFocus); message LM_SETFOCUS;
   public
     constructor Create(AOwner: TComponent); override;
     destructor Destroy; override;
@@ -1102,6 +1103,14 @@ begin
   if FHook = nil then Exit;
   FHook.AddEditor(Self);
   FHook.FreeNotification(Self);
+end;
+
+{ 別のアプリから戻ったときなど、Windows がこの枠にフォーカスを渡すことがある。WebView は中の別のウィンドウなので、
+  そのままでは入力が届かない。SetFocus（予約して、処理が終わってから WebView へ移す）に任せる }
+procedure TCMonacoEditor.WMSetFocus(var Msg: TLMSetFocus);
+begin
+  inherited;
+  if (FMonaco <> nil) and FMonaco.Ready and not (csDestroying in ComponentState) then SetFocus;
 end;
 
 procedure TCMonacoEditor.SetFocus;

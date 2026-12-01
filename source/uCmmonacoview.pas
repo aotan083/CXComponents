@@ -32,7 +32,7 @@ unit ucmmonacoview;
 interface
 
 uses
-  Windows, Classes, SysUtils, Controls, Forms, ExtCtrls, Clipbrd, Menus, LCLType,
+  Windows, Classes, SysUtils, Controls, Forms, ExtCtrls, Clipbrd, Menus, LCLType, LMessages,
   LazUTF8, LConvEncoding,
   uWVBrowser, uWVWindowParent, uWVLoader, uWVTypes, uWVTypeLibrary,
   uWVEvents, uWVCoreWebView2Args, uWVCoreWebView2ObjectCollectionView, uWVCoreWebView2File;
@@ -89,6 +89,7 @@ type
     FInitTimer: TTimer;
     FBrowserCreated: Boolean;
     FReady: Boolean;
+    FRefocusPending: Boolean;     { Windows から来たフォーカスを WebView へ移す予約済み }
     FDocs: TList;
     FActive: Integer;
     FNextId: Integer;
@@ -238,6 +239,8 @@ type
     procedure SetDocumentLanguage(AIndex: Integer; const AValue: string);
   protected
     procedure CreateWnd; override;
+    procedure WMSetFocus(var Msg: TLMSetFocus); message LM_SETFOCUS;
+    procedure AsyncRefocus(Data: PtrInt);
   public
     constructor Create(AOwner: TComponent); override;
     destructor Destroy; override;
@@ -1482,6 +1485,25 @@ begin
   if I >= 0 then AList.Delete(I);
   AList.Insert(0, S);
   while AList.Count > MAX_HISTORY do AList.Delete(AList.Count - 1);
+end;
+
+{ 別のアプリから戻ったときなど、Windows がこの枠にフォーカスを渡すことがある。WebView は中の別のウィンドウなので、
+  そのままでは入力が届かない（IME の窓が左上に出る・日本語が入らない原因）。
+  その場では移さず（通知の途中で移すと IME が乱れる。設計書 11.5）、処理が終わってから SetFocus と同じ手順で移す }
+procedure TCMMonacoView.WMSetFocus(var Msg: TLMSetFocus);
+begin
+  inherited;
+  if FReady and not FRefocusPending and not (csDestroying in ComponentState) then
+  begin
+    FRefocusPending := True;
+    Application.QueueAsyncCall(@AsyncRefocus, 0);
+  end;
+end;
+
+procedure TCMMonacoView.AsyncRefocus(Data: PtrInt);
+begin
+  FRefocusPending := False;
+  if HandleAllocated and (GetFocus = Handle) then SetFocus;   { まだこの枠にある（別のアプリへ移っていない）ときだけ }
 end;
 
 procedure TCMMonacoView.SetFocus;
