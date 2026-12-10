@@ -1,0 +1,9 @@
+このフォルダの外部ライブラリと、そのライセンス
+
+marked 18.0.13               MIT           https://github.com/markedjs/marked
+DOMPurify 3.4.15             MPL-2.0 OR Apache-2.0   https://github.com/cure53/DOMPurify
+highlight.js 11.12.0         BSD-3-Clause  https://github.com/highlightjs/highlight.js
+  (@highlightjs/cdn-assets 経由。highlight.min.js, languages\*.min.js, github*.min.css)
+github-markdown-css 5.9.0    MIT           https://github.com/sindresorhus/github-markdown-css
+
+各ライブラリのライセンス全文は、それぞれの配布元（npm パッケージ）に含まれています。

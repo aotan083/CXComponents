@@ -13,6 +13,8 @@ backup/
 *.lps
 *.res
 !packages/*.res
+# プレビュー用の JS/CSS ライブラリ（ビルド出力ではない）は公開する
+!runtime/preview/lib/
 
 # 公開しないもの
 WebView2Loader.dll
