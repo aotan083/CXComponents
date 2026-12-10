@@ -1,0 +1,921 @@
+object MainForm: TMainForm
+  Left = 200
+  Height = 760
+  Top = 120
+  Width = 1200
+  AllowDropFiles = True
+  Caption = 'cxSheet'
+  Icon.Data = {
+    BE0C00000000010001002020000001001800A80C000016000000280000002000
+    0000400000000100180000000000000C00006400000064000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+    FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+    FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF00
+    0000000000000000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+    FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+    FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF00
+    0000000000000000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+    FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+    FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF00
+    0000000000000000000000000000000000FFFFFFFFFFFFFFFFFF808080808080
+    FFFFFFFFFFFF8080808080808080808080808080808080808080808080808080
+    80FFFFFFFFFFFF808080808080808080808080808080FFFFFFFFFFFFFFFFFF00
+    0000000000000000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+    FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+    FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF00
+    0000000000000000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+    FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+    FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF00
+    0000000000000000000000000000000000FFFFFFFFFFFFFFFFFF808080808080
+    FFFFFFFFFFFF8080808080808080808080808080808080808080808080808080
+    80FFFFFFFFFFFF808080808080808080808080808080FFFFFFFFFFFFFFFFFF00
+    0000000000000000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+    FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+    FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF00
+    0000000000000000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+    FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+    FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF00
+    0000000000000000000000000000000000FFFFFFFFFFFFFFFFFF808080808080
+    FFFFFFFFFFFF8080808080808080808080808080808080808080808080808080
+    80FFFFFFFFFFFF808080808080808080808080808080FFFFFFFFFFFFFFFFFF00
+    0000000000000000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+    FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+    FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF00
+    0000000000000000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+    FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+    FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF00
+    0000000000000000000000000000000000FFFFFFFFFFFFFFFFFF808080808080
+    FFFFFFFFFFFF8080808080808080808080808080808080808080808080808080
+    80FFFFFFFFFFFF808080808080808080808080808080FFFFFFFFFFFFFFFFFF00
+    0000000000000000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+    FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+    FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF00
+    0000000000000000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+    FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+    FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF00
+    0000000000000000000000000000000000FFFFFFFFFFFFFFFFFF808080808080
+    FFFFFFFFFFFF8080808080808080808080808080808080808080808080808080
+    80FFFFFFFFFFFF808080808080808080808080808080FFFFFFFFFFFFFFFFFF00
+    0000000000000000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+    FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+    FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF00
+    0000000000000000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+    FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+    FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF00
+    0000000000000000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+    FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+    FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF00
+    0000000000000000000000000000800000800000800000800000800000800000
+    8000008000008000008000008000008000008000008000008000008000008000
+    0080000080000080000080000080000080000080000080000080000080000080
+    0000000000000000000000000000800000800000800000800000800000800000
+    8000008000008000008000008000008000008000008000008000008000008000
+    0080000080000080000080000080000080000080000080000080000080000080
+    0000000000000000000000000000800000800000800000800000800000800000
+    8000008000008000008000008000008000008000008000008000008000008000
+    0080000080000080000080000080000080000080000080000080000080000080
+    0000000000000000000000000000800000800000800000800000800000800000
+    8000008000008000008000008000008000008000008000008000008000008000
+    0080000080000080000080000080000080000080000080000080000080000080
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000000000000000000000000000000000000000000000000000000000000000
+    0000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000
+    0000F0000000F0000000F0000000F0000000F0000000F0000000F0000000F000
+    0000F0000000F0000000F0000000F0000000F0000000F0000000F0000000F000
+    0000F0000000F0000000F0000000F0000000F0000000F0000000F0000000FFFF
+    FFFF
+  }
+  Menu = MainMenu1
+  Position = poScreenCenter
+  LCLVersion = '5.0.1.0'
+  OnCloseQuery = FormCloseQuery
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnDropFiles = FormDropFiles
+  object MainMenu1: TMainMenu
+    Left = 40
+    Top = 40
+    object miFile: TMenuItem
+      Caption = 'ファイル(&F)'
+      object miFileNew: TMenuItem
+        Caption = '新規(&N)'
+        ShortCut = 16462
+        OnClick = FileNewClick
+      end
+      object miFileOpen: TMenuItem
+        Caption = '開く(&O)...'
+        ShortCut = 16463
+        OnClick = FileOpenClick
+      end
+      object miFileRecent: TMenuItem
+        Caption = '最近使ったファイル(&R)'
+      end
+      object miSep1: TMenuItem
+        Caption = '-'
+      end
+      object miFileSave: TMenuItem
+        Caption = '上書き保存(&S)'
+        ShortCut = 16467
+        OnClick = FileSaveClick
+      end
+      object miFileSaveAs: TMenuItem
+        Caption = '名前を付けて保存(&A)...'
+        ShortCut = 123
+        OnClick = FileSaveAsClick
+      end
+      object miSep2: TMenuItem
+        Caption = '-'
+      end
+      object miFileImport: TMenuItem
+        Caption = 'インポート(&I)'
+        object miImportCsv: TMenuItem
+          Caption = 'テキストまたは CSV から(&T)...'
+          OnClick = ImportCsvClick
+        end
+      end
+      object miFileExport: TMenuItem
+        Caption = 'エクスポート(&E)'
+        object miExportCsvUtf8: TMenuItem
+          Caption = 'CSV UTF-8 (BOM 付き)(&U)...'
+          OnClick = ExportClick
+        end
+        object miExportCsvSjis: TMenuItem
+          Caption = 'CSV Shift_JIS(&S)...'
+          OnClick = ExportClick
+        end
+        object miSep3: TMenuItem
+          Caption = '-'
+        end
+        object miExportHtml: TMenuItem
+          Caption = 'Web ページ (HTML)(&H)...'
+          OnClick = ExportClick
+        end
+        object miExportMd: TMenuItem
+          Caption = 'Markdown の表(&M)...'
+          OnClick = ExportClick
+        end
+        object miExportWiki: TMenuItem
+          Caption = 'Wiki の表(&W)...'
+          OnClick = ExportClick
+        end
+      end
+      object miSep4: TMenuItem
+        Caption = '-'
+      end
+      object miFileInfo: TMenuItem
+        Caption = '情報(&I)...'
+        OnClick = FileInfoClick
+      end
+      object miSep5: TMenuItem
+        Caption = '-'
+      end
+      object miFileExit: TMenuItem
+        Caption = '終了(&X)'
+        ShortCut = 32883
+        OnClick = FileExitClick
+      end
+    end
+    object miEdit: TMenuItem
+      Caption = '編集(&E)'
+      object miUndo: TMenuItem
+        Caption = '元に戻す(&U)'
+        ShortCut = 16474
+        OnClick = CmdClick
+      end
+      object miRedo: TMenuItem
+        Caption = 'やり直し(&R)'
+        ShortCut = 16473
+        OnClick = CmdClick
+      end
+      object miSep6: TMenuItem
+        Caption = '-'
+      end
+      object miCut: TMenuItem
+        Caption = '切り取り(&T)'
+        ShortCut = 16472
+        OnClick = CmdClick
+      end
+      object miCopy: TMenuItem
+        Caption = 'コピー(&C)'
+        ShortCut = 16451
+        OnClick = CmdClick
+      end
+      object miPaste: TMenuItem
+        Caption = '貼り付け(&P)'
+        ShortCut = 16470
+        OnClick = CmdClick
+      end
+      object miPasteSpecial: TMenuItem
+        Caption = '形式を選択して貼り付け(&S)'
+        object miPasteValues: TMenuItem
+          Caption = '値(&V)'
+          OnClick = CmdClick
+        end
+        object miPasteFormats: TMenuItem
+          Caption = '書式(&T)'
+          OnClick = CmdClick
+        end
+      end
+      object miFormatPainter: TMenuItem
+        Caption = '書式のコピー/貼り付け(&F)'
+        OnClick = CmdClick
+      end
+      object miSep7: TMenuItem
+        Caption = '-'
+      end
+      object miFill: TMenuItem
+        Caption = 'フィル(&I)'
+        object miFillDown: TMenuItem
+          Caption = '下方向へコピー(&D)'
+          ShortCut = 16452
+          OnClick = CmdClick
+        end
+        object miFillRight: TMenuItem
+          Caption = '右方向へコピー(&R)'
+          ShortCut = 16466
+          OnClick = CmdClick
+        end
+        object miFillUp: TMenuItem
+          Caption = '上方向へコピー(&U)'
+          OnClick = CmdClick
+        end
+        object miFillLeft: TMenuItem
+          Caption = '左方向へコピー(&L)'
+          OnClick = CmdClick
+        end
+        object miSep8: TMenuItem
+          Caption = '-'
+        end
+        object miFillSeries: TMenuItem
+          Caption = '連続データの作成(&S)...'
+          OnClick = CmdClick
+        end
+      end
+      object miClear: TMenuItem
+        Caption = 'クリア(&A)'
+        object miClearAll: TMenuItem
+          Caption = 'すべて(&A)'
+          OnClick = CmdClick
+        end
+        object miClearFormats: TMenuItem
+          Caption = '書式(&F)'
+          OnClick = CmdClick
+        end
+        object miClearContents: TMenuItem
+          Caption = '数式と値(&C)'
+          ShortCut = 46
+          OnClick = CmdClick
+        end
+        object miClearComments: TMenuItem
+          Caption = 'コメント(&M)'
+          OnClick = CmdClick
+        end
+        object miClearLinks: TMenuItem
+          Caption = 'ハイパーリンク(&L)'
+          OnClick = CmdClick
+        end
+      end
+      object miDeleteCells: TMenuItem
+        Caption = '削除(&D)...'
+        ShortCut = 16573
+        OnClick = CmdClick
+      end
+      object miSep9: TMenuItem
+        Caption = '-'
+      end
+      object miSheetOps: TMenuItem
+        Caption = 'シート(&H)'
+        object miSheetDelete: TMenuItem
+          Caption = 'シートの削除(&D)'
+          OnClick = SheetDeleteClick
+        end
+        object miSheetMoveLeft: TMenuItem
+          Caption = '左へ移動(&L)'
+          OnClick = SheetMoveClick
+        end
+        object miSheetMoveRight: TMenuItem
+          Caption = '右へ移動(&R)'
+          OnClick = SheetMoveClick
+        end
+      end
+      object miSep10: TMenuItem
+        Caption = '-'
+      end
+      object miFind: TMenuItem
+        Caption = '検索(&F)...'
+        ShortCut = 16454
+        OnClick = FindClick
+      end
+      object miReplace: TMenuItem
+        Caption = '置換(&E)...'
+        ShortCut = 16456
+        OnClick = FindClick
+      end
+      object miGoTo: TMenuItem
+        Caption = 'ジャンプ(&G)...'
+        ShortCut = 16455
+        OnClick = GoToClick
+      end
+      object miSep11: TMenuItem
+        Caption = '-'
+      end
+      object miSelectAll: TMenuItem
+        Caption = 'すべて選択(&L)'
+        ShortCut = 16449
+        OnClick = SelectAllClick
+      end
+    end
+    object miView: TMenuItem
+      Caption = '表示(&V)'
+      object miViewToolbar: TMenuItem
+        Caption = 'ボタン列 (リボン)(&R)'
+        OnClick = ViewPartClick
+      end
+      object miViewFormulaBar: TMenuItem
+        Caption = '数式バー(&F)'
+        OnClick = ViewPartClick
+      end
+      object miViewTabs: TMenuItem
+        Caption = 'シート見出し(&T)'
+        OnClick = ViewPartClick
+      end
+      object miViewStatusBar: TMenuItem
+        Caption = 'ステータスバー(&S)'
+        OnClick = ViewPartClick
+      end
+      object miSep12: TMenuItem
+        Caption = '-'
+      end
+      object miViewGrid: TMenuItem
+        Caption = '目盛線(&G)'
+        OnClick = ViewPartClick
+      end
+      object miViewHeaders: TMenuItem
+        Caption = '行列番号(&H)'
+        OnClick = ViewPartClick
+      end
+      object miSep13: TMenuItem
+        Caption = '-'
+      end
+      object miFreeze: TMenuItem
+        Caption = 'ウィンドウ枠の固定(&F)'
+        object miFreezeHere: TMenuItem
+          Caption = 'ウィンドウ枠の固定(&F)'
+          OnClick = CmdClick
+        end
+        object miFreezeRows: TMenuItem
+          Caption = '選んだ行の上で固定(&R)'
+          OnClick = CmdClick
+        end
+        object miFreezeCols: TMenuItem
+          Caption = '選んだ列の左で固定(&C)'
+          OnClick = CmdClick
+        end
+        object miFreezeTopRow: TMenuItem
+          Caption = '先頭行の固定(&T)'
+          OnClick = CmdClick
+        end
+        object miFreezeFirstCol: TMenuItem
+          Caption = '先頭列の固定(&L)'
+          OnClick = CmdClick
+        end
+        object miSep14: TMenuItem
+          Caption = '-'
+        end
+        object miUnfreeze: TMenuItem
+          Caption = 'ウィンドウ枠固定の解除(&U)'
+          OnClick = CmdClick
+        end
+      end
+      object miZoom: TMenuItem
+        Caption = 'ズーム(&Z)'
+        object miZoom200: TMenuItem
+          Caption = '200%'
+          GroupIndex = 1
+          RadioItem = True
+          OnClick = ZoomClick
+        end
+        object miZoom150: TMenuItem
+          Caption = '150%'
+          GroupIndex = 1
+          RadioItem = True
+          OnClick = ZoomClick
+        end
+        object miZoom100: TMenuItem
+          Caption = '100%'
+          GroupIndex = 1
+          RadioItem = True
+          OnClick = ZoomClick
+        end
+        object miZoom75: TMenuItem
+          Caption = '75%'
+          GroupIndex = 1
+          RadioItem = True
+          OnClick = ZoomClick
+        end
+        object miZoom50: TMenuItem
+          Caption = '50%'
+          GroupIndex = 1
+          RadioItem = True
+          OnClick = ZoomClick
+        end
+        object miSep15: TMenuItem
+          Caption = '-'
+        end
+        object miZoomIn: TMenuItem
+          Caption = '拡大(&I)'
+          OnClick = ZoomStepClick
+        end
+        object miZoomOut: TMenuItem
+          Caption = '縮小(&O)'
+          OnClick = ZoomStepClick
+        end
+      end
+    end
+    object miInsert: TMenuItem
+      Caption = '挿入(&I)'
+      object miInsertCells: TMenuItem
+        Caption = 'セル(&E)...'
+        OnClick = CmdClick
+      end
+      object miInsertRows: TMenuItem
+        Caption = '行(&R)'
+        OnClick = CmdClick
+      end
+      object miInsertCols: TMenuItem
+        Caption = '列(&C)'
+        OnClick = CmdClick
+      end
+      object miInsertSheet: TMenuItem
+        Caption = 'ワークシート(&W)'
+        ShortCut = 8314
+        OnClick = InsertSheetClick
+      end
+      object miSep16: TMenuItem
+        Caption = '-'
+      end
+      object miInsertFunction: TMenuItem
+        Caption = '関数(&F)...'
+        ShortCut = 8306
+        OnClick = CmdClick
+      end
+      object miSep17: TMenuItem
+        Caption = '-'
+      end
+      object miInsertComment: TMenuItem
+        Caption = 'コメント(&M)...'
+        OnClick = CmdClick
+      end
+      object miInsertImage: TMenuItem
+        Caption = '図 (画像)(&P)...'
+        OnClick = InsertImageClick
+      end
+      object miInsertLink: TMenuItem
+        Caption = 'ハイパーリンク(&I)...'
+        ShortCut = 16459
+        OnClick = CmdClick
+      end
+      object miSep18: TMenuItem
+        Caption = '-'
+      end
+      object miInsertTable: TMenuItem
+        Caption = 'テーブル(&T)...'
+        ShortCut = 16468
+        OnClick = CmdClick
+      end
+    end
+    object miFormat: TMenuItem
+      Caption = '書式(&O)'
+      object miFormatCells: TMenuItem
+        Caption = 'セル(&E)...'
+        ShortCut = 16433
+        OnClick = CmdClick
+      end
+      object miFmtRow: TMenuItem
+        Caption = '行(&R)'
+        object miRowHeight: TMenuItem
+          Caption = '高さ(&E)...'
+          OnClick = CmdClick
+        end
+        object miRowAutoFit: TMenuItem
+          Caption = '自動調整(&A)'
+          OnClick = CmdClick
+        end
+        object miRowHide: TMenuItem
+          Caption = '表示しない(&H)'
+          OnClick = CmdClick
+        end
+        object miRowShow: TMenuItem
+          Caption = '再表示(&U)'
+          OnClick = CmdClick
+        end
+      end
+      object miFmtCol: TMenuItem
+        Caption = '列(&C)'
+        object miColWidth: TMenuItem
+          Caption = '幅(&W)...'
+          OnClick = CmdClick
+        end
+        object miColAutoFit: TMenuItem
+          Caption = '選択範囲に合わせる(&A)'
+          OnClick = CmdClick
+        end
+        object miColHide: TMenuItem
+          Caption = '表示しない(&H)'
+          OnClick = CmdClick
+        end
+        object miColShow: TMenuItem
+          Caption = '再表示(&U)'
+          OnClick = CmdClick
+        end
+      end
+      object miFmtSheet: TMenuItem
+        Caption = 'シート(&H)'
+        object miSheetRename: TMenuItem
+          Caption = '名前の変更(&R)...'
+          OnClick = SheetRenameClick
+        end
+        object miSheetHide: TMenuItem
+          Caption = '表示しない(&H)'
+          OnClick = SheetHideClick
+        end
+        object miSheetUnhide: TMenuItem
+          Caption = '再表示(&U)...'
+          OnClick = SheetUnhideClick
+        end
+      end
+      object miSep19: TMenuItem
+        Caption = '-'
+      end
+      object miFmtFont: TMenuItem
+        Caption = 'フォント(&F)'
+        object miBold: TMenuItem
+          Caption = '太字(&B)'
+          ShortCut = 16450
+          OnClick = CmdClick
+        end
+        object miItalic: TMenuItem
+          Caption = '斜体(&I)'
+          ShortCut = 16457
+          OnClick = CmdClick
+        end
+        object miUnderline: TMenuItem
+          Caption = '下線(&U)'
+          ShortCut = 16469
+          OnClick = CmdClick
+        end
+        object miStrike: TMenuItem
+          Caption = '取り消し線(&K)'
+          ShortCut = 16437
+          OnClick = CmdClick
+        end
+        object miSep20: TMenuItem
+          Caption = '-'
+        end
+        object miFontGrow: TMenuItem
+          Caption = 'フォント サイズの拡大(&G)'
+          OnClick = CmdClick
+        end
+        object miFontShrink: TMenuItem
+          Caption = 'フォント サイズの縮小(&S)'
+          OnClick = CmdClick
+        end
+        object miSep21: TMenuItem
+          Caption = '-'
+        end
+        object miFontColor: TMenuItem
+          Caption = 'フォントの色(&C)...'
+          OnClick = ColorClick
+        end
+        object miFillColor: TMenuItem
+          Caption = '塗りつぶしの色(&F)...'
+          OnClick = ColorClick
+        end
+      end
+      object miFmtAlign: TMenuItem
+        Caption = '配置(&A)'
+        object miAlignLeft: TMenuItem
+          Caption = '左揃え(&L)'
+          OnClick = CmdClick
+        end
+        object miAlignCenter: TMenuItem
+          Caption = '中央揃え(&C)'
+          OnClick = CmdClick
+        end
+        object miAlignRight: TMenuItem
+          Caption = '右揃え(&R)'
+          OnClick = CmdClick
+        end
+        object miSep22: TMenuItem
+          Caption = '-'
+        end
+        object miAlignTop: TMenuItem
+          Caption = '上揃え(&T)'
+          OnClick = CmdClick
+        end
+        object miAlignMiddle: TMenuItem
+          Caption = '上下中央揃え(&M)'
+          OnClick = CmdClick
+        end
+        object miAlignBottom: TMenuItem
+          Caption = '下揃え(&B)'
+          OnClick = CmdClick
+        end
+        object miSep23: TMenuItem
+          Caption = '-'
+        end
+        object miWrap: TMenuItem
+          Caption = '折り返して全体を表示する(&W)'
+          OnClick = CmdClick
+        end
+        object miSep24: TMenuItem
+          Caption = '-'
+        end
+        object miIndentInc: TMenuItem
+          Caption = 'インデントを増やす(&I)'
+          OnClick = CmdClick
+        end
+        object miIndentDec: TMenuItem
+          Caption = 'インデントを減らす(&D)'
+          OnClick = CmdClick
+        end
+      end
+      object miFmtMerge: TMenuItem
+        Caption = 'セルの結合(&M)'
+        object miMergeCenter: TMenuItem
+          Caption = 'セルを結合して中央揃え(&C)'
+          OnClick = CmdClick
+        end
+        object miMergeAcross: TMenuItem
+          Caption = '横方向に結合(&A)'
+          OnClick = CmdClick
+        end
+        object miMerge: TMenuItem
+          Caption = 'セルの結合(&M)'
+          OnClick = CmdClick
+        end
+        object miUnmerge: TMenuItem
+          Caption = 'セル結合の解除(&U)'
+          OnClick = CmdClick
+        end
+      end
+      object miFmtNumber: TMenuItem
+        Caption = '表示形式(&N)'
+        object miCurrency: TMenuItem
+          Caption = '通貨 (¥)(&Y)'
+          ShortCut = 24628
+          OnClick = CmdClick
+        end
+        object miCurrencyUSD: TMenuItem
+          Caption = '通貨 ($)(&D)'
+          OnClick = CmdClick
+        end
+        object miCurrencyEUR: TMenuItem
+          Caption = '通貨 (€)(&E)'
+          OnClick = CmdClick
+        end
+        object miCurrencyGBP: TMenuItem
+          Caption = '通貨 (£)(&G)'
+          OnClick = CmdClick
+        end
+        object miSep25: TMenuItem
+          Caption = '-'
+        end
+        object miPercent: TMenuItem
+          Caption = 'パーセント スタイル(&P)'
+          ShortCut = 24629
+          OnClick = CmdClick
+        end
+        object miThousands: TMenuItem
+          Caption = '桁区切りスタイル(&K)'
+          OnClick = CmdClick
+        end
+        object miSep26: TMenuItem
+          Caption = '-'
+        end
+        object miDecimalInc: TMenuItem
+          Caption = '小数点以下の表示桁数を増やす(&I)'
+          OnClick = CmdClick
+        end
+        object miDecimalDec: TMenuItem
+          Caption = '小数点以下の表示桁数を減らす(&R)'
+          OnClick = CmdClick
+        end
+      end
+      object miFmtBorder: TMenuItem
+        Caption = '罫線(&B)'
+        object miBorderAll: TMenuItem
+          Caption = '格子(&A)'
+          OnClick = BorderClick
+        end
+        object miBorderOutline: TMenuItem
+          Caption = '外枠(&S)'
+          OnClick = BorderClick
+        end
+        object miSep27: TMenuItem
+          Caption = '-'
+        end
+        object miBorderTop: TMenuItem
+          Caption = '上罫線(&P)'
+          OnClick = BorderClick
+        end
+        object miBorderBottom: TMenuItem
+          Caption = '下罫線(&O)'
+          OnClick = BorderClick
+        end
+        object miBorderLeft: TMenuItem
+          Caption = '左罫線(&L)'
+          OnClick = BorderClick
+        end
+        object miBorderRight: TMenuItem
+          Caption = '右罫線(&R)'
+          OnClick = BorderClick
+        end
+        object miSep28: TMenuItem
+          Caption = '-'
+        end
+        object miBorderNone: TMenuItem
+          Caption = '枠なし(&N)'
+          OnClick = BorderClick
+        end
+      end
+      object miSep29: TMenuItem
+        Caption = '-'
+      end
+      object miFmtCond: TMenuItem
+        Caption = '条件付き書式(&D)'
+        object miCondNew: TMenuItem
+          Caption = '新しいルール(&N)...'
+          OnClick = CmdClick
+        end
+        object miCondClear: TMenuItem
+          Caption = '選択したセルからルールをクリア(&C)'
+          OnClick = CmdClick
+        end
+      end
+      object miFmtTable: TMenuItem
+        Caption = 'テーブルとして書式設定(&T)...'
+        OnClick = CmdClick
+      end
+    end
+    object miFormula: TMenuItem
+      Caption = '数式(&M)'
+      object miFxInsert: TMenuItem
+        Caption = '関数の挿入(&F)...'
+        ShortCut = 8306
+        OnClick = CmdClick
+      end
+      object miAutoSumMenu: TMenuItem
+        Caption = 'オート SUM(&U)'
+        object miAutoSum: TMenuItem
+          Caption = '合計(&S)'
+          OnClick = CmdClick
+        end
+        object miAutoAverage: TMenuItem
+          Caption = '平均(&A)'
+          OnClick = CmdClick
+        end
+        object miAutoCount: TMenuItem
+          Caption = '数値の個数(&C)'
+          OnClick = CmdClick
+        end
+        object miAutoMax: TMenuItem
+          Caption = '最大値(&M)'
+          OnClick = CmdClick
+        end
+        object miAutoMin: TMenuItem
+          Caption = '最小値(&I)'
+          OnClick = CmdClick
+        end
+      end
+      object miSep30: TMenuItem
+        Caption = '-'
+      end
+      object miNameDefine: TMenuItem
+        Caption = '名前の定義(&D)...'
+        ShortCut = 16498
+        OnClick = NameDefineClick
+      end
+      object miNameList: TMenuItem
+        Caption = '名前の一覧(&L)...'
+        OnClick = NameListClick
+      end
+      object miSep31: TMenuItem
+        Caption = '-'
+      end
+      object miCalcMode: TMenuItem
+        Caption = '計算方法の設定(&C)'
+        object miCalcAuto: TMenuItem
+          Caption = '自動(&A)'
+          GroupIndex = 1
+          RadioItem = True
+          OnClick = CalcModeClick
+        end
+        object miCalcManual: TMenuItem
+          Caption = '手動(&M)'
+          GroupIndex = 1
+          RadioItem = True
+          OnClick = CalcModeClick
+        end
+      end
+      object miCalcNow: TMenuItem
+        Caption = '再計算実行(&N)'
+        ShortCut = 120
+        OnClick = CalcNowClick
+      end
+      object miCalcFull: TMenuItem
+        Caption = 'ブックの再計算(&B)'
+        ShortCut = 49272
+        OnClick = CalcNowClick
+      end
+    end
+    object miData: TMenuItem
+      Caption = 'データ(&D)'
+      object miSortAsc: TMenuItem
+        Caption = '昇順で並べ替え(&A)'
+        OnClick = CmdClick
+      end
+      object miSortDesc: TMenuItem
+        Caption = '降順で並べ替え(&D)'
+        OnClick = CmdClick
+      end
+      object miSortCustom: TMenuItem
+        Caption = '並べ替え(&S)...'
+        OnClick = CmdClick
+      end
+      object miSep32: TMenuItem
+        Caption = '-'
+      end
+      object miDataImportCsv: TMenuItem
+        Caption = 'テキストまたは CSV から(&T)...'
+        OnClick = ImportCsvClick
+      end
+    end
+    object miReview: TMenuItem
+      Caption = '校閲(&R)'
+      object miReviewComment: TMenuItem
+        Caption = 'コメントの挿入/編集(&M)...'
+        OnClick = CmdClick
+      end
+      object miReviewDelComment: TMenuItem
+        Caption = 'コメントの削除(&D)'
+        OnClick = CmdClick
+      end
+      object miSep33: TMenuItem
+        Caption = '-'
+      end
+      object miProtectSheet: TMenuItem
+        Caption = 'シートの保護(&P)...'
+        OnClick = CmdClick
+      end
+      object miProtectBook: TMenuItem
+        Caption = 'ブックの保護(&W)...'
+        OnClick = ProtectBookClick
+      end
+      object miLockCells: TMenuItem
+        Caption = 'セルのロック(&L)'
+        OnClick = CmdClick
+      end
+    end
+    object miHelp: TMenuItem
+      Caption = 'ヘルプ(&H)'
+      object miHelpKeys: TMenuItem
+        Caption = 'キーボード ショートカット(&K)'
+        ShortCut = 112
+        OnClick = HelpKeysClick
+      end
+      object miSep34: TMenuItem
+        Caption = '-'
+      end
+      object miAbout: TMenuItem
+        Caption = 'バージョン情報(&A)'
+        OnClick = AboutClick
+      end
+    end
+  end
+end

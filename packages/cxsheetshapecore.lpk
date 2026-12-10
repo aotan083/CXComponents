@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CONFIG>
+  <Package Version="5">
+    <Name Value="cxsheetshapecore"/>
+    <Type Value="RunTime"/>
+    <Author Value="aotan083"/>
+    <CompilerOptions>
+      <Version Value="11"/>
+      <SearchPaths>
+        <OtherUnitFiles Value="../source/shapecore"/>
+        <UnitOutputDirectory Value="lib/cxsheetshapecore/$(TargetCPU)-$(TargetOS)"/>
+      </SearchPaths>
+    </CompilerOptions>
+    <Description Value="CX private runtime package: TCsheet shapes (data, drawing, .cxls and xlsx read/write). No LCL (not published)"/>
+    <Version Major="1"/>
+    <Files>
+      <Item>
+        <Filename Value="../source/shapecore/uCsShape.pas"/>
+        <UnitName Value="uCsShape"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/shapecore/uCsShapeGeom.pas"/>
+        <UnitName Value="uCsShapeGeom"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/shapecore/uCsShapeGeomData.inc"/>
+        <Type Value="Include"/>
+      </Item>
+    </Files>
+    <RequiredPkgs>
+      <Item>
+        <PackageName Value="cxrichtextcore"/>
+      </Item>
+      <Item>
+        <PackageName Value="cxsheetcore"/>
+      </Item>
+      <Item>
+        <PackageName Value="LazUtils"/>
+      </Item>
+    </RequiredPkgs>
+    <UsageOptions>
+      <UnitPath Value="$(PkgOutDir)"/>
+    </UsageOptions>
+    <PublishOptions>
+      <Version Value="2"/>
+      <UseFileFilters Value="True"/>
+    </PublishOptions>
+  </Package>
+</CONFIG>

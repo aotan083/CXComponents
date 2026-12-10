@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CONFIG>
+  <Package Version="5">
+    <Name Value="cxsheetcore"/>
+    <Type Value="RunTime"/>
+    <Author Value="aotan083"/>
+    <CompilerOptions>
+      <Version Value="11"/>
+      <SearchPaths>
+        <OtherUnitFiles Value="../source/sheetcore"/>
+        <UnitOutputDirectory Value="lib/cxsheetcore/$(TargetCPU)-$(TargetOS)"/>
+      </SearchPaths>
+    </CompilerOptions>
+    <Description Value="CX private runtime package: TCsheet core (formula engine, data layer, file formats). No LCL; usable from headless programs (not published)"/>
+    <Version Major="2"/>
+    <Files>
+      <Item>
+        <Filename Value="../source/sheetcore/uCsfTypes.pas"/>
+        <UnitName Value="uCsfTypes"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheetcore/uCsfParse.pas"/>
+        <UnitName Value="uCsfParse"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheetcore/uCsfCompile.pas"/>
+        <UnitName Value="uCsfCompile"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheetcore/uCsfHost.pas"/>
+        <UnitName Value="uCsfHost"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheetcore/uCsfEval.pas"/>
+        <UnitName Value="uCsfEval"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheetcore/uCsfFuncs1.pas"/>
+        <UnitName Value="uCsfFuncs1"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheetcore/uCsfFuncs2.pas"/>
+        <UnitName Value="uCsfFuncs2"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheetcore/uCsfFuncs3.pas"/>
+        <UnitName Value="uCsfFuncs3"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheetcore/uCsfFuncs4.pas"/>
+        <UnitName Value="uCsfFuncs4"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheetcore/uCsfFuncs5.pas"/>
+        <UnitName Value="uCsfFuncs5"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheetcore/uCsfFuncs6.pas"/>
+        <UnitName Value="uCsfFuncs6"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheetcore/uCsfFuncs7.pas"/>
+        <UnitName Value="uCsfFuncs7"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheetcore/uCsfFuncs8.pas"/>
+        <UnitName Value="uCsfFuncs8"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheetcore/uCsfFuncs9.pas"/>
+        <UnitName Value="uCsfFuncs9"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheetcore/uCsfFuncs10.pas"/>
+        <UnitName Value="uCsfFuncs10"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheetcore/uCsfFuncs11.pas"/>
+        <UnitName Value="uCsfFuncs11"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheetcore/uCsfFuncs12.pas"/>
+        <UnitName Value="uCsfFuncs12"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheetcore/uCsfFuncs13.pas"/>
+        <UnitName Value="uCsfFuncs13"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheetcore/uCsfFuncs14.pas"/>
+        <UnitName Value="uCsfFuncs14"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheetcore/uCsfDeps.pas"/>
+        <UnitName Value="uCsfDeps"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheetcore/uCsfEngine.pas"/>
+        <UnitName Value="uCsfEngine"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheetcore/uCsfRefs.pas"/>
+        <UnitName Value="uCsfRefs"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheetcore/uCsfLookup.pas"/>
+        <UnitName Value="uCsfLookup"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheetcore/uCsData.pas"/>
+        <UnitName Value="uCsData"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheetcore/uCsDataFile.pas"/>
+        <UnitName Value="uCsDataFile"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheetcore/uCsCxls.pas"/>
+        <UnitName Value="uCsCxls"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheetcore/uCsLang.pas"/>
+        <UnitName Value="uCsLang"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheetcore/uCsPaint.pas"/>
+        <UnitName Value="uCsPaint"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheetcore/uCsData_obj.inc"/>
+        <Type Value="Include"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheetcore/uCsData_cond.inc"/>
+        <Type Value="Include"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheetcore/uCsData_fill.inc"/>
+        <Type Value="Include"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheetcore/uCsData_image.inc"/>
+        <Type Value="Include"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheetcore/uCsData_ops.inc"/>
+        <Type Value="Include"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheetcore/uCsData_rich.inc"/>
+        <Type Value="Include"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheetcore/uCsData_sort.inc"/>
+        <Type Value="Include"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheetcore/uCsData_find.inc"/>
+        <Type Value="Include"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheetcore/uCsData_undo.inc"/>
+        <Type Value="Include"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheetcore/uCsData_value.inc"/>
+        <Type Value="Include"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheetcore/uCsDataFile_book.inc"/>
+        <Type Value="Include"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheetcore/uCsDataFile_csv.inc"/>
+        <Type Value="Include"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheetcore/uCsDataFile_html.inc"/>
+        <Type Value="Include"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheetcore/uCsDataFile_json.inc"/>
+        <Type Value="Include"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheetcore/uCsDataFile_mdwiki.inc"/>
+        <Type Value="Include"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheetcore/uCsDataFile_ods.inc"/>
+        <Type Value="Include"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheetcore/uCsDataFile_xls.inc"/>
+        <Type Value="Include"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheetcore/uCsDataFile_xlsxr.inc"/>
+        <Type Value="Include"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheetcore/uCsDataFile_xlsxr2.inc"/>
+        <Type Value="Include"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheetcore/uCsDataFile_xlsxw.inc"/>
+        <Type Value="Include"/>
+      </Item>
+    </Files>
+    <RequiredPkgs>
+      <Item>
+        <PackageName Value="LazUtils"/>
+      </Item>
+    </RequiredPkgs>
+    <UsageOptions>
+      <UnitPath Value="$(PkgOutDir)"/>
+    </UsageOptions>
+    <PublishOptions>
+      <Version Value="2"/>
+      <UseFileFilters Value="True"/>
+    </PublishOptions>
+  </Package>
+</CONFIG>

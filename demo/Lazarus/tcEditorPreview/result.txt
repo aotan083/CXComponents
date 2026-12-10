@@ -1,0 +1,5 @@
+CPreview1: Align=4 Visible=True Width=300 Left=600
+CsEditor1: Align=5 Left=0 Width=600
+CsEditor1.ShowPreview=True Theme=1
+CsEditor1.IsDarkTheme=False
+CsEditor1.Color=$FFFFFF（ctDark なら $1E1E1E、ctLight なら $FFFFFF）

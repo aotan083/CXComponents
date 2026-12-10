@@ -1,0 +1,33 @@
+# Lazarus / FPC の作業ファイル
+packages/lib/
+**/lib/
+*.ppu
+*.o
+*.or
+*.exe
+*.log
+*.mp4
+*.compiled
+*.bak
+backup/
+*.lps
+*.res
+!packages/*.res
+
+# 公開しないもの
+WebView2Loader.dll
+.git_old/
+runtime/chat/
+tools/
+docs/test_docs/
+# 文書は *_Usage.md（取説）だけ公開する。設計書・仕様書・草案・動画は上げない
+docs/**
+!docs/**/
+!docs/**/*_Usage.md
+demo/Lazarus/tcBookmarks/bookmark/
+test/
+THIRD_PARTY/
+RULES.md
+CLAUDE.md
+runtime/WebView2Data/
+docs/CXComponets_解説/

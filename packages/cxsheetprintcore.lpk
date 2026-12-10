@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CONFIG>
+  <Package Version="5">
+    <Name Value="cxsheetprintcore"/>
+    <Type Value="RunTime"/>
+    <Author Value="aotan083"/>
+    <CompilerOptions>
+      <Version Value="11"/>
+      <SearchPaths>
+        <OtherUnitFiles Value="../source/printcore"/>
+        <UnitOutputDirectory Value="lib/cxsheetprintcore/$(TargetCPU)-$(TargetOS)"/>
+      </SearchPaths>
+    </CompilerOptions>
+    <Description Value="CX private runtime package: TCsheet print layout and PDF (fcl-pdf). No LCL; usable from headless programs (not published)"/>
+    <Version Major="1"/>
+    <Files>
+      <Item>
+        <Filename Value="../source/printcore/uCsTtc.pas"/>
+        <UnitName Value="uCsTtc"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/printcore/uCsPrintLayout.pas"/>
+        <UnitName Value="uCsPrintLayout"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/printcore/uCsPrintCells.pas"/>
+        <UnitName Value="uCsPrintCells"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/printcore/uCsPdf.pas"/>
+        <UnitName Value="uCsPdf"/>
+      </Item>
+    </Files>
+    <RequiredPkgs>
+      <Item>
+        <PackageName Value="cxsheetcore"/>
+      </Item>
+      <Item>
+        <PackageName Value="LazUtils"/>
+      </Item>
+    </RequiredPkgs>
+    <UsageOptions>
+      <UnitPath Value="$(PkgOutDir)"/>
+    </UsageOptions>
+    <PublishOptions>
+      <Version Value="2"/>
+      <UseFileFilters Value="True"/>
+    </PublishOptions>
+  </Package>
+</CONFIG>

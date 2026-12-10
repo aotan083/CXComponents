@@ -1,0 +1,1441 @@
+# CX Components (cx) - English
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"X-Generator: tools/i18n_po.py\n"
+
+# A. 無題の名前
+#: ucxlang:suntitled
+msgctxt "uCXLang.sUntitled"
+msgid "無題"
+msgstr "Untitled"
+
+#: ucxlang:suntitledtxt
+msgctxt "uCXLang.sUntitledTxt"
+msgid "無題.txt"
+msgstr "Untitled.txt"
+
+# B. 標準アクション（Caption と Hint）
+#: ucxlang:sactnewcap
+msgctxt "uCXLang.sActNewCap"
+msgid "新規(&N)"
+msgstr "&New"
+
+#: ucxlang:sactnewhint
+msgctxt "uCXLang.sActNewHint"
+msgid "新しい文書"
+msgstr "New document"
+
+#: ucxlang:sactopencap
+msgctxt "uCXLang.sActOpenCap"
+msgid "開く(&O)..."
+msgstr "&Open..."
+
+#: ucxlang:sactopenhint
+msgctxt "uCXLang.sActOpenHint"
+msgid "ファイルを開く"
+msgstr "Open a file"
+
+#: ucxlang:sactsavecap
+msgctxt "uCXLang.sActSaveCap"
+msgid "上書き保存(&S)"
+msgstr "&Save"
+
+#: ucxlang:sactsavehint
+msgctxt "uCXLang.sActSaveHint"
+msgid "上書き保存"
+msgstr "Save"
+
+#: ucxlang:sactsaveascap
+msgctxt "uCXLang.sActSaveAsCap"
+msgid "名前を付けて保存(&A)..."
+msgstr "Save &As..."
+
+#: ucxlang:sactsaveashint
+msgctxt "uCXLang.sActSaveAsHint"
+msgid "名前を付けて保存"
+msgstr "Save as"
+
+#: ucxlang:sactclosecap
+msgctxt "uCXLang.sActCloseCap"
+msgid "閉じる(&C)"
+msgstr "&Close"
+
+#: ucxlang:sactclosehint
+msgctxt "uCXLang.sActCloseHint"
+msgid "文書を閉じる"
+msgstr "Close the document"
+
+#: ucxlang:sactprintcap
+msgctxt "uCXLang.sActPrintCap"
+msgid "印刷(&P)..."
+msgstr "&Print..."
+
+#: ucxlang:sactprinthint
+msgctxt "uCXLang.sActPrintHint"
+msgid "プレビューを印刷（PDF として保存もできる）"
+msgstr "Print the preview (can also be saved as PDF)"
+
+#: ucxlang:sactsaveallcap
+msgctxt "uCXLang.sActSaveAllCap"
+msgid "すべて保存(&L)"
+msgstr "Save A&ll"
+
+#: ucxlang:sactsaveallhint
+msgctxt "uCXLang.sActSaveAllHint"
+msgid "変更のあるタブをすべて保存"
+msgstr "Save all modified tabs"
+
+#: ucxlang:sactcloseallcap
+msgctxt "uCXLang.sActCloseAllCap"
+msgid "すべて閉じる(&E)"
+msgstr "Clos&e All"
+
+#: ucxlang:sactcloseallhint
+msgctxt "uCXLang.sActCloseAllHint"
+msgid "すべての文書を閉じる"
+msgstr "Close all documents"
+
+#: ucxlang:sactundocap
+msgctxt "uCXLang.sActUndoCap"
+msgid "元に戻す(&U)"
+msgstr "&Undo"
+
+#: ucxlang:sactundohint
+msgctxt "uCXLang.sActUndoHint"
+msgid "元に戻す"
+msgstr "Undo"
+
+#: ucxlang:sactredocap
+msgctxt "uCXLang.sActRedoCap"
+msgid "やり直し(&R)"
+msgstr "&Redo"
+
+#: ucxlang:sactredohint
+msgctxt "uCXLang.sActRedoHint"
+msgid "やり直し"
+msgstr "Redo"
+
+#: ucxlang:sactcutcap
+msgctxt "uCXLang.sActCutCap"
+msgid "切り取り(&T)"
+msgstr "Cu&t"
+
+#: ucxlang:sactcuthint
+msgctxt "uCXLang.sActCutHint"
+msgid "切り取り"
+msgstr "Cut"
+
+#: ucxlang:sactcopycap
+msgctxt "uCXLang.sActCopyCap"
+msgid "コピー(&C)"
+msgstr "&Copy"
+
+#: ucxlang:sactcopyhint
+msgctxt "uCXLang.sActCopyHint"
+msgid "コピー"
+msgstr "Copy"
+
+#: ucxlang:sactpastecap
+msgctxt "uCXLang.sActPasteCap"
+msgid "貼り付け(&P)"
+msgstr "&Paste"
+
+#: ucxlang:sactpastehint
+msgctxt "uCXLang.sActPasteHint"
+msgid "貼り付け"
+msgstr "Paste"
+
+#: ucxlang:sactselectallcap
+msgctxt "uCXLang.sActSelectAllCap"
+msgid "すべて選択(&A)"
+msgstr "Select &All"
+
+#: ucxlang:sactselectallhint
+msgctxt "uCXLang.sActSelectAllHint"
+msgid "すべて選択"
+msgstr "Select all"
+
+#: ucxlang:sactduplinecap
+msgctxt "uCXLang.sActDupLineCap"
+msgid "行の複製(&D)"
+msgstr "&Duplicate Line"
+
+#: ucxlang:sactduplinehint
+msgctxt "uCXLang.sActDupLineHint"
+msgid "カーソル行を複製して下へ"
+msgstr "Duplicate the cursor line below"
+
+#: ucxlang:sactdeltoendcap
+msgctxt "uCXLang.sActDelToEndCap"
+msgid "末尾まで削除"
+msgstr "Delete to End"
+
+#: ucxlang:sactdeltoendhint
+msgctxt "uCXLang.sActDelToEndHint"
+msgid "カーソル位置から文書の末尾まで削除"
+msgstr "Delete from the cursor to the end of the document"
+
+#: ucxlang:sactdeltostartcap
+msgctxt "uCXLang.sActDelToStartCap"
+msgid "先頭まで削除"
+msgstr "Delete to Start"
+
+#: ucxlang:sactdeltostarthint
+msgctxt "uCXLang.sActDelToStartHint"
+msgid "カーソル位置から文書の先頭まで削除"
+msgstr "Delete from the cursor to the start of the document"
+
+#: ucxlang:sactfindcap
+msgctxt "uCXLang.sActFindCap"
+msgid "検索・置換(&F)..."
+msgstr "&Find/Replace..."
+
+#: ucxlang:sactfindhint
+msgctxt "uCXLang.sActFindHint"
+msgid "検索・置換ダイアログを開く"
+msgstr "Open the find/replace dialog"
+
+#: ucxlang:sactfindnextcap
+msgctxt "uCXLang.sActFindNextCap"
+msgid "次を検索(&N)"
+msgstr "Find &Next"
+
+#: ucxlang:sactfindnexthint
+msgctxt "uCXLang.sActFindNextHint"
+msgid "直前の検索語で次を検索"
+msgstr "Find the next match of the last search"
+
+#: ucxlang:sactfindprevcap
+msgctxt "uCXLang.sActFindPrevCap"
+msgid "前を検索(&V)"
+msgstr "Find Pre&vious"
+
+#: ucxlang:sactfindprevhint
+msgctxt "uCXLang.sActFindPrevHint"
+msgid "直前の検索語で前を検索"
+msgstr "Find the previous match of the last search"
+
+#: ucxlang:sactminimapcap
+msgctxt "uCXLang.sActMinimapCap"
+msgid "ミニマップ(&M)"
+msgstr "&Minimap"
+
+#: ucxlang:sactminimaphint
+msgctxt "uCXLang.sActMinimapHint"
+msgid "ミニマップの表示・非表示"
+msgstr "Show or hide the minimap"
+
+#: ucxlang:sactpreviewcap
+msgctxt "uCXLang.sActPreviewCap"
+msgid "プレビュー(&V)"
+msgstr "Pre&view"
+
+#: ucxlang:sactpreviewhint
+msgctxt "uCXLang.sActPreviewHint"
+msgid "プレビューの表示・非表示"
+msgstr "Show or hide the preview"
+
+#: ucxlang:sactlinenumberscap
+msgctxt "uCXLang.sActLineNumbersCap"
+msgid "行番号(&L)"
+msgstr "&Line Numbers"
+
+#: ucxlang:sactlinenumbershint
+msgctxt "uCXLang.sActLineNumbersHint"
+msgid "行番号の表示・非表示"
+msgstr "Show or hide line numbers"
+
+#: ucxlang:sactwordwrapcap
+msgctxt "uCXLang.sActWordWrapCap"
+msgid "折り返し(&W)"
+msgstr "&Word Wrap"
+
+#: ucxlang:sactwordwraphint
+msgctxt "uCXLang.sActWordWrapHint"
+msgid "折り返し表示の切り替え"
+msgstr "Toggle word wrap"
+
+#: ucxlang:sactremoteimagescap
+msgctxt "uCXLang.sActRemoteImagesCap"
+msgid "ネットの画像を表示(&I)"
+msgstr "Show Online &Images"
+
+#: ucxlang:sactremoteimageshint
+msgctxt "uCXLang.sActRemoteImagesHint"
+msgid "プレビューで、ネット（http）の画像を表示するか"
+msgstr "Show online (http) images in the preview"
+
+# C. ファイル選択の絞り込み
+#: ucxlang:sfiltertext
+msgctxt "uCXLang.sFilterText"
+msgid "テキスト (*.txt)|*.txt|すべてのファイル (*.*)|*.*"
+msgstr "Text (*.txt)|*.txt|All files (*.*)|*.*"
+
+# D. 検索・置換ダイアログ
+#: ucxlang:sfindtitle
+msgctxt "uCXLang.sFindTitle"
+msgid "検索・置換"
+msgstr "Find/Replace"
+
+#: ucxlang:sfindlblfind
+msgctxt "uCXLang.sFindLblFind"
+msgid "検索(&F):"
+msgstr "&Find:"
+
+#: ucxlang:sfindlblrepl
+msgctxt "uCXLang.sFindLblRepl"
+msgid "置換(&R):"
+msgstr "&Replace:"
+
+#: ucxlang:sfindchkcase
+msgctxt "uCXLang.sFindChkCase"
+msgid "大文字小文字を区別する(&C)"
+msgstr "Match &case"
+
+#: ucxlang:sfindchkword
+msgctxt "uCXLang.sFindChkWord"
+msgid "単語単位で検索(&W)"
+msgstr "&Whole word"
+
+#: ucxlang:sfindchkloop
+msgctxt "uCXLang.sFindChkLoop"
+msgid "ループ検索(&L)"
+msgstr "&Loop search"
+
+#: ucxlang:sfindbtnnext
+msgctxt "uCXLang.sFindBtnNext"
+msgid "次を検索(&N)"
+msgstr "Find &Next"
+
+#: ucxlang:sfindbtnprev
+msgctxt "uCXLang.sFindBtnPrev"
+msgid "前を検索(&P)"
+msgstr "Find &Previous"
+
+#: ucxlang:sfindbtnreplace
+msgctxt "uCXLang.sFindBtnReplace"
+msgid "置換(&E)"
+msgstr "R&eplace"
+
+#: ucxlang:sfindbtnreplaceall
+msgctxt "uCXLang.sFindBtnReplaceAll"
+msgid "すべて置換(&A)"
+msgstr "Replace &All"
+
+#: ucxlang:sfindbtnclose
+msgctxt "uCXLang.sFindBtnClose"
+msgid "閉じる"
+msgstr "Close"
+
+#: ucxlang:sfindnotfound
+msgctxt "uCXLang.sFindNotFound"
+msgid "見つかりません"
+msgstr "Not found"
+
+#: ucxlang:sfindreplaced
+msgctxt "uCXLang.sFindReplaced"
+msgid "%d 件置換しました"
+msgstr "%d replaced"
+
+# E. エディタの右クリックメニュー・プレビューの右クリックメニュー
+#: ucxlang:smncut
+msgctxt "uCXLang.sMnCut"
+msgid "切り抜き"
+msgstr "Cut"
+
+#: ucxlang:smncopy
+msgctxt "uCXLang.sMnCopy"
+msgid "コピー"
+msgstr "Copy"
+
+#: ucxlang:smnpaste
+msgctxt "uCXLang.sMnPaste"
+msgid "貼り付け"
+msgstr "Paste"
+
+#: ucxlang:smnselectall
+msgctxt "uCXLang.sMnSelectAll"
+msgid "すべて選択"
+msgstr "Select All"
+
+#: ucxlang:smnundo
+msgctxt "uCXLang.sMnUndo"
+msgid "元に戻す"
+msgstr "Undo"
+
+#: ucxlang:smnredo
+msgctxt "uCXLang.sMnRedo"
+msgid "やり直し"
+msgstr "Redo"
+
+#: ucxlang:smnquotecopy
+msgctxt "uCXLang.sMnQuoteCopy"
+msgid "引用付きコピー"
+msgstr "Copy as Quote"
+
+#: ucxlang:smnappendcut
+msgctxt "uCXLang.sMnAppendCut"
+msgid "追加切り抜き"
+msgstr "Append Cut"
+
+#: ucxlang:smnappendcopy
+msgctxt "uCXLang.sMnAppendCopy"
+msgid "追加コピー"
+msgstr "Append Copy"
+
+#: ucxlang:smndelete
+msgctxt "uCXLang.sMnDelete"
+msgid "削除"
+msgstr "Delete"
+
+#: ucxlang:smntohalfkana
+msgctxt "uCXLang.sMnToHalfKana"
+msgid "ﾊﾝｶｸに変換"
+msgstr "Convert to Half-width Kana"
+
+#: ucxlang:smntohalfkanasyn
+msgctxt "uCXLang.sMnToHalfKanaSyn"
+msgid "ハンカクに変換"
+msgstr "Convert to Half-width Kana"
+
+#: ucxlang:smntohiragana
+msgctxt "uCXLang.sMnToHiragana"
+msgid "全角ひらがなに変換"
+msgstr "Convert to Full-width Hiragana"
+
+#: ucxlang:smntokatakana
+msgctxt "uCXLang.sMnToKatakana"
+msgid "全角カタカナに変換"
+msgstr "Convert to Full-width Katakana"
+
+#: ucxlang:smntabtospace
+msgctxt "uCXLang.sMnTabToSpace"
+msgid "TAB -> 空白"
+msgstr "Convert Tabs to Spaces"
+
+#: ucxlang:smntabtospacesyn
+msgctxt "uCXLang.sMnTabToSpaceSyn"
+msgid "TAB -> 空白 変換"
+msgstr "Convert Tabs to Spaces"
+
+#: ucxlang:smnspacetotab
+msgctxt "uCXLang.sMnSpaceToTab"
+msgid "空白 -> TAB"
+msgstr "Convert Spaces to Tabs"
+
+#: ucxlang:smnspacetotabsyn
+msgctxt "uCXLang.sMnSpaceToTabSyn"
+msgid "空白 -> TAB 変換"
+msgstr "Convert Spaces to Tabs"
+
+#: ucxlang:smnindent
+msgctxt "uCXLang.sMnIndent"
+msgid "インデント"
+msgstr "Indent"
+
+#: ucxlang:smnoutdent
+msgctxt "uCXLang.sMnOutdent"
+msgid "逆インデント"
+msgstr "Unindent"
+
+#: ucxlang:smnminimap
+msgctxt "uCXLang.sMnMinimap"
+msgid "ミニマップ"
+msgstr "Minimap"
+
+#: ucxlang:smnpreview
+msgctxt "uCXLang.sMnPreview"
+msgid "プレビュー"
+msgstr "Preview"
+
+#: ucxlang:smnprint
+msgctxt "uCXLang.sMnPrint"
+msgid "印刷..."
+msgstr "Print..."
+
+# F. 確認・入力・エラーのメッセージ
+#: ucxlang:sunsavedtitle
+msgctxt "uCXLang.sUnsavedTitle"
+msgid "未保存の変更"
+msgstr "Unsaved changes"
+
+#: ucxlang:sunsavedline1
+msgctxt "uCXLang.sUnsavedLine1"
+msgid "%s は変更されています。"
+msgstr "%s has been modified."
+
+#: ucxlang:sunsavedline2
+msgctxt "uCXLang.sUnsavedLine2"
+msgid "保存しますか？（いいえ = 保存せずに閉じる）"
+msgstr "Do you want to save it? (No = close without saving)"
+
+#: ucxlang:sgotolinetitle
+msgctxt "uCXLang.sGoToLineTitle"
+msgid "行へ移動"
+msgstr "Go to Line"
+
+#: ucxlang:sgotolineprompt
+msgctxt "uCXLang.sGoToLinePrompt"
+msgid "行番号（1〜%d）"
+msgstr "Line number (1-%d)"
+
+#: ucxlang:serrcp932
+msgctxt "uCXLang.sErrCp932"
+msgid "CP932(Shift_JIS)で表現できない文字が含まれています。Encoding を UTF-8 に変更してください。"
+msgstr "The text contains characters that cannot be represented in CP932 (Shift_JIS). Change Encoding to UTF-8."
+
+#: ucxlang:serreditorhtml
+msgctxt "uCXLang.sErrEditorHtml"
+msgid "editor.html が見つかりません: "
+msgstr "editor.html not found: "
+
+#: ucxlang:serrmonacoloader
+msgctxt "uCXLang.sErrMonacoLoader"
+msgid "Monaco の vs\\loader.js が見つかりません: "
+msgstr "Monaco vs\\loader.js not found: "
+
+#: ucxlang:serrpreviewhtml
+msgctxt "uCXLang.sErrPreviewHtml"
+msgid "preview.html が見つかりません: "
+msgstr "preview.html not found: "
+
+#: ucxlang:serrprintdialog
+msgctxt "uCXLang.sErrPrintDialog"
+msgid "印刷ダイアログを表示できませんでした"
+msgstr "Could not show the print dialog"
+
+#: ucxlang:serrpagerange
+msgctxt "uCXLang.sErrPageRange"
+msgid "Pages[%d]: ページの番号が範囲外です（ページの数 %d）"
+msgstr "Pages[%d]: page index out of range (page count: %d)"
+
+#: ucxlang:serralreadyopen
+msgctxt "uCXLang.sErrAlreadyOpen"
+msgid "そのファイルは別のタブで開いています: "
+msgstr "That file is already open in another tab: "
+
+#: ucxlang:serrfilenotfound
+msgctxt "uCXLang.sErrFileNotFound"
+msgid "ファイルが見つかりません: "
+msgstr "File not found: "
+
+#: ucxlang:serropenotherwindow
+msgctxt "uCXLang.sErrOpenOtherWindow"
+msgid "別のウィンドウで開けませんでした: "
+msgstr "Could not open in another window: "
+
+#: ucxlang:serrmoveotherwindow
+msgctxt "uCXLang.sErrMoveOtherWindow"
+msgid "ほかのウィンドウへ移せませんでした"
+msgstr "Could not move to the other window"
+
+#: ucxlang:serrnoprintpage
+msgctxt "uCXLang.sErrNoPrintPage"
+msgid "印刷するページがありません"
+msgstr "There is no page to print"
+
+#: ucxlang:serrpreviewbinder
+msgctxt "uCXLang.sErrPreviewBinder"
+msgid "TCMPreviewBinder.Attach: エディタまたはプレビューが nil です"
+msgstr "TCMPreviewBinder.Attach: the editor or the preview is nil"
+
+#: ucxlang:serrtabbinder
+msgctxt "uCXLang.sErrTabBinder"
+msgid "TCMTabBinder.Attach: エディタが nil です"
+msgstr "TCMTabBinder.Attach: the editor is nil"
+
+#: ucxlang:serrinimissing
+msgctxt "uCXLang.sErrIniMissing"
+msgid "WebView2.ini が見つかりません: "
+msgstr "WebView2.ini not found: "
+
+#: ucxlang:serrwebview2start
+msgctxt "uCXLang.sErrWebView2Start"
+msgid "WebView2 を起動できません"
+msgstr "Could not start WebView2"
+
+# G. TCTabBrowser
+#: ucxlang:stbclose
+msgctxt "uCXLang.sTbClose"
+msgid "閉じる"
+msgstr "Close"
+
+#: ucxlang:stbnew
+msgctxt "uCXLang.sTbNew"
+msgid "新規作成"
+msgstr "New"
+
+#: ucxlang:stbtabtitle
+msgctxt "uCXLang.sTbTabTitle"
+msgid "タブ %d"
+msgstr "Tab %d"
+
+# H. TCPageControl・TCSideBar・TCTitleBar
+#: ucxlang:spcnew
+msgctxt "uCXLang.sPcNew"
+msgid "新しいタブ"
+msgstr "New Tab"
+
+#: ucxlang:spcclose
+msgctxt "uCXLang.sPcClose"
+msgid "タブを閉じる"
+msgstr "Close Tab"
+
+#: ucxlang:spcrename
+msgctxt "uCXLang.sPcRename"
+msgid "タブ名の変更"
+msgstr "Rename Tab"
+
+#: ucxlang:spcnewpage
+msgctxt "uCXLang.sPcNewPage"
+msgid "新しいタブ"
+msgstr "New Tab"
+
+#: ucxlang:spcerrparent
+msgctxt "uCXLang.sPcErrParent"
+msgid "%s の親にできるのは TCPageControl だけです（%s は指定できません）"
+msgstr "Only a TCPageControl can be the parent of %s (%s is not allowed)"
+
+#: ucxlang:ssberrparent
+msgctxt "uCXLang.sSbErrParent"
+msgid "TCSideBarPage は TCSideBar の上にだけ置けます"
+msgstr "TCSideBarPage can only be placed on a TCSideBar"
+
+#: ucxlang:stitleerronlyone
+msgctxt "uCXLang.sTitleErrOnlyOne"
+msgid "TCTitleBar は1つのフォームに1つだけ置けます"
+msgstr "Only one TCTitleBar can be placed on a form"
+
+# H2. TCExpandPanel
+#: ucxlang:seperrchild
+msgctxt "uCXLang.sEpErrChild"
+msgid "TCExpandPanel には TCRollout だけを入れられます"
+msgstr "Only a TCRollout can be placed on a TCExpandPanel"
+
+# I. TCListView・TCTreeView
+#: ucxlang:slvcolname
+msgctxt "uCXLang.sLvColName"
+msgid "名前"
+msgstr "Name"
+
+#: ucxlang:slvcolsize
+msgctxt "uCXLang.sLvColSize"
+msgid "サイズ"
+msgstr "Size"
+
+#: ucxlang:slvcoltype
+msgctxt "uCXLang.sLvColType"
+msgid "種類"
+msgstr "Type"
+
+#: ucxlang:slvcoldate
+msgctxt "uCXLang.sLvColDate"
+msgid "更新日時"
+msgstr "Date modified"
+
+#: ucxlang:slvfoldertype
+msgctxt "uCXLang.sLvFolderType"
+msgid "フォルダ"
+msgstr "Folder"
+
+#: ucxlang:slverropen
+msgctxt "uCXLang.sLvErrOpen"
+msgid "ファイルを開けませんでした。エラーコード: "
+msgstr "Could not open the file. Error code: "
+
+#: ucxlang:slverrbadchars
+msgctxt "uCXLang.sLvErrBadChars"
+msgid "ファイル名に以下の文字は使用できません:"
+msgstr "The following characters cannot be used in a file name:"
+
+#: ucxlang:slvviewlarge
+msgctxt "uCXLang.sLvViewLarge"
+msgid "大アイコン(&R)"
+msgstr "Lar&ge icons"
+
+#: ucxlang:slvviewsmall
+msgctxt "uCXLang.sLvViewSmall"
+msgid "小アイコン(&N)"
+msgstr "S&mall icons"
+
+#: ucxlang:slvviewlist
+msgctxt "uCXLang.sLvViewList"
+msgid "一覧(&L)"
+msgstr "&List"
+
+#: ucxlang:slvviewdetail
+msgctxt "uCXLang.sLvViewDetail"
+msgid "詳細(&D)"
+msgstr "&Details"
+
+#: ucxlang:slvsortname
+msgctxt "uCXLang.sLvSortName"
+msgid "名前(&N)"
+msgstr "&Name"
+
+#: ucxlang:slvsortsize
+msgctxt "uCXLang.sLvSortSize"
+msgid "サイズ(&S)"
+msgstr "&Size"
+
+#: ucxlang:slvsorttype
+msgctxt "uCXLang.sLvSortType"
+msgid "種類(&T)"
+msgstr "&Type"
+
+#: ucxlang:slvsortdate
+msgctxt "uCXLang.sLvSortDate"
+msgid "更新日時(&D)"
+msgstr "&Date modified"
+
+#: ucxlang:slvsortasc
+msgctxt "uCXLang.sLvSortAsc"
+msgid "昇順(&A)"
+msgstr "&Ascending"
+
+#: ucxlang:slvsortdesc
+msgctxt "uCXLang.sLvSortDesc"
+msgid "降順(&E)"
+msgstr "D&escending"
+
+#: ucxlang:slvmenuview
+msgctxt "uCXLang.sLvMenuView"
+msgid "表示(&V)"
+msgstr "&View"
+
+#: ucxlang:slvmenusort
+msgctxt "uCXLang.sLvMenuSort"
+msgid "並べ替え(&O)"
+msgstr "S&ort by"
+
+#: ucxlang:slvmenunewfolder
+msgctxt "uCXLang.sLvMenuNewFolder"
+msgid "新規フォルダー(&N)"
+msgstr "New &folder"
+
+#: ucxlang:slvmenunewtext
+msgctxt "uCXLang.sLvMenuNewText"
+msgid "新規テキスト ドキュメント(&T)"
+msgstr "New &text document"
+
+#: ucxlang:slvmenupaste
+msgctxt "uCXLang.sLvMenuPaste"
+msgid "貼り付け(&P)"
+msgstr "&Paste"
+
+#: ucxlang:stvquickaccess
+msgctxt "uCXLang.sTvQuickAccess"
+msgid "クイックアクセス"
+msgstr "Quick access"
+
+#: ucxlang:stvnetwork
+msgctxt "uCXLang.sTvNetwork"
+msgid "ネットワーク"
+msgstr "Network"
+
+#: ucxlang:stverrbadchars
+msgctxt "uCXLang.sTvErrBadChars"
+msgid "フォルダ名に以下の文字は使用できません:"
+msgstr "The following characters cannot be used in a folder name:"
+
+# J. TCBookmark
+#: ucxlang:sbmmenutextopen
+msgctxt "uCXLang.sBmMenuTextOpen"
+msgid "Text開く"
+msgstr "Open as Text"
+
+#: ucxlang:sbmmenutextopennew
+msgctxt "uCXLang.sBmMenuTextOpenNew"
+msgid "Text新しいタブで開く"
+msgstr "Open as Text in New Tab"
+
+#: ucxlang:sbmmenubrowseropen
+msgctxt "uCXLang.sBmMenuBrowserOpen"
+msgid "Browserで開く"
+msgstr "Open in Browser"
+
+#: ucxlang:sbmmenubrowseropennew
+msgctxt "uCXLang.sBmMenuBrowserOpenNew"
+msgid "Browserで新しいタブで開く"
+msgstr "Open in Browser in New Tab"
+
+#: ucxlang:sbmmenuedit
+msgctxt "uCXLang.sBmMenuEdit"
+msgid "ブックマークを編集"
+msgstr "Edit Bookmark"
+
+#: ucxlang:sbmmenudelete
+msgctxt "uCXLang.sBmMenuDelete"
+msgid "ブックマークを削除"
+msgstr "Delete Bookmark"
+
+#: ucxlang:sbmmenucut
+msgctxt "uCXLang.sBmMenuCut"
+msgid "切取り"
+msgstr "Cut"
+
+#: ucxlang:sbmmenucopy
+msgctxt "uCXLang.sBmMenuCopy"
+msgid "コピー"
+msgstr "Copy"
+
+#: ucxlang:sbmmenupaste
+msgctxt "uCXLang.sBmMenuPaste"
+msgid "貼り付け"
+msgstr "Paste"
+
+#: ucxlang:sbmmenuaddbookmark
+msgctxt "uCXLang.sBmMenuAddBookmark"
+msgid "ブックマークを追加"
+msgstr "Add Bookmark"
+
+#: ucxlang:sbmmenuaddfolder
+msgctxt "uCXLang.sBmMenuAddFolder"
+msgid "フォルダーを追加"
+msgstr "Add Folder"
+
+#: ucxlang:sbmmenuaddseparator
+msgctxt "uCXLang.sBmMenuAddSeparator"
+msgid "区切り線"
+msgstr "Add Separator"
+
+#: ucxlang:sbmmenuimport
+msgctxt "uCXLang.sBmMenuImport"
+msgid "インポート..."
+msgstr "Import..."
+
+#: ucxlang:sbmmenuexport
+msgctxt "uCXLang.sBmMenuExport"
+msgid "エクスポート..."
+msgstr "Export..."
+
+#: ucxlang:sbmsearchhint
+msgctxt "uCXLang.sBmSearchHint"
+msgid "ブックマークを検索"
+msgstr "Search bookmarks"
+
+#: ucxlang:sbmfilemissing
+msgctxt "uCXLang.sBmFileMissing"
+msgid "ファイルがありません：%s"
+msgstr "File not found: %s"
+
+#: ucxlang:sbmunsaved
+msgctxt "uCXLang.sBmUnsaved"
+msgid "保存されていない変更があります。新しいタブで開きますか？"
+msgstr "There are unsaved changes. Open in a new tab?"
+
+#: ucxlang:sbmdeletefolder
+msgctxt "uCXLang.sBmDeleteFolder"
+msgid "フォルダー「%s」と中の %d 件を削除しますか？"
+msgstr "Delete the folder \"%s\" and its %d item(s)?"
+
+#: ucxlang:sbmtoomany
+msgctxt "uCXLang.sBmTooMany"
+msgid "%d 件を登録しますか？"
+msgstr "Add %d item(s)?"
+
+#: ucxlang:sbmsaveerror
+msgctxt "uCXLang.sBmSaveError"
+msgid "ブックマークを保存できません：%s"
+msgstr "Could not save the bookmarks: %s"
+
+#: ucxlang:sbmloaderror
+msgctxt "uCXLang.sBmLoadError"
+msgid "ブックマークを読み込めませんでした。元のファイルは %s に残しました。"
+msgstr "Could not load the bookmarks. The original file was kept at %s."
+
+#: ucxlang:sbmdlgadd
+msgctxt "uCXLang.sBmDlgAdd"
+msgid "ブックマークを追加"
+msgstr "Add Bookmark"
+
+#: ucxlang:sbmdlgedit
+msgctxt "uCXLang.sBmDlgEdit"
+msgid "ブックマークを編集"
+msgstr "Edit Bookmark"
+
+#: ucxlang:sbmdlgaddfolder
+msgctxt "uCXLang.sBmDlgAddFolder"
+msgid "フォルダーを追加"
+msgstr "Add Folder"
+
+#: ucxlang:sbmdlgeditfolder
+msgctxt "uCXLang.sBmDlgEditFolder"
+msgid "フォルダー名を編集"
+msgstr "Edit Folder Name"
+
+#: ucxlang:sbmdlgname
+msgctxt "uCXLang.sBmDlgName"
+msgid "名前"
+msgstr "Name"
+
+#: ucxlang:sbmdlglocation
+msgctxt "uCXLang.sBmDlgLocation"
+msgid "URL またはファイルパス"
+msgstr "URL or file path"
+
+#: ucxlang:sbmnewfolder
+msgctxt "uCXLang.sBmNewFolder"
+msgid "新しいフォルダー"
+msgstr "New Folder"
+
+#: ucxlang:sbmok
+msgctxt "uCXLang.sBmOK"
+msgid "OK"
+msgstr "OK"
+
+#: ucxlang:sbmcancel
+msgctxt "uCXLang.sBmCancel"
+msgid "キャンセル"
+msgstr "Cancel"
+
+#: ucxlang:sbmimportfolder
+msgctxt "uCXLang.sBmImportFolder"
+msgid "インポート %s"
+msgstr "Import %s"
+
+#: ucxlang:sbmimportnone
+msgctxt "uCXLang.sBmImportNone"
+msgid "ブックマークが見つかりませんでした。"
+msgstr "No bookmarks were found."
+
+#: ucxlang:sbmimporterror
+msgctxt "uCXLang.sBmImportError"
+msgid "インポートできません：%s"
+msgstr "Could not import: %s"
+
+#: ucxlang:sbmexporterror
+msgctxt "uCXLang.sBmExportError"
+msgid "エクスポートできません：%s"
+msgstr "Could not export: %s"
+
+#: ucxlang:sbmopenerror
+msgctxt "uCXLang.sBmOpenError"
+msgid "開けません：%s"
+msgstr "Could not open: %s"
+
+#: ucxlang:sbmhtmlfilter
+msgctxt "uCXLang.sBmHtmlFilter"
+msgid "ブックマーク HTML (*.html;*.htm)|*.html;*.htm|すべてのファイル (*.*)|*.*"
+msgstr "Bookmark HTML (*.html;*.htm)|*.html;*.htm|All files (*.*)|*.*"
+
+# K. TCFileTree
+#: ucxlang:sftmenucopy
+msgctxt "uCXLang.sFtMenuCopy"
+msgid "コピー"
+msgstr "Copy"
+
+#: ucxlang:sftmenucut
+msgctxt "uCXLang.sFtMenuCut"
+msgid "切取り"
+msgstr "Cut"
+
+#: ucxlang:sftmenupaste
+msgctxt "uCXLang.sFtMenuPaste"
+msgid "貼付け"
+msgstr "Paste"
+
+#: ucxlang:sftmenurename
+msgctxt "uCXLang.sFtMenuRename"
+msgid "名前の変更"
+msgstr "Rename"
+
+#: ucxlang:sftmenudelete
+msgctxt "uCXLang.sFtMenuDelete"
+msgid "削除"
+msgstr "Delete"
+
+#: ucxlang:sftmenushowinexplorer
+msgctxt "uCXLang.sFtMenuShowInExplorer"
+msgid "エクスプローラーで表示"
+msgstr "Show in Explorer"
+
+#: ucxlang:sftmenucopypath
+msgctxt "uCXLang.sFtMenuCopyPath"
+msgid "パスのコピー"
+msgstr "Copy Path"
+
+#: ucxlang:sftmenunewfolder
+msgctxt "uCXLang.sFtMenuNewFolder"
+msgid "フォルダ作成"
+msgstr "New Folder"
+
+#: ucxlang:sftmenutextopen
+msgctxt "uCXLang.sFtMenuTextOpen"
+msgid "text開く"
+msgstr "Open as Text"
+
+#: ucxlang:sftmenutextopennew
+msgctxt "uCXLang.sFtMenuTextOpenNew"
+msgid "text新規タブで開く"
+msgstr "Open as Text in New Tab"
+
+#: ucxlang:sftmenuside
+msgctxt "uCXLang.sFtMenuSide"
+msgid "横に並べて表示"
+msgstr "Open Side by Side"
+
+#: ucxlang:sftmenuwebopen
+msgctxt "uCXLang.sFtMenuWebOpen"
+msgid "Web開く"
+msgstr "Open as Web"
+
+#: ucxlang:sftmenuwebopennew
+msgctxt "uCXLang.sFtMenuWebOpenNew"
+msgid "Web新規タブで開く"
+msgstr "Open as Web in New Tab"
+
+#: ucxlang:sftmenuopenprogram
+msgctxt "uCXLang.sFtMenuOpenProgram"
+msgid "プログラムで開く"
+msgstr "Open with Associated Program"
+
+#: ucxlang:sftmenushowhidden
+msgctxt "uCXLang.sFtMenuShowHidden"
+msgid "隠しファイルを表示"
+msgstr "Show Hidden Files"
+
+#: ucxlang:sftmenuwindowsmenu
+msgctxt "uCXLang.sFtMenuWindowsMenu"
+msgid "windowsメニュー"
+msgstr "Windows Menu"
+
+#: ucxlang:sfterrbadchars
+msgctxt "uCXLang.sFtErrBadChars"
+msgid "ファイル名・フォルダー名に以下の文字は使用できません:"
+msgstr "The following characters cannot be used in a file or folder name:"
+
+#: ucxlang:sfterrcreatefolder
+msgctxt "uCXLang.sFtErrCreateFolder"
+msgid "フォルダーを作れませんでした：%s"
+msgstr "Could not create the folder: %s"
+
+# N. ファイルの保存
+#: ucxlang:serrfilelocked
+msgctxt "uCXLang.sErrFileLocked"
+msgid "ほかのアプリがこのファイルを使用中で、保存できません"
+msgstr "The file is in use by another application and cannot be saved"
+
+# O. TCcmd（端末）
+#: ucxlang:sccmdmenucopy
+msgctxt "uCXLang.sCcmdMenuCopy"
+msgid "コピー(&C)"
+msgstr "Copy(&C)"
+
+#: ucxlang:sccmdmenupaste
+msgctxt "uCXLang.sCcmdMenuPaste"
+msgid "貼り付け(&P)"
+msgstr "Paste(&P)"
+
+#: ucxlang:sccmdmenuselectall
+msgctxt "uCXLang.sCcmdMenuSelectAll"
+msgid "すべて選択(&A)"
+msgstr "Select All(&A)"
+
+#: ucxlang:sccmdmenuclear
+msgctxt "uCXLang.sCcmdMenuClear"
+msgid "画面を消す(&L)"
+msgstr "Clear(&L)"
+
+#: ucxlang:sccmdexited
+msgctxt "uCXLang.sCcmdExited"
+msgid "[プロセスが終了しました（コード %d）]"
+msgstr "[Process exited with code %d]"
+
+#: ucxlang:sccmderrstart
+msgctxt "uCXLang.sCcmdErrStart"
+msgid "シェルを起動できませんでした：%s"
+msgstr "Could not start the shell: %s"
+
+#: ucxlang:sccmderrnopage
+msgctxt "uCXLang.sCcmdErrNoPage"
+msgid "terminal.html が見つかりません：%s"
+msgstr "terminal.html was not found: %s"
+
+#: ucxlang:sccmderrnopty
+msgctxt "uCXLang.sCcmdErrNoPty"
+msgid "この Windows には、ConPTY（擬似コンソール）がありません"
+msgstr "This Windows does not have ConPTY (pseudo console)"
+
+# アドレスバー・検索ボックス・検索（TCAddressBar・TCSearchBox・TCFindFile）
+#: ucxlang:saddrback
+msgctxt "uCXLang.sAddrBack"
+msgid "戻る"
+msgstr "Back"
+
+#: ucxlang:saddrforward
+msgctxt "uCXLang.sAddrForward"
+msgid "進む"
+msgstr "Forward"
+
+#: ucxlang:saddrup
+msgctxt "uCXLang.sAddrUp"
+msgid "上へ"
+msgstr "Up"
+
+#: ucxlang:saddrrefresh
+msgctxt "uCXLang.sAddrRefresh"
+msgid "最新の情報に更新"
+msgstr "Refresh"
+
+#: ucxlang:saddrrecent
+msgctxt "uCXLang.sAddrRecent"
+msgid "最近の場所"
+msgstr "Recent locations"
+
+#: ucxlang:saddrpc
+msgctxt "uCXLang.sAddrPC"
+msgid "PC"
+msgstr "PC"
+
+#: ucxlang:saddrerrnotfound
+msgctxt "uCXLang.sAddrErrNotFound"
+msgid "フォルダーが見つかりません：%s"
+msgstr "The folder was not found: %s"
+
+#: ucxlang:ssbhint
+msgctxt "uCXLang.sSbHint"
+msgid "%s の検索"
+msgstr "Search %s"
+
+#: ucxlang:ssbhintnone
+msgctxt "uCXLang.sSbHintNone"
+msgid "検索"
+msgstr "Search"
+
+#: ucxlang:ssbmenucontains
+msgctxt "uCXLang.sSbMenuContains"
+msgid "部分一致(&P)"
+msgstr "Contains(&P)"
+
+#: ucxlang:ssbmenuwildcard
+msgctxt "uCXLang.sSbMenuWildcard"
+msgid "ワイルドカード（* ?）(&W)"
+msgstr "Wildcard (* ?)(&W)"
+
+#: ucxlang:ssbmenuregex
+msgctxt "uCXLang.sSbMenuRegex"
+msgid "正規表現(&R)"
+msgstr "Regular expression(&R)"
+
+#: ucxlang:ssbmenucase
+msgctxt "uCXLang.sSbMenuCase"
+msgid "大文字と小文字を区別する(&C)"
+msgstr "Match case(&C)"
+
+#: ucxlang:ssbmenusub
+msgctxt "uCXLang.sSbMenuSub"
+msgid "サブフォルダーを含める(&S)"
+msgstr "Include subfolders(&S)"
+
+#: ucxlang:ssbmenuhidden
+msgctxt "uCXLang.sSbMenuHidden"
+msgid "隠しファイル・システムファイルを含める(&H)"
+msgstr "Include hidden and system files(&H)"
+
+#: ucxlang:ssbclear
+msgctxt "uCXLang.sSbClear"
+msgid "検索を消す"
+msgstr "Clear search"
+
+#: ucxlang:ssbstop
+msgctxt "uCXLang.sSbStop"
+msgid "検索を中止"
+msgstr "Stop search"
+
+#: ucxlang:ssberrregex
+msgctxt "uCXLang.sSbErrRegex"
+msgid "正規表現が正しくありません：%s"
+msgstr "The regular expression is not valid: %s"
+
+#: ucxlang:ssberrnofolder
+msgctxt "uCXLang.sSbErrNoFolder"
+msgid "検索するフォルダーがありません"
+msgstr "There is no folder to search"
+
+#: ucxlang:ssberrnoroot
+msgctxt "uCXLang.sSbErrNoRoot"
+msgid "検索を始めるフォルダーがありません：%s"
+msgstr "The folder to start from was not found: %s"
+
+#: ucxlang:slvcolfolder
+msgctxt "uCXLang.sLvColFolder"
+msgid "フォルダー"
+msgstr "Folder"
+
+#: ucxlang:sfferrempty
+msgctxt "uCXLang.sFfErrEmpty"
+msgid "検索する名前を入力してください"
+msgstr "Enter a name to search for"
+
+#: ucxlang:sgrerrempty
+msgctxt "uCXLang.sGrErrEmpty"
+msgid "検索する文字を入力してください"
+msgstr "Enter the text to search for"
+
+#: ucxlang:sgrerroutput
+msgctxt "uCXLang.sGrErrOutput"
+msgid "結果のファイルを書けません：%s"
+msgstr "The result file could not be written: %s"
+
+#: ucxlang:sgrerrnoresult
+msgctxt "uCXLang.sGrErrNoResult"
+msgid "保存する結果がありません（結果を、ファイルへ直接書き出す設定です）"
+msgstr "There are no results to save (results are being written directly to a file)"
+
+#: ucxlang:simgunsupported
+msgctxt "uCXLang.sImgUnsupported"
+msgid "扱えない画像形式です：%s"
+msgstr "Unsupported image format: %s"
+
+#: ucxlang:simgloadfailed
+msgctxt "uCXLang.sImgLoadFailed"
+msgid "画像を読めません：%s"
+msgstr "Cannot load image: %s"
+
+#: ucxlang:simgsavefailed
+msgctxt "uCXLang.sImgSaveFailed"
+msgid "画像を保存できません：%s"
+msgstr "Cannot save image: %s"
+
+#: ucxlang:simgempty
+msgctxt "uCXLang.sImgEmpty"
+msgid "保存する画像がありません"
+msgstr "There is no image to save"
+
+#: ucxlang:simgsvgwrite
+msgctxt "uCXLang.sImgSvgWrite"
+msgid "svg は保存できません"
+msgstr "SVG cannot be saved"
+
+#: ucxlang:scapnowindow
+msgctxt "uCXLang.sCapNoWindow"
+msgid "取り込めるウィンドウがありません"
+msgstr "There is no window to capture"
+
+#: ucxlang:scapbadregion
+msgctxt "uCXLang.sCapBadRegion"
+msgid "取り込む範囲が正しくありません"
+msgstr "The capture region is invalid"
+
+#: ucxlang:scapfailed
+msgctxt "uCXLang.sCapFailed"
+msgid "画面を取り込めません"
+msgstr "Cannot capture the screen"
+
+#: ucxlang:scapnofolder
+msgctxt "uCXLang.sCapNoFolder"
+msgid "保存先のフォルダーを作れません：%s"
+msgstr "Cannot create the folder: %s"
+
+#: ucxlang:scapempty
+msgctxt "uCXLang.sCapEmpty"
+msgid "保存する画像がありません"
+msgstr "There is no image to save"
+
+# TCaiClient：AI への回答の形の指示（AskAndWaitText・AskAndWaitMD）
+#: ucxlang:saiinstrtext
+msgctxt "uCXLang.sAiInstrText"
+msgid "回答は、Markdown の記号（#、*、```、表など）を使わない、普通の文章で書いてください。"
+msgstr "Write the answer as plain prose without Markdown syntax (#, *, ```, tables, etc.)."
+
+#: ucxlang:saiinstrmd
+msgctxt "uCXLang.sAiInstrMD"
+msgid "回答は、Markdown 形式で書いてください。"
+msgstr "Write the answer in Markdown format."
+
+# TCaiClient：TestConnection で送る文
+#: ucxlang:saitestprompt
+msgctxt "uCXLang.sAiTestPrompt"
+msgid "OK とだけ答えてください。"
+msgstr "Reply with just OK."
+
+# TCaiClient：テキストの添付を本文につなぐときの見出し
+#: ucxlang:saifileheader
+msgctxt "uCXLang.sAiFileHeader"
+msgid "--- ファイル: %s ---"
+msgstr "--- File: %s ---"
+
+# TCaiClient：エラー
+#: ucxlang:saierrbusy
+msgctxt "uCXLang.sAiErrBusy"
+msgid "処理中です"
+msgstr "A request is already in progress"
+
+#: ucxlang:saierraitypebusy
+msgctxt "uCXLang.sAiErrAITypeBusy"
+msgid "処理中のため AIType は変更できません"
+msgstr "AIType cannot be changed while a request is in progress"
+
+#: ucxlang:saierrinputempty
+msgctxt "uCXLang.sAiErrInputEmpty"
+msgid "質問（AText）と Prompt の両方が空です"
+msgstr "Both the question (AText) and Prompt are empty"
+
+#: ucxlang:saierrpromptmissing
+msgctxt "uCXLang.sAiErrPromptMissing"
+msgid "Prompt のファイルがありません: %s"
+msgstr "Prompt file not found: %s"
+
+#: ucxlang:saierrfilemissing
+msgctxt "uCXLang.sAiErrFileMissing"
+msgid "Files のファイルがありません: %s"
+msgstr "Attachment not found: %s"
+
+#: ucxlang:saierrfileread
+msgctxt "uCXLang.sAiErrFileRead"
+msgid "ファイルを読めません: %s"
+msgstr "Cannot read the file: %s"
+
+#: ucxlang:saierrfiletype
+msgctxt "uCXLang.sAiErrFileType"
+msgid "この形式は送れません。CSV・PDF にしてください: %s"
+msgstr "This file type cannot be sent. Convert it to CSV or PDF: %s"
+
+#: ucxlang:saierrfilesize
+msgctxt "uCXLang.sAiErrFileSize"
+msgid "添付の合計が %d MB を超えています"
+msgstr "The attachments exceed %d MB in total"
+
+#: ucxlang:saierrinikey
+msgctxt "uCXLang.sAiErrIniKey"
+msgid "WebView2.ini [%s] の %s がありません"
+msgstr "WebView2.ini [%s] has no %s"
+
+#: ucxlang:saierrenvmissing
+msgctxt "uCXLang.sAiErrEnvMissing"
+msgid "環境変数 %s がありません（WebView2.ini [%s] ApiKeyEnv）"
+msgstr "Environment variable %s is not set (WebView2.ini [%s] ApiKeyEnv)"
+
+#: ucxlang:saierrnotsupported
+msgctxt "uCXLang.sAiErrNotSupported"
+msgid "%s にはまだ対応していません"
+msgstr "%s is not supported yet"
+
+#: ucxlang:saierrconnect
+msgctxt "uCXLang.sAiErrConnect"
+msgid "接続できません（WinHTTP %d）: %s"
+msgstr "Cannot connect (WinHTTP %d): %s"
+
+#: ucxlang:saierrtimeout
+msgctxt "uCXLang.sAiErrTimeout"
+msgid "待ち時間（%d 秒）を過ぎました"
+msgstr "Timed out (%d seconds)"
+
+#: ucxlang:saierrhttp
+msgctxt "uCXLang.sAiErrHttp"
+msgid "HTTP %d: %s"
+msgstr "HTTP %d: %s"
+
+#: ucxlang:saierrblocked
+msgctxt "uCXLang.sAiErrBlocked"
+msgid "AI が回答を拒みました: %s"
+msgstr "The AI refused to answer: %s"
+
+#: ucxlang:saierrparse
+msgctxt "uCXLang.sAiErrParse"
+msgid "回答を読み取れません: %s"
+msgstr "Cannot read the response: %s"
+
+#: ucxlang:saierrcanceled
+msgctxt "uCXLang.sAiErrCanceled"
+msgid "中止しました"
+msgstr "Canceled"
+
+#: ucxlang:saierrnotext
+msgctxt "uCXLang.sAiErrNoText"
+msgid "回答の文字がありません（%s）"
+msgstr "The response has no text (%s)"
+
+# TCaiClient：OnMessage で知らせる文
+#: ucxlang:saimsgstart
+msgctxt "uCXLang.sAiMsgStart"
+msgid "[開始] %s %s"
+msgstr "[Start] %s %s"
+
+#: ucxlang:saimsgretry
+msgctxt "uCXLang.sAiMsgRetry"
+msgid "[再送 %d/%d] %s（%d 秒後）"
+msgstr "[Retry %d/%d] %s (in %d s)"
+
+#: ucxlang:saimsgdone
+msgctxt "uCXLang.sAiMsgDone"
+msgid "[完了] %.1f 秒"
+msgstr "[Done] %.1f s"
+
+#: ucxlang:saimsgerror
+msgctxt "uCXLang.sAiMsgError"
+msgid "[エラー] %s"
+msgstr "[Error] %s"
+
+# TCaiClient：この AI には送れない添付（Ollama は PDF を受けない など）
+#: ucxlang:saierrfileai
+msgctxt "uCXLang.sAiErrFileAI"
+msgid "この AI には、この形式は送れません（テキスト・画像だけ）: %s"
+msgstr "This AI cannot receive this file type (text and images only): %s"
+
+# TCaiClient：Ollama に接続できないとき
+#: ucxlang:saierrollamaconnect
+msgctxt "uCXLang.sAiErrOllamaConnect"
+msgid "Ollama に接続できません。ollama serve が動いているか確かめてください（WinHTTP %d）"
+msgstr "Cannot connect to Ollama. Check that ollama serve is running (WinHTTP %d)"
+
+# TCaiClient：HTTP 504（ゲートウェイの待ち時間切れ）のとき、エラーの文の最後に添える対処
+#: ucxlang:saihintgateway
+msgctxt "uCXLang.sAiHintGateway"
+msgid "ゲートウェイの待ち時間を過ぎました。入力を短くするか、MaxTokens を小さくするか、別のモデルを試してください"
+msgstr "The gateway timed out. Shorten the input, make MaxTokens smaller, or try another model"
+
+#: ucxlang:sstbinsert
+msgctxt "uCXLang.sStbInsert"
+msgid "挿入"
+msgstr "INS"
+
+#: ucxlang:sstboverwrite
+msgctxt "uCXLang.sStbOverwrite"
+msgid "上書"
+msgstr "OVR"
+
+#: ucxlang:sstbposition
+msgctxt "uCXLang.sStbPosition"
+msgid "%d 行 : %d 桁"
+msgstr "Ln %d, Col %d"
+
+#: ucxlang:sstbselection
+msgctxt "uCXLang.sStbSelection"
+msgid "選択 %d 文字 / 全 %d 行"
+msgstr "Sel %d chars / %d lines"
+
+#: ucxlang:sstblines
+msgctxt "uCXLang.sStbLines"
+msgid "全 %d 行"
+msgstr "%d lines"
+
+#: ucxlang:sstbitems
+msgctxt "uCXLang.sStbItems"
+msgid "%d 個の項目"
+msgstr "%d items"
+
+#: ucxlang:sstbselitems
+msgctxt "uCXLang.sStbSelItems"
+msgid "%d 個の項目を選択"
+msgstr "%d items selected"
+
+#: ucxlang:sstbsearching
+msgctxt "uCXLang.sStbSearching"
+msgid "検索中… %d 件"
+msgstr "Searching... %d found"
+
+#: ucxlang:sstbfound
+msgctxt "uCXLang.sStbFound"
+msgid "%d 件"
+msgstr "%d found"
+
+#: ucxlang:sstbfoundmax
+msgctxt "uCXLang.sStbFoundMax"
+msgid "%d 件（上限に達しました）"
+msgstr "%d found (limit reached)"
+

@@ -1,0 +1,2721 @@
+# CX Components (sheet) - en
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"X-Generator: tools/i18n_po.py\n"
+
+#: ucscxls:rscannotreadascxls
+msgctxt "uCsCxls.rsCannotReadAsCxls"
+msgid ".cxls として読めません："
+msgstr "Cannot read as .cxls: "
+
+#: ucscxls:rscannotreadasjson
+msgctxt "uCsCxls.rsCannotReadAsJSON"
+msgid "JSON として読めません（"
+msgstr "Cannot read as JSON ("
+
+#: ucscxls:rsmsg
+msgctxt "uCsCxls.rsMsg"
+msgid " バイト目）"
+msgstr ")"
+
+#: ucscxls:rstruncated
+msgctxt "uCsCxls.rsTruncated"
+msgid "途中で切れています"
+msgstr "truncated"
+
+#: ucscxls:rsnumbertoolong
+msgctxt "uCsCxls.rsNumberTooLong"
+msgid "数が長すぎます"
+msgstr "number too long"
+
+#: ucscxls:rsbadstringlength
+msgctxt "uCsCxls.rsBadStringLength"
+msgid "文字の長さが正しくありません"
+msgstr "bad string length"
+
+#: ucscxls:rsbadstringindex
+msgctxt "uCsCxls.rsBadStringIndex"
+msgid "文字の番号が正しくありません"
+msgstr "bad string index"
+
+#: ucscxls:rskeyisnotastring
+msgctxt "uCsCxls.rsKeyIsNotAString"
+msgid "名前が文字ではありません"
+msgstr "key is not a string"
+
+#: ucscxls:rsnestedtoodeeply
+msgctxt "uCsCxls.rsNestedTooDeeply"
+msgid "入れ子が深すぎます"
+msgstr "nested too deeply"
+
+#: ucscxls:rsbadelementcount
+msgctxt "uCsCxls.rsBadElementCount"
+msgid "要素の数が正しくありません"
+msgstr "bad element count"
+
+#: ucscxls:rsbadpaircount
+msgctxt "uCsCxls.rsBadPairCount"
+msgid "組の数が正しくありません"
+msgstr "bad pair count"
+
+#: ucscxls:rsunknowntag
+msgctxt "uCsCxls.rsUnknownTag"
+msgid "知らない型の印 "
+msgstr "unknown tag "
+
+#: ucscxls:rsnoheader
+msgctxt "uCsCxls.rsNoHeader"
+msgid "ヘッダーがありません"
+msgstr "no header"
+
+#: ucscxls:rsmagicisnotcxls
+msgctxt "uCsCxls.rsMagicIsNotCXLS"
+msgid "印が CXLS ではありません"
+msgstr "magic is not CXLS"
+
+#: ucscxls:rsfileofanewerversion
+msgctxt "uCsCxls.rsFileOfANewerVersion"
+msgid "新しい版（"
+msgstr "File of a newer version ("
+
+#: ucscxls:rsmsg2
+msgctxt "uCsCxls.rsMsg2"
+msgid "）のファイルです"
+msgstr ")"
+
+#: ucscxls:rsversionis
+msgctxt "uCsCxls.rsVersionIs"
+msgid "版が 0 です"
+msgstr "version is 0"
+
+#: ucscxls:rstoolarge
+msgctxt "uCsCxls.rsTooLarge"
+msgid "大きすぎます"
+msgstr "too large"
+
+#: ucscxls:rscannotdecompress
+msgctxt "uCsCxls.rsCannotDecompress"
+msgid "縮めた本体を戻せません（"
+msgstr "cannot decompress ("
+
+#: ucscxls:rscrcmismatchdamaged
+msgctxt "uCsCxls.rsCRCMismatchDamaged"
+msgid "CRC が合いません（壊れています）"
+msgstr "CRC mismatch (damaged)"
+
+#: ucscxls:rsextrabytesafterbody
+msgctxt "uCsCxls.rsExtraBytesAfterBody"
+msgid "本体の後ろに余りがあります"
+msgstr "extra bytes after body"
+
+#: ucsdblink:rssheetisnotset
+msgctxt "uCsDBLink.rsSheetIsNotSet"
+msgid "Sheet がありません"
+msgstr "Sheet is not set"
+
+#: ucsdblink:rsdatasetisnotset
+msgctxt "uCsDBLink.rsDataSetIsNotSet"
+msgid "DataSet がありません"
+msgstr "DataSet is not set"
+
+#: ucsdblink:rsdatasetisnotopen
+msgctxt "uCsDBLink.rsDataSetIsNotOpen"
+msgid "DataSet が開いていません"
+msgstr "DataSet is not open"
+
+#: ucsdblink:rsnofieldtoshow
+msgctxt "uCsDBLink.rsNoFieldToShow"
+msgid "出せるフィールドがありません"
+msgstr "No field to show"
+
+#: ucsdblink:rskeyfield
+msgctxt "uCsDBLink.rsKeyField"
+msgid "キーのフィールド「"
+msgstr "Key field \""
+
+#: ucsdblink:rsnotfound
+msgctxt "uCsDBLink.rsNotFound"
+msgid "」がありません"
+msgstr "\" not found"
+
+#: ucsdblink:rsssisnotanumber
+msgctxt "uCsDBLink.rsSSIsNotANumber"
+msgid "%s：「%s」は、数ではありません"
+msgstr "%s: \"%s\" is not a number"
+
+#: ucsdblink:rsssisnottrueor
+msgctxt "uCsDBLink.rsSSIsNotTRUEOr"
+msgid "%s：「%s」は、TRUE・FALSE ではありません"
+msgstr "%s: \"%s\" is not TRUE or FALSE"
+
+#: ucsdblink:rscallloadfirst
+msgctxt "uCsDBLink.rsCallLoadFirst"
+msgid "先に Load を呼んでください"
+msgstr "Call Load first"
+
+#: ucsdblink:rskeyfieldnotfound
+msgctxt "uCsDBLink.rsKeyFieldNotFound"
+msgid "キーのフィールドがありません"
+msgstr "Key field not found"
+
+#: ucsdblink:rskeysappearstwice
+msgctxt "uCsDBLink.rsKeySAppearsTwice"
+msgid "キー「%s」が 2 つあります"
+msgstr "Key \"%s\" appears twice"
+
+#: ucsheet:rsthecellyouaretryingto
+msgctxt "uCsheet.rsTheCellYouAreTryingTo"
+msgid "変更しようとしているセルは、保護されているシートにあります。変更するには、シートの保護を解除してください。"
+msgstr "The cell you are trying to change is on a protected sheet. To make a change, unprotect the sheet."
+
+#: ucsheet:rsformulasunsupportedreferencesor
+msgctxt "uCsheet.rsFormulasUnsupportedReferencesOr"
+msgid "式（未対応の参照・形）"
+msgstr "Formulas (unsupported references or forms)"
+
+#: ucsheet:rsformulasunsupportedfunctions
+msgctxt "uCsheet.rsFormulasUnsupportedFunctions"
+msgid "式（未対応の関数）"
+msgstr "Formulas (unsupported functions)"
+
+#: ucsheet:rscellcolumndrowdis
+msgctxt "uCsheet.rsCellColumnDRowDIs"
+msgid "セル（列 %d・行 %d）は、シートの外です"
+msgstr "Cell (column %d, row %d) is outside the sheet"
+
+#: ucsheet:rsmergeindexisoutofrange
+msgctxt "uCsheet.rsMergeIndexIsOutOfRange"
+msgid "結合の番号が範囲外です"
+msgstr "Merge index is out of range"
+
+#: ucsheet:rsnosortkey
+msgctxt "uCsheet.rsNoSortKey"
+msgid "並べ替えのキーがありません"
+msgstr "No sort key"
+
+#: ucsheet:rsthekeyrowisoutsidethe
+msgctxt "uCsheet.rsTheKeyRowIsOutsideThe"
+msgid "キーの行が範囲の外です"
+msgstr "The key row is outside the range"
+
+#: ucsheet:rsthekeycolumnisoutsidethe
+msgctxt "uCsheet.rsTheKeyColumnIsOutsideThe"
+msgid "キーの列が範囲の外です"
+msgstr "The key column is outside the range"
+
+#: ucsheet:rsarangecontainingmergedcellscannot
+msgctxt "uCsheet.rsARangeContainingMergedCellsCannot"
+msgid "結合セルを含む範囲は、並べ替えられません"
+msgstr "A range containing merged cells cannot be sorted"
+
+#: ucsheet:rsinsert
+msgctxt "uCsheet.rsInsert"
+msgid "挿入"
+msgstr "Insert"
+
+#: ucsheet:rsdelete
+msgctxt "uCsheet.rsDelete"
+msgid "削除"
+msgstr "Delete"
+
+#: ucsheet:rsshiftcellsright
+msgctxt "uCsheet.rsShiftCellsRight"
+msgid "右方向にシフト"
+msgstr "Shift cells right"
+
+#: ucsheet:rsshiftcellsdown
+msgctxt "uCsheet.rsShiftCellsDown"
+msgid "下方向にシフト"
+msgstr "Shift cells down"
+
+#: ucsheet:rsentirerow
+msgctxt "uCsheet.rsEntireRow"
+msgid "行全体"
+msgstr "Entire row"
+
+#: ucsheet:rsentirecolumn
+msgctxt "uCsheet.rsEntireColumn"
+msgid "列全体"
+msgstr "Entire column"
+
+#: ucsheet:rscancel
+msgctxt "uCsheet.rsCancel"
+msgid "キャンセル"
+msgstr "Cancel"
+
+#: ucsheet:rsunhide
+msgctxt "uCsheet.rsUnhide"
+msgid "再表示"
+msgstr "Unhide"
+
+#: ucsheet:rstheconfirmationpassworddoesnot
+msgctxt "uCsheet.rsTheConfirmationPasswordDoesNot"
+msgid "確認のパスワードが一致しません。"
+msgstr "The confirmation password does not match."
+
+#: ucsheet:rsprotectsheet
+msgctxt "uCsheet.rsProtectSheet"
+msgid "シートの保護"
+msgstr "Protect Sheet"
+
+#: ucsheet:rspasswordtounprotectsheetoptional
+msgctxt "uCsheet.rsPasswordToUnprotectSheetOptional"
+msgid "シートの保護を解除するためのパスワード（省略可）："
+msgstr "Password to unprotect sheet (optional):"
+
+#: ucsheet:rsreenterpassword
+msgctxt "uCsheet.rsReenterPassword"
+msgid "パスワードの確認："
+msgstr "Reenter password:"
+
+#: ucsheet:rsallowallusersofthisworksheet
+msgctxt "uCsheet.rsAllowAllUsersOfThisWorksheet"
+msgid "このシートのすべてのユーザーに許可する操作："
+msgstr "Allow all users of this worksheet to:"
+
+#: ucsheet:rspassword
+msgctxt "uCsheet.rsPassword"
+msgid "パスワード："
+msgstr "Password:"
+
+#: ucsheet:rsnone
+msgctxt "uCsheet.rsNone"
+msgid "（なし）"
+msgstr "(none)"
+
+#: ucsheet:rsrow
+msgctxt "uCsheet.rsRow"
+msgid "行 "
+msgstr "Row "
+
+#: ucsheet:rscolumn
+msgctxt "uCsheet.rsColumn"
+msgid "列 "
+msgstr "Column "
+
+#: ucsheet:rsmydatahasheadersfirstcolumn
+msgctxt "uCsheet.rsMyDataHasHeadersFirstColumn"
+msgid "先頭の列を見出しとして使う(&H)"
+msgstr "My data has &headers (first column)"
+
+#: ucsheet:rsmydatahasheaders
+msgctxt "uCsheet.rsMyDataHasHeaders"
+msgid "先頭の行を見出しとして使う(&H)"
+msgstr "My data has &headers"
+
+#: ucsheet:rssort
+msgctxt "uCsheet.rsSort"
+msgid "並べ替え"
+msgstr "Sort"
+
+#: ucsheet:rssortlefttoright
+msgctxt "uCsheet.rsSortLeftToRight"
+msgid "列を並べ替える（左から右）(&L)"
+msgstr "Sort &left to right"
+
+#: ucsheet:rsascending
+msgctxt "uCsheet.rsAscending"
+msgid "昇順"
+msgstr "Ascending"
+
+#: ucsheet:rsdescending
+msgctxt "uCsheet.rsDescending"
+msgid "降順"
+msgstr "Descending"
+
+#: ucsheet:rscasesensitive
+msgctxt "uCsheet.rsCaseSensitive"
+msgid "大文字と小文字を区別する(&C)"
+msgstr "&Case sensitive"
+
+#: ucsheet:rsinserthyperlink
+msgctxt "uCsheet.rsInsertHyperlink"
+msgid "ハイパーリンクの挿入"
+msgstr "Insert Hyperlink"
+
+#: ucsheet:rsedithyperlink
+msgctxt "uCsheet.rsEditHyperlink"
+msgid "ハイパーリンクの編集"
+msgstr "Edit Hyperlink"
+
+#: ucsheet:rsaddressurlorfileinsidethe
+msgctxt "uCsheet.rsAddressURLOrFileInsideThe"
+msgid "リンク先（URL・ファイル。ブックの中は #Sheet2!A1）(&E)："
+msgstr "Address (URL or file; inside the book: #Sheet2!A1) (&E):"
+
+#: ucsheet:rstexttodisplay
+msgctxt "uCsheet.rsTextToDisplay"
+msgid "表示する文字(&T)："
+msgstr "&Text to display:"
+
+#: ucsheet:rsseries
+msgctxt "uCsheet.rsSeries"
+msgid "連続データ"
+msgstr "Series"
+
+#: ucsheet:rsseriesin
+msgctxt "uCsheet.rsSeriesIn"
+msgid "範囲"
+msgstr "Series in"
+
+#: ucsheet:rsrows
+msgctxt "uCsheet.rsRows"
+msgid "行(&R)"
+msgstr "&Rows"
+
+#: ucsheet:rscolumns
+msgctxt "uCsheet.rsColumns"
+msgid "列(&C)"
+msgstr "&Columns"
+
+#: ucsheet:rstype
+msgctxt "uCsheet.rsType"
+msgid "種類"
+msgstr "Type"
+
+#: ucsheet:rslinear
+msgctxt "uCsheet.rsLinear"
+msgid "加算(&L)"
+msgstr "&Linear"
+
+#: ucsheet:rsgrowth
+msgctxt "uCsheet.rsGrowth"
+msgid "乗算(&G)"
+msgstr "&Growth"
+
+#: ucsheet:rsdate
+msgctxt "uCsheet.rsDatE"
+msgid "日付(&F)"
+msgstr "Dat&e"
+
+#: ucsheet:rsautofill
+msgctxt "uCsheet.rsAutoFill"
+msgid "オートフィル(&A)"
+msgstr "Auto&Fill"
+
+#: ucsheet:rsdateunit
+msgctxt "uCsheet.rsDateUnit"
+msgid "増加単位"
+msgstr "Date unit"
+
+#: ucsheet:rsday
+msgctxt "uCsheet.rsDay"
+msgid "日(&D)"
+msgstr "&Day"
+
+#: ucsheet:rsweekday
+msgctxt "uCsheet.rsWeekday"
+msgid "週日(&W)"
+msgstr "&Weekday"
+
+#: ucsheet:rsmonth
+msgctxt "uCsheet.rsMonth"
+msgid "月(&M)"
+msgstr "&Month"
+
+#: ucsheet:rsyear
+msgctxt "uCsheet.rsYear"
+msgid "年(&Y)"
+msgstr "&Year"
+
+#: ucsheet:rstrend
+msgctxt "uCsheet.rsTrend"
+msgid "傾向の予測(&T)"
+msgstr "&Trend"
+
+#: ucsheet:rsstepvalue
+msgctxt "uCsheet.rsStepValue"
+msgid "増分値(&S)："
+msgstr "&Step value:"
+
+#: ucsheet:rsstopvalue
+msgctxt "uCsheet.rsStOpValue"
+msgid "停止値(&O)："
+msgstr "St&op value:"
+
+#: ucsheet:rsenteranumberforthestep
+msgctxt "uCsheet.rsEnterANumberForTheStep"
+msgid "増分値には、数を入れてください。"
+msgstr "Enter a number for the step value."
+
+#: ucsheet:rsenteranumberoradate
+msgctxt "uCsheet.rsEnterANumberOrADate"
+msgid "停止値には、数か日付を入れてください。"
+msgstr "Enter a number or a date for the stop value."
+
+#: ucsheet:rsconditionalformatting
+msgctxt "uCsheet.rsConditionalFormatting"
+msgid "条件付き書式"
+msgstr "Conditional Formatting"
+
+#: ucsheet:rsrulekind
+msgctxt "uCsheet.rsRuleKind"
+msgid "規則の種類(&K)："
+msgstr "Rule &kind:"
+
+#: ucsheet:rsvaluetwoforbetweenacount
+msgctxt "uCsheet.rsValueTwoForBetweenACount"
+msgid "値（間のときは 2 つ。上位・下位は数。数式は = から）(&V)："
+msgstr "&Value (two for \"between\"; a count for top/bottom; a formula starts with =):"
+
+#: ucsheet:rsformat
+msgctxt "uCsheet.rsFormat"
+msgid "書式(&F)："
+msgstr "&Format:"
+
+#: ucsheet:rsinsertcomment
+msgctxt "uCsheet.rsInsertComment"
+msgid "コメントの挿入"
+msgstr "Insert Comment"
+
+#: ucsheet:rseditcomment
+msgctxt "uCsheet.rsEditComment"
+msgid "コメントの編集"
+msgstr "Edit Comment"
+
+#: ucsheet:rsmergingcellskeepsonlytheupper
+msgctxt "uCsheet.rsMergingCellsKeepsOnlyTheUpper"
+msgid "セルを結合すると、左上のセルの値だけが残り、ほかのセルの値は消えます。続けますか？"
+msgstr "Merging cells keeps only the upper-left value and discards the other values. Continue?"
+
+#: ucsheet:rscannotinsertcellswithcontentwould
+msgctxt "uCsheet.rsCannotInsertCellsWithContentWould"
+msgid "内容が押し出されるため、挿入できません。"
+msgstr "Cannot insert: cells with content would be pushed off the sheet."
+
+#: ucsheet:rscannotdeleteamergedcellwould
+msgctxt "uCsheet.rsCannotDeleteAMergedCellWould"
+msgid "結合セルを分けるため、削除できません。"
+msgstr "Cannot delete: a merged cell would be split."
+
+#: ucsheet:rsrowheight
+msgctxt "uCsheet.rsRowHeight"
+msgid "行の高さ"
+msgstr "Row height"
+
+#: ucsheet:rscolumnwidth
+msgctxt "uCsheet.rsColumnWidth"
+msgid "列の幅"
+msgstr "Column width"
+
+#: ucsheet:rsunprotectsheet
+msgctxt "uCsheet.rsUnprotectSheet"
+msgid "シート保護の解除"
+msgstr "Unprotect Sheet"
+
+#: ucsheet:rsthepasswordyousuppliedisnot
+msgctxt "uCsheet.rsThePasswordYouSuppliedIsNot"
+msgid "パスワードが正しくありません。"
+msgstr "The password you supplied is not correct."
+
+#: ucsheet:rscut
+msgctxt "uCsheet.rsCuT"
+msgid "切り取り(&T)"
+msgstr "Cu&t"
+
+#: ucsheet:rscopy
+msgctxt "uCsheet.rsCopy"
+msgid "コピー(&C)"
+msgstr "&Copy"
+
+#: ucsheet:rspaste
+msgctxt "uCsheet.rsPaste"
+msgid "貼り付け(&P)"
+msgstr "&Paste"
+
+#: ucsheet:rspastespecial
+msgctxt "uCsheet.rsPasteSpecial"
+msgid "形式を選択して貼り付け(&S)"
+msgstr "Paste &Special"
+
+#: ucsheet:rsall
+msgctxt "uCsheet.rsAll"
+msgid "すべて"
+msgstr "All"
+
+#: ucsheet:rsvalues
+msgctxt "uCsheet.rsValues"
+msgid "値のみ"
+msgstr "Values"
+
+#: ucsheet:rsformats
+msgctxt "uCsheet.rsFormats"
+msgid "書式のみ"
+msgstr "Formats"
+
+#: ucsheet:rsinsert2
+msgctxt "uCsheet.rsInsert2"
+msgid "挿入(&I)..."
+msgstr "&Insert..."
+
+#: ucsheet:rsdelete2
+msgctxt "uCsheet.rsDelete2"
+msgid "削除(&D)..."
+msgstr "&Delete..."
+
+#: ucsheet:rsclearcontents
+msgctxt "uCsheet.rsClearCoNtents"
+msgid "数式と値のクリア(&N)"
+msgstr "Clear Co&ntents"
+
+#: ucsheet:rsinsertcomment2
+msgctxt "uCsheet.rsInsertCoMment2"
+msgid "コメントの挿入(&M)..."
+msgstr "Insert Co&mment..."
+
+#: ucsheet:rseditcomment2
+msgctxt "uCsheet.rsEditCoMment2"
+msgid "コメントの編集(&M)..."
+msgstr "Edit Co&mment..."
+
+#: ucsheet:rsdeletecomment
+msgctxt "uCsheet.rsDeleteComment"
+msgid "コメントの削除"
+msgstr "Delete Comment"
+
+#: ucsheet:rslink
+msgctxt "uCsheet.rsLInk"
+msgid "リンク(&I)..."
+msgstr "L&ink..."
+
+#: ucsheet:rsedithyperlink2
+msgctxt "uCsheet.rsEditHyperlink2"
+msgid "ハイパーリンクの編集(&H)..."
+msgstr "Edit &Hyperlink..."
+
+#: ucsheet:rsremovehyperlink
+msgctxt "uCsheet.rsRemoveHyperlink"
+msgid "ハイパーリンクの削除(&R)"
+msgstr "&Remove Hyperlink"
+
+#: ucsheet:rsconditionalformatting2
+msgctxt "uCsheet.rsConDitionalFormatting2"
+msgid "条件付き書式(&D)..."
+msgstr "Con&ditional Formatting..."
+
+#: ucsheet:rsclearconditionalformatting
+msgctxt "uCsheet.rsClearConditionalFormatting"
+msgid "条件付き書式のクリア"
+msgstr "Clear Conditional Formatting"
+
+#: ucsheet:rssort2
+msgctxt "uCsheet.rsSOrt2"
+msgid "並べ替え(&O)"
+msgstr "S&ort"
+
+#: ucsheet:rscustomsort
+msgctxt "uCsheet.rsCustomSort"
+msgid "ユーザー設定の並べ替え(&U)..."
+msgstr "&Custom Sort..."
+
+#: ucsheet:rsformatcells
+msgctxt "uCsheet.rsFormatCells"
+msgid "セルの書式設定(&F)..."
+msgstr "&Format Cells..."
+
+#: ucsheet:rsinsert3
+msgctxt "uCsheet.rsInsert3"
+msgid "挿入(&I)"
+msgstr "&Insert"
+
+#: ucsheet:rsdelete3
+msgctxt "uCsheet.rsDelete3"
+msgid "削除(&D)"
+msgstr "&Delete"
+
+#: ucsheet:rscolumnwidth2
+msgctxt "uCsheet.rsColumnWidth2"
+msgid "列の幅(&W)..."
+msgstr "Column &Width..."
+
+#: ucsheet:rshide
+msgctxt "uCsheet.rsHide"
+msgid "非表示(&H)"
+msgstr "&Hide"
+
+#: ucsheet:rsunhide2
+msgctxt "uCsheet.rsUnhide2"
+msgid "再表示(&U)"
+msgstr "&Unhide"
+
+#: ucsheet:rsfreezeuptothiscolumn
+msgctxt "uCsheet.rsFreezeUpToThisColumn"
+msgid "この列までを固定"
+msgstr "Freeze up to this column"
+
+#: ucsheet:rsrowheight2
+msgctxt "uCsheet.rsRowHeight2"
+msgid "行の高さ(&R)..."
+msgstr "&Row Height..."
+
+#: ucsheet:rsfreezeuptothisrow
+msgctxt "uCsheet.rsFreezeUpToThisRow"
+msgid "この行までを固定"
+msgstr "Freeze up to this row"
+
+#: ucsheet:rsunfreeze
+msgctxt "uCsheet.rsUnfreeze"
+msgid "固定の解除"
+msgstr "Unfreeze"
+
+#: ucsheet:rsnotaformulacell
+msgctxt "uCsheet.rsNotAFormulaCell"
+msgid "数式のセルではありません"
+msgstr "Not a formula cell"
+
+#: ucsheet:rsinvalidresultkind
+msgctxt "uCsheet.rsInvalidResultKind"
+msgid "結果の種類が正しくありません"
+msgstr "Invalid result kind"
+
+#: ucsheet:rssisnotavalidcell
+msgctxt "uCsheet.rsSIsNotAValidCell"
+msgid "「%s」は、番地として正しくありません"
+msgstr "\"%s\" is not a valid cell reference"
+
+#: ucsheet:rstheformulahasanerror
+msgctxt "uCsheet.rsTheFormulaHasAnError"
+msgid "式に誤りがあります。"
+msgstr "The formula has an error: "
+
+#: ucsheet:rsthereisacircularreferencethe
+msgctxt "uCsheet.rsThereIsACircularReferenceThe"
+msgid "循環参照があります。結果は 0 になります。"
+msgstr "There is a circular reference. The result is 0."
+
+#: ucsheet:rsasinglesheetcanbesaved
+msgctxt "uCsheet.rsASingleSheetCanBeSaved"
+msgid "シート 1 枚の保存・読み込みは、.cxls と .csv だけです（xlsx などは TCsheetBook で）："
+msgstr "A single sheet can be saved or loaded as .cxls or .csv only (use TCsheetBook for xlsx and others): "
+
+#: ucsheet:rssheetname
+msgctxt "uCsheet.rsSheetName"
+msgid "シート名「"
+msgstr "Sheet name \""
+
+#: ucsheet:rsisnotvalid
+msgctxt "uCsheet.rsIsNotValid"
+msgid "」が正しくありません"
+msgstr "\" is not valid"
+
+#: ucsheet:rsformatcells2
+msgctxt "uCsheet.rsFormatCells2"
+msgid "セルの書式設定"
+msgstr "Format Cells"
+
+#: ucsheet:rsnumber
+msgctxt "uCsheet.rsNumber"
+msgid "表示形式"
+msgstr "Number"
+
+#: ucsheet:rscategory
+msgctxt "uCsheet.rsCategory"
+msgid "分類(C):"
+msgstr "Category:"
+
+#: ucsheet:rsdecimalplaces
+msgctxt "uCsheet.rsDecimalPlaces"
+msgid "小数点以下の桁数(D):"
+msgstr "Decimal places:"
+
+#: ucsheet:rsuseseparator
+msgctxt "uCsheet.rsUseSeparator"
+msgid "桁区切り(,)を使用する(U)"
+msgstr "Use 1000 separator"
+
+#: ucsheet:rsnegativenumbers
+msgctxt "uCsheet.rsNegativeNumbers"
+msgid "負の数の表示形式(N):"
+msgstr "Negative numbers:"
+
+#: ucsheet:rsshownegativenumbersinred
+msgctxt "uCsheet.rsShowNegativeNumbersInRed"
+msgid "負の数を赤で表示する"
+msgstr "Show negative numbers in red"
+
+#: ucsheet:rssymbol
+msgctxt "uCsheet.rsSymbol"
+msgid "記号(S):"
+msgstr "Symbol:"
+
+#: ucsheet:rsalignment
+msgctxt "uCsheet.rsAlignment"
+msgid "配置"
+msgstr "Alignment"
+
+#: ucsheet:rshorizontal
+msgctxt "uCsheet.rsHorizontal"
+msgid "横位置(H):"
+msgstr "Horizontal:"
+
+#: ucsheet:rsgeneral
+msgctxt "uCsheet.rsGeneral"
+msgid "標準"
+msgstr "General"
+
+#: ucsheet:rsleft
+msgctxt "uCsheet.rsLeft"
+msgid "左詰め"
+msgstr "Left"
+
+#: ucsheet:rscenter
+msgctxt "uCsheet.rsCenter"
+msgid "中央揃え"
+msgstr "Center"
+
+#: ucsheet:rsright
+msgctxt "uCsheet.rsRight"
+msgid "右詰め"
+msgstr "Right"
+
+#: ucsheet:rsvertical
+msgctxt "uCsheet.rsVertical"
+msgid "縦位置(V):"
+msgstr "Vertical:"
+
+#: ucsheet:rstop
+msgctxt "uCsheet.rsTop"
+msgid "上詰め"
+msgstr "Top"
+
+#: ucsheet:rsbottom
+msgctxt "uCsheet.rsBottom"
+msgid "下詰め"
+msgstr "Bottom"
+
+#: ucsheet:rswraptext
+msgctxt "uCsheet.rsWrapText"
+msgid "折り返して全体を表示する(W)"
+msgstr "Wrap text"
+
+#: ucsheet:rsfont
+msgctxt "uCsheet.rsFont"
+msgid "フォント"
+msgstr "Font"
+
+#: ucsheet:rsfont2
+msgctxt "uCsheet.rsFont2"
+msgid "フォント名(F):"
+msgstr "Font:"
+
+#: ucsheet:rssize
+msgctxt "uCsheet.rsSize"
+msgid "サイズ(S):"
+msgstr "Size:"
+
+#: ucsheet:rsbold
+msgctxt "uCsheet.rsBold"
+msgid "太字(B)"
+msgstr "Bold"
+
+#: ucsheet:rsitalic
+msgctxt "uCsheet.rsItalic"
+msgid "斜体(I)"
+msgstr "Italic"
+
+#: ucsheet:rsunderline
+msgctxt "uCsheet.rsUnderline"
+msgid "下線(U)"
+msgstr "Underline"
+
+#: ucsheet:rsstrikethrough
+msgctxt "uCsheet.rsStrikethrough"
+msgid "取り消し線(K)"
+msgstr "Strikethrough"
+
+#: ucsheet:rscolor
+msgctxt "uCsheet.rsColor"
+msgid "色(C):"
+msgstr "Color:"
+
+#: ucsheet:rspreviewaabbcc
+msgctxt "uCsheet.rsPreviewAaBbCc"
+msgid "プレビュー  AaBbCc あいう"
+msgstr "Preview  AaBbCc"
+
+#: ucsheet:rsborder
+msgctxt "uCsheet.rsBorder"
+msgid "罫線"
+msgstr "Border"
+
+#: ucsheet:rspresets
+msgctxt "uCsheet.rsPresets"
+msgid "プリセット"
+msgstr "Presets"
+
+#: ucsheet:rsnone2
+msgctxt "uCsheet.rsNone2"
+msgid "なし"
+msgstr "None"
+
+#: ucsheet:rsoutline
+msgctxt "uCsheet.rsOutline"
+msgid "外枠"
+msgstr "Outline"
+
+#: ucsheet:rsall2
+msgctxt "uCsheet.rsAll2"
+msgid "格子"
+msgstr "All"
+
+#: ucsheet:rstop2
+msgctxt "uCsheet.rsTop2"
+msgid "上"
+msgstr "Top"
+
+#: ucsheet:rsbottom2
+msgctxt "uCsheet.rsBottom2"
+msgid "下"
+msgstr "Bottom"
+
+#: ucsheet:rsleft2
+msgctxt "uCsheet.rsLeft2"
+msgid "左"
+msgstr "Left"
+
+#: ucsheet:rsright2
+msgctxt "uCsheet.rsRight2"
+msgid "右"
+msgstr "Right"
+
+#: ucsheet:rsstyle
+msgctxt "uCsheet.rsStyle"
+msgid "線のスタイル(S):"
+msgstr "Style:"
+
+#: ucsheet:rsthin
+msgctxt "uCsheet.rsThin"
+msgid "細い線"
+msgstr "Thin"
+
+#: ucsheet:rsmedium
+msgctxt "uCsheet.rsMedium"
+msgid "中"
+msgstr "Medium"
+
+#: ucsheet:rsthick
+msgctxt "uCsheet.rsThick"
+msgid "太い線"
+msgstr "Thick"
+
+#: ucsheet:rsdashed
+msgctxt "uCsheet.rsDashed"
+msgid "破線"
+msgstr "Dashed"
+
+#: ucsheet:rsdotted
+msgctxt "uCsheet.rsDotted"
+msgid "点線"
+msgstr "Dotted"
+
+#: ucsheet:rsdouble
+msgctxt "uCsheet.rsDouble"
+msgid "二重線"
+msgstr "Double"
+
+#: ucsheet:rsfill
+msgctxt "uCsheet.rsFill"
+msgid "塗りつぶし"
+msgstr "Fill"
+
+#: ucsheet:rsbackgroundcolor
+msgctxt "uCsheet.rsBackgroundColor"
+msgid "背景色(C):"
+msgstr "Background color:"
+
+#: ucsheet:rssample
+msgctxt "uCsheet.rsSample"
+msgid "サンプル: "
+msgstr "Sample: "
+
+#: ucsheet:rsthefillcolorsdifferchoosingone
+msgctxt "uCsheet.rsTheFillColorsDifferChoosingOne"
+msgid "範囲の中の背景色が、ばらばらです。選ぶと、全部が同じになります。"
+msgstr "The fill colors differ. Choosing one applies it to all."
+
+#: ucsheet:rsfindwhat
+msgctxt "uCsheet.rsFindWhat"
+msgid "検索する文字"
+msgstr "Find what"
+
+#: ucsheet:rsreplacewith
+msgctxt "uCsheet.rsReplaceWith"
+msgid "置換後の文字"
+msgstr "Replace with"
+
+#: ucsheet:rsmatchcase
+msgctxt "uCsheet.rsMatchCase"
+msgid "大文字小文字を区別"
+msgstr "Match case"
+
+#: ucsheet:rswholecell
+msgctxt "uCsheet.rsWholeCell"
+msgid "セル全体"
+msgstr "Whole cell"
+
+#: ucsheet:rsregularexpression
+msgctxt "uCsheet.rsRegularExpression"
+msgid "正規表現"
+msgstr "Regular expression"
+
+#: ucsheet:rsselectiononly
+msgctxt "uCsheet.rsSelectionOnly"
+msgid "選択範囲だけ"
+msgstr "Selection only"
+
+#: ucsheet:rsfindnext
+msgctxt "uCsheet.rsFindNext"
+msgid "次を検索"
+msgstr "Find next"
+
+#: ucsheet:rsreplaceall
+msgctxt "uCsheet.rsReplaceAll"
+msgid "すべて置換"
+msgstr "Replace all"
+
+#: ucsheet:rsclose
+msgctxt "uCsheet.rsClose"
+msgid "閉じる"
+msgstr "Close"
+
+#: ucsheet:rsnotfound
+msgctxt "uCsheet.rsNotFound"
+msgid "見つかりません"
+msgstr "Not found"
+
+#: ucsheet:rsdreplaced
+msgctxt "uCsheet.rsDReplaced"
+msgid "%d 件を置換しました"
+msgstr "%d replaced"
+
+#: ucsheet:rsinsertfunctionshiftf3
+msgctxt "uCsheet.rsInsertFunctionShiftF3"
+msgid "関数の挿入 (Shift+F3)"
+msgstr "Insert Function (Shift+F3)"
+
+#: ucsheet:rsready
+msgctxt "uCsheet.rsLoading"
+msgid "読み込み中"
+msgstr "Loading"
+
+msgctxt "uCsheet.rsSaving"
+msgid "書き込み中"
+msgstr "Saving"
+
+msgctxt "uCsheet.rsReady"
+msgid "準備完了"
+msgstr "Ready"
+
+#: ucsheet:rsenter
+msgctxt "uCsheet.rsEnter"
+msgid "入力"
+msgstr "Enter"
+
+#: ucsheet:rsaveragescountdsums
+msgctxt "uCsheet.rsAverageSCountDSumS"
+msgid "平均: %s　データの個数: %d　合計: %s"
+msgstr "Average: %s   Count: %d   Sum: %s"
+
+#: ucsheet:rsmoveleft
+msgctxt "uCsheet.rsMoveLeft"
+msgid "左へ移動"
+msgstr "Move left"
+
+#: ucsheet:rsmoveright
+msgctxt "uCsheet.rsMoveRight"
+msgid "右へ移動"
+msgstr "Move right"
+
+#: ucsheet:rshide2
+msgctxt "uCsheet.rsHide2"
+msgid "非表示"
+msgstr "Hide"
+
+#: ucsheet:rsunhide3
+msgctxt "uCsheet.rsUnhide3"
+msgid "再表示..."
+msgstr "Unhide..."
+
+#: ucsheet:rsinsertfunction
+msgctxt "uCsheet.rsInsertFunction"
+msgid "関数の挿入"
+msgstr "Insert Function"
+
+#: ucsheet:rssearchforafunction
+msgctxt "uCsheet.rsSearchForAFunction"
+msgid "関数の検索(S):"
+msgstr "Search for a function:"
+
+#: ucsheet:rstypewhatyouwanttodo
+msgctxt "uCsheet.rsTypeWhatYouWantToDo"
+msgid "したいことや関数の名前を入れて、[検索開始] を押す"
+msgstr "Type what you want to do, then click Go"
+
+#: ucsheet:rsgo
+msgctxt "uCsheet.rsGo"
+msgid "検索開始(G)"
+msgstr "&Go"
+
+#: ucsheet:rscategory2
+msgctxt "uCsheet.rsCategory2"
+msgid "関数の分類(C):"
+msgstr "Category:"
+
+#: ucsheet:rsmostrecentlyused
+msgctxt "uCsheet.rsMostRecentlyUsed"
+msgid "最近使用した関数"
+msgstr "Most Recently Used"
+
+#: ucsheet:rsall3
+msgctxt "uCsheet.rsAll3"
+msgid "すべて表示"
+msgstr "All"
+
+#: ucsheet:rsselectafunction
+msgctxt "uCsheet.rsSelectAFunction"
+msgid "関数名(N):"
+msgstr "Select a function:"
+
+#: ucsheet:rsnofunctionsfoundtryotherwords
+msgctxt "uCsheet.rsNoFunctionsFoundTryOtherWords"
+msgid "見つかりませんでした。別の言葉で探してください。"
+msgstr "No functions found. Try other words."
+
+#: ucsheet:rsexample
+msgctxt "uCsheet.rsExample"
+msgid "例："
+msgstr "Example: "
+
+#: ucsheet:rssheetindexisoutofrange
+msgctxt "uCsheet.rsSheetIndexIsOutOfRange"
+msgid "シートの番号が範囲外です"
+msgstr "Sheet index is out of range"
+
+#: ucsheet:rsinvalidsheetname
+msgctxt "uCsheet.rsInvalidSheetName"
+msgid "シート名が正しくありません"
+msgstr "Invalid sheet name"
+
+#: ucsheet:rsunprotectworkbook
+msgctxt "uCsheet.rsUnprotectWorkbook"
+msgid "ブック保護の解除"
+msgstr "Unprotect Workbook"
+
+#: ucsheet:rsprotectworkbookpasswordisoptional
+msgctxt "uCsheet.rsProtectWorkbookPasswordIsOptional"
+msgid "ブックの保護（パスワードは省略可）"
+msgstr "Protect Workbook (password is optional)"
+
+#: ucsheet:rsconfirmpassword
+msgctxt "uCsheet.rsConfirmPassword"
+msgid "パスワードの確認"
+msgstr "Confirm Password"
+
+#: ucsheet:rsdeletethissheetthiscannotbe
+msgctxt "uCsheet.rsDeleteThisSheetThisCannotBe"
+msgid "シートを削除します。元に戻せません。"
+msgstr "Delete this sheet? This cannot be undone."
+
+#: ucsheet:rsthemecolors
+msgctxt "uCsheet.rsThemeColors"
+msgid "テーマの色"
+msgstr "Theme Colors"
+
+#: ucsheet:rsstandardcolors
+msgctxt "uCsheet.rsStandardColors"
+msgid "標準の色"
+msgstr "Standard Colors"
+
+#: ucsheet:rsrecentcolors
+msgctxt "uCsheet.rsRecentColors"
+msgid "最近使用した色"
+msgstr "Recent Colors"
+
+#: ucsheet:rsmorecolors
+msgctxt "uCsheet.rsMoreColors"
+msgid "その他の色..."
+msgstr "More Colors..."
+
+#: ucsheet:rsnofill
+msgctxt "uCsheet.rsNoFill"
+msgid "塗りつぶしなし"
+msgstr "No Fill"
+
+#: ucsheet:rsautomatic
+msgctxt "uCsheet.rsAutomatic"
+msgid "自動"
+msgstr "Automatic"
+
+#: ucsheet:rsborders
+msgctxt "uCsheet.rsBorders"
+msgid "罫線（"
+msgstr "Borders ("
+
+#: ucsheet:rsmsg
+msgctxt "uCsheet.rsMsg"
+msgid "）"
+msgstr ")"
+
+#: ucsheet:rsrenamesheet
+msgctxt "uCsheet.rsRenameSheet"
+msgid "シート名の変更"
+msgstr "Rename Sheet"
+
+#: ucsheet:rsthisnamecannotbeusedfor
+msgctxt "uCsheet.rsThisNameCannotBeUsedFor"
+msgid "この名前は、シート名に使えません（空・31 文字より長い・: \\ / ? * [ ] を含む・先頭か末尾が ' ）。"
+msgstr "This name cannot be used for a sheet."
+
+#: ucsheet:rsfillcolor
+msgctxt "uCsheet.rsFillColor"
+msgid "塗りつぶしの色"
+msgstr "Fill Color"
+
+#: ucsheet:rsfontcolor
+msgctxt "uCsheet.rsFontColor"
+msgid "文字の色"
+msgstr "Font Color"
+
+#: ucsheet:rsborders2
+msgctxt "uCsheet.rsBorders2"
+msgid "罫線"
+msgstr "Borders"
+
+#: ucsheet:rsfontsize
+msgctxt "uCsheet.rsFontSize"
+msgid "フォントサイズ"
+msgstr "Font Size"
+
+#: ucsheet:rsnumber2
+msgctxt "uCsheet.rsNumber2"
+msgid "数値"
+msgstr "Number"
+
+#: ucsheet:rscurrency
+msgctxt "uCsheet.rsCurrency"
+msgid "通貨"
+msgstr "Currency"
+
+#: ucsheet:rsdate2
+msgctxt "uCsheet.rsDate2"
+msgid "日付"
+msgstr "Date"
+
+#: ucsheet:rstime
+msgctxt "uCsheet.rsTime"
+msgid "時刻"
+msgstr "Time"
+
+#: ucsheet:rspercentage
+msgctxt "uCsheet.rsPercentage"
+msgid "パーセンテージ"
+msgstr "Percentage"
+
+#: ucsheet:rstext
+msgctxt "uCsheet.rsText"
+msgid "文字列"
+msgstr "Text"
+
+#: ucsheet:rsnumberformat
+msgctxt "uCsheet.rsNumberFormat"
+msgid "表示形式"
+msgstr "Number Format"
+
+#: ucsheet:rsincreasefontsize
+msgctxt "uCsheet.rsIncreaseFontSize"
+msgid "フォントサイズの拡大"
+msgstr "Increase Font Size"
+
+#: ucsheet:rsdecreasefontsize
+msgctxt "uCsheet.rsDecreaseFontSize"
+msgid "フォントサイズの縮小"
+msgstr "Decrease Font Size"
+
+#: ucsheet:rscurrencyctrlshift
+msgctxt "uCsheet.rsCurrencyCtrlShift"
+msgid "通貨表示形式 (Ctrl+Shift+4)"
+msgstr "Currency (Ctrl+Shift+4)"
+
+#: ucsheet:rsjapanese
+msgctxt "uCsheet.rsJapanese"
+msgid "¥ 日本語"
+msgstr "¥ Japanese"
+
+#: ucsheet:rsenglishunitedstates
+msgctxt "uCsheet.rsEnglishUnitedStates"
+msgid "$ 英語 (米国)"
+msgstr "$ English (United States)"
+
+#: ucsheet:rseuro
+msgctxt "uCsheet.rsEuro"
+msgid "€ ユーロ"
+msgstr "€ Euro"
+
+#: ucsheet:rsenglishunitedkingdom
+msgctxt "uCsheet.rsEnglishUnitedKingdom"
+msgid "£ 英語 (英国)"
+msgstr "£ English (United Kingdom)"
+
+#: ucsheet:rsmorecurrencyformats
+msgctxt "uCsheet.rsMoreCurrencyFormats"
+msgid "その他の通貨表示形式..."
+msgstr "More Currency Formats..."
+
+#: ucsheet:rspercentstyle
+msgctxt "uCsheet.rsPercentStyle"
+msgid "パーセントスタイル (Ctrl+Shift+5)"
+msgstr "Percent Style"
+
+#: ucsheet:rscommastyle
+msgctxt "uCsheet.rsCommaStyle"
+msgid "桁区切りスタイル"
+msgstr "Comma Style"
+
+#: ucsheet:rsmergecenter
+msgctxt "uCsheet.rsMergeCenter"
+msgid "セルを結合して中央揃え"
+msgstr "Merge & Center"
+
+#: ucsheet:rsboldctrlb
+msgctxt "uCsheet.rsBoldCtrlB"
+msgid "太字 (Ctrl+B)"
+msgstr "Bold (Ctrl+B)"
+
+#: ucsheet:rsitalicctrli
+msgctxt "uCsheet.rsItalicCtrlI"
+msgid "斜体 (Ctrl+I)"
+msgstr "Italic (Ctrl+I)"
+
+#: ucsheet:rsincreasedecimal
+msgctxt "uCsheet.rsIncreaseDecimal"
+msgid "小数点以下の表示桁数を増やす"
+msgstr "Increase Decimal"
+
+#: ucsheet:rsdecreasedecimal
+msgctxt "uCsheet.rsDecreaseDecimal"
+msgid "小数点以下の表示桁数を減らす"
+msgstr "Decrease Decimal"
+
+#: ucsheet:rsformatpainter
+msgctxt "uCsheet.rsFormatPainter"
+msgid "書式のコピー／貼り付け"
+msgstr "Format Painter"
+
+#: ucsheet:rsundoctrlz
+msgctxt "uCsheet.rsUndoCtrlZ"
+msgid "元に戻す (Ctrl+Z)"
+msgstr "Undo (Ctrl+Z)"
+
+#: ucsheet:rsredoctrly
+msgctxt "uCsheet.rsRedoCtrlY"
+msgid "やり直し (Ctrl+Y)"
+msgstr "Redo (Ctrl+Y)"
+
+#: ucsheet:rspastectrlv
+msgctxt "uCsheet.rsPasteCtrlV"
+msgid "貼り付け (Ctrl+V)"
+msgstr "Paste (Ctrl+V)"
+
+#: ucsheet:rspaste2
+msgctxt "uCsheet.rsPaste2"
+msgid "貼り付け"
+msgstr "Paste"
+
+#: ucsheet:rsvalues2
+msgctxt "uCsheet.rsValues2"
+msgid "値"
+msgstr "Values"
+
+#: ucsheet:rsformatting
+msgctxt "uCsheet.rsFormatting"
+msgid "書式設定"
+msgstr "Formatting"
+
+#: ucsheet:rspastevalues
+msgctxt "uCsheet.rsPasteValues"
+msgid "値の貼り付け"
+msgstr "Paste Values"
+
+#: ucsheet:rsotherpasteoptions
+msgctxt "uCsheet.rsOtherPasteOptions"
+msgid "その他の貼り付けオプション"
+msgstr "Other Paste Options"
+
+#: ucsheet:rscutctrlx
+msgctxt "uCsheet.rsCutCtrlX"
+msgid "切り取り (Ctrl+X)"
+msgstr "Cut (Ctrl+X)"
+
+#: ucsheet:rscopyctrlc
+msgctxt "uCsheet.rsCopyCtrlC"
+msgid "コピー (Ctrl+C)"
+msgstr "Copy (Ctrl+C)"
+
+#: ucsheet:rsunderlinectrlu
+msgctxt "uCsheet.rsUnderlineCtrlU"
+msgid "下線 (Ctrl+U)"
+msgstr "Underline (Ctrl+U)"
+
+#: ucsheet:rsstrikethroughctrl
+msgctxt "uCsheet.rsStrikethroughCtrl"
+msgid "取り消し線 (Ctrl+5)"
+msgstr "Strikethrough (Ctrl+5)"
+
+#: ucsheet:rsaligntop
+msgctxt "uCsheet.rsAlignTop"
+msgid "上揃え"
+msgstr "Align Top"
+
+#: ucsheet:rsmiddlealign
+msgctxt "uCsheet.rsMiddleAlign"
+msgid "上下中央揃え"
+msgstr "Middle Align"
+
+#: ucsheet:rsalignbottom
+msgctxt "uCsheet.rsAlignBottom"
+msgid "下揃え"
+msgstr "Align Bottom"
+
+#: ucsheet:rsalignleft
+msgctxt "uCsheet.rsAlignLeft"
+msgid "左揃え"
+msgstr "Align Left"
+
+#: ucsheet:rsalignright
+msgctxt "uCsheet.rsAlignRight"
+msgid "右揃え"
+msgstr "Align Right"
+
+#: ucsheet:rsdecreaseindent
+msgctxt "uCsheet.rsDecreaseIndent"
+msgid "インデントを減らす"
+msgstr "Decrease Indent"
+
+#: ucsheet:rsincreaseindent
+msgctxt "uCsheet.rsIncreaseIndent"
+msgid "インデントを増やす"
+msgstr "Increase Indent"
+
+#: ucsheet:rswraptext2
+msgctxt "uCsheet.rsWrapText2"
+msgid "折り返して全体を表示する"
+msgstr "Wrap Text"
+
+#: ucsheet:rsmergeacross
+msgctxt "uCsheet.rsMergeAcross"
+msgid "横方向に結合"
+msgstr "Merge Across"
+
+#: ucsheet:rsmergecells
+msgctxt "uCsheet.rsMergeCells"
+msgid "セルの結合"
+msgstr "Merge Cells"
+
+#: ucsheet:rsunmergecells
+msgctxt "uCsheet.rsUnmergeCells"
+msgid "セル結合の解除"
+msgstr "Unmerge Cells"
+
+#: ucsheet:rsformatastable
+msgctxt "uCsheet.rsFormatAsTable"
+msgid "テーブルとして書式設定"
+msgstr "Format as Table"
+
+#: ucsheet:rsinsertcells
+msgctxt "uCsheet.rsInsertCells"
+msgid "セルの挿入..."
+msgstr "Insert Cells..."
+
+#: ucsheet:rsinsertsheetrows
+msgctxt "uCsheet.rsInsertSheetRows"
+msgid "シートの行を挿入"
+msgstr "Insert Sheet Rows"
+
+#: ucsheet:rsinsertsheetcolumns
+msgctxt "uCsheet.rsInsertSheetColumns"
+msgid "シートの列を挿入"
+msgstr "Insert Sheet Columns"
+
+#: ucsheet:rsinsertsheet
+msgctxt "uCsheet.rsInsertSheet"
+msgid "シートの挿入"
+msgstr "Insert Sheet"
+
+#: ucsheet:rsdeletecells
+msgctxt "uCsheet.rsDeleteCells"
+msgid "セルの削除..."
+msgstr "Delete Cells..."
+
+#: ucsheet:rsdeletesheetrows
+msgctxt "uCsheet.rsDeleteSheetRows"
+msgid "シートの行を削除"
+msgstr "Delete Sheet Rows"
+
+#: ucsheet:rsdeletesheetcolumns
+msgctxt "uCsheet.rsDeleteSheetColumns"
+msgid "シートの列を削除"
+msgstr "Delete Sheet Columns"
+
+#: ucsheet:rsdeletesheet
+msgctxt "uCsheet.rsDeleteSheet"
+msgid "シートの削除"
+msgstr "Delete Sheet"
+
+#: ucsheet:rsformat2
+msgctxt "uCsheet.rsFormat2"
+msgid "書式"
+msgstr "Format"
+
+#: ucsheet:rsrowheight3
+msgctxt "uCsheet.rsRowHeight3"
+msgid "行の高さ..."
+msgstr "Row Height..."
+
+#: ucsheet:rsautofitrowheight
+msgctxt "uCsheet.rsAutoFitRowHeight"
+msgid "行の高さの自動調整"
+msgstr "AutoFit Row Height"
+
+#: ucsheet:rscolumnwidth3
+msgctxt "uCsheet.rsColumnWidth3"
+msgid "列の幅..."
+msgstr "Column Width..."
+
+#: ucsheet:rsautofitcolumnwidth
+msgctxt "uCsheet.rsAutoFitColumnWidth"
+msgid "列の幅の自動調整"
+msgstr "AutoFit Column Width"
+
+#: ucsheet:rshiderows
+msgctxt "uCsheet.rsHideRows"
+msgid "行を非表示"
+msgstr "Hide Rows"
+
+#: ucsheet:rsunhiderows
+msgctxt "uCsheet.rsUnhideRows"
+msgid "行の再表示"
+msgstr "Unhide Rows"
+
+#: ucsheet:rshidecolumns
+msgctxt "uCsheet.rsHideColumns"
+msgid "列を非表示"
+msgstr "Hide Columns"
+
+#: ucsheet:rsunhidecolumns
+msgctxt "uCsheet.rsUnhideColumns"
+msgid "列の再表示"
+msgstr "Unhide Columns"
+
+#: ucsheet:rsprotectsheet2
+msgctxt "uCsheet.rsProtectSheet2"
+msgid "シートの保護..."
+msgstr "Protect Sheet..."
+
+#: ucsheet:rslockcell
+msgctxt "uCsheet.rsLockCell"
+msgid "セルのロック"
+msgstr "Lock Cell"
+
+#: ucsheet:rsformatcells3
+msgctxt "uCsheet.rsFormatCells3"
+msgid "セルの書式設定..."
+msgstr "Format Cells..."
+
+#: ucsheet:rscellsize
+msgctxt "uCsheet.rsCellSize"
+msgid "セルのサイズ"
+msgstr "Cell Size"
+
+#: ucsheet:rsvisibility
+msgctxt "uCsheet.rsVisibility"
+msgid "表示設定"
+msgstr "Visibility"
+
+#: ucsheet:rshidesheet
+msgctxt "uCsheet.rsHideSheet"
+msgid "シートを非表示"
+msgstr "Hide Sheet"
+
+#: ucsheet:rsunhidesheet
+msgctxt "uCsheet.rsUnhideSheet"
+msgid "シートの再表示..."
+msgstr "Unhide Sheet..."
+
+#: ucsheet:rsorganizesheets
+msgctxt "uCsheet.rsOrganizeSheets"
+msgid "シートの整理"
+msgstr "Organize Sheets"
+
+#: ucsheet:rsrenamesheet2
+msgctxt "uCsheet.rsRenameSheet2"
+msgid "シート名の変更..."
+msgstr "Rename Sheet..."
+
+#: ucsheet:rsmovesheetleft
+msgctxt "uCsheet.rsMoveSheetLeft"
+msgid "シートを左へ移動"
+msgstr "Move Sheet Left"
+
+#: ucsheet:rsmovesheetright
+msgctxt "uCsheet.rsMoveSheetRight"
+msgid "シートを右へ移動"
+msgstr "Move Sheet Right"
+
+#: ucsheet:rsprotection
+msgctxt "uCsheet.rsProtection"
+msgid "保護"
+msgstr "Protection"
+
+#: ucsheet:rsprotectworkbook
+msgctxt "uCsheet.rsProtectWorkbook"
+msgid "ブックの保護..."
+msgstr "Protect Workbook..."
+
+#: ucsheet:rsfreezepanes
+msgctxt "uCsheet.rsFreezePanes"
+msgid "ウィンドウ枠の固定"
+msgstr "Freeze Panes"
+
+#: ucsheet:rsfreezepanes2
+msgctxt "uCsheet.rsFreezePanes2"
+msgid "選んだセルの左と上を固定"
+msgstr "Freeze Panes"
+
+#: ucsheet:rsfreezetoprow
+msgctxt "uCsheet.rsFreezeTopRow"
+msgid "先頭の行を固定"
+msgstr "Freeze Top Row"
+
+#: ucsheet:rsfreezefirstcolumn
+msgctxt "uCsheet.rsFreezeFirstColumn"
+msgid "先頭の列を固定"
+msgstr "Freeze First Column"
+
+#: ucsheet:rsunfreezepanes
+msgctxt "uCsheet.rsUnfreezePanes"
+msgid "固定の解除"
+msgstr "Unfreeze Panes"
+
+#: ucsheet:rsautosumsum
+msgctxt "uCsheet.rsAutoSumSum"
+msgid "オート SUM (合計)"
+msgstr "AutoSum (Sum)"
+
+#: ucsheet:rssum
+msgctxt "uCsheet.rsSum"
+msgid "合計"
+msgstr "Sum"
+
+#: ucsheet:rsaverage
+msgctxt "uCsheet.rsAverage"
+msgid "平均"
+msgstr "Average"
+
+#: ucsheet:rscountnumbers
+msgctxt "uCsheet.rsCountNumbers"
+msgid "数値の個数"
+msgstr "Count Numbers"
+
+#: ucsheet:rsmax
+msgctxt "uCsheet.rsMax"
+msgid "最大値"
+msgstr "Max"
+
+#: ucsheet:rsmin
+msgctxt "uCsheet.rsMin"
+msgid "最小値"
+msgstr "Min"
+
+#: ucsheet:rsmorefunctionsshiftf3
+msgctxt "uCsheet.rsMoreFunctionsShiftF3"
+msgid "その他の関数... (Shift+F3)"
+msgstr "More Functions... (Shift+F3)"
+
+#: ucsheet:rsclear
+msgctxt "uCsheet.rsClear"
+msgid "クリア"
+msgstr "Clear"
+
+#: ucsheet:rsclearall
+msgctxt "uCsheet.rsClearAll"
+msgid "すべてクリア"
+msgstr "Clear All"
+
+#: ucsheet:rsclearformats
+msgctxt "uCsheet.rsClearFormats"
+msgid "書式のクリア"
+msgstr "Clear Formats"
+
+#: ucsheet:rsclearcontents2
+msgctxt "uCsheet.rsClearContents2"
+msgid "数式と値のクリア"
+msgstr "Clear Contents"
+
+#: ucsheet:rsfill2
+msgctxt "uCsheet.rsFill2"
+msgid "フィル"
+msgstr "Fill"
+
+#: ucsheet:rsdownctrld
+msgctxt "uCsheet.rsDownCtrlD"
+msgid "下方向へコピー (Ctrl+D)"
+msgstr "Down (Ctrl+D)"
+
+#: ucsheet:rsrightctrlr
+msgctxt "uCsheet.rsRightCtrlR"
+msgid "右方向へコピー (Ctrl+R)"
+msgstr "Right (Ctrl+R)"
+
+#: ucsheet:rsup
+msgctxt "uCsheet.rsUp"
+msgid "上方向へコピー"
+msgstr "Up"
+
+#: ucsheet:rsleft3
+msgctxt "uCsheet.rsLeft3"
+msgid "左方向へコピー"
+msgstr "Left"
+
+#: ucsheet:rsseries2
+msgctxt "uCsheet.rsSeries2"
+msgid "連続データの作成..."
+msgstr "Series..."
+
+#: ucsheet:rssortatoz
+msgctxt "uCsheet.rsSortAToZ"
+msgid "昇順"
+msgstr "Sort A to Z"
+
+#: ucsheet:rssortztoa
+msgctxt "uCsheet.rsSortZToA"
+msgid "降順"
+msgstr "Sort Z to A"
+
+#: ucsheet:rscustomsort2
+msgctxt "uCsheet.rsCustomSort2"
+msgid "ユーザー設定の並べ替え..."
+msgstr "Custom Sort..."
+
+#: ucsheet:rsfindselectctrlf
+msgctxt "uCsheet.rsFindSelectCtrlF"
+msgid "検索と置換 (Ctrl+F)"
+msgstr "Find & Select (Ctrl+F)"
+
+#: ucsheet:rsgroupindexisoutofrange
+msgctxt "uCsheet.rsGroupIndexIsOutOfRange"
+msgid "組の番号が範囲外です"
+msgstr "Group index is out of range"
+
+#: ucsheet:rslight
+msgctxt "uCsheet.rsLight"
+msgid "淡い"
+msgstr "Light"
+
+#: ucsheet:rsmedium2
+msgctxt "uCsheet.rsMedium2"
+msgid "中間"
+msgstr "Medium"
+
+#: ucsheet:rsdark
+msgctxt "uCsheet.rsDark"
+msgid "濃い"
+msgstr "Dark"
+
+#: ucsheet:rsrange
+msgctxt "uCsheet.rsRange"
+msgid "範囲(R):"
+msgstr "Range:"
+
+#: ucsheet:rsheaderrow
+msgctxt "uCsheet.rsHeaderRow"
+msgid "見出し行(H)"
+msgstr "Header Row"
+
+#: ucsheet:rsbandedrows
+msgctxt "uCsheet.rsBandedRows"
+msgid "縞模様（行）(B)"
+msgstr "Banded Rows"
+
+#: ucsheet:rsfirstcolumn
+msgctxt "uCsheet.rsFirstColumn"
+msgid "最初の列(F)"
+msgstr "First Column"
+
+#: ucsheet:rstotalrow
+msgctxt "uCsheet.rsTotalRow"
+msgid "集計行(T)"
+msgstr "Total Row"
+
+#: ucsheet:rstherangeisnotvalidenter
+msgctxt "uCsheet.rsTheRangeIsNotValidEnter"
+msgid "範囲が正しくありません。A1:D10 のように入れてください。"
+msgstr "The range is not valid. Enter it like A1:D10."
+
+#: ucsheet:rspictureindexdisoutof
+msgctxt "uCsheet.rsPictureIndexDIsOutOf"
+msgid "画像の番号 %d が範囲の外です"
+msgstr "Picture index %d is out of range"
+
+#: ucsheet:rscommandindexdisoutof
+msgctxt "uCsheet.rsCommandIndexDIsOutOf"
+msgid "命令の番号 %d が範囲の外です"
+msgstr "Command index %d is out of range"
+
+#: ucsheet:rsobjectindexdisoutof
+msgctxt "uCsheet.rsObjectIndexDIsOutOf"
+msgid "物の番号 %d が範囲の外です"
+msgstr "Object index %d is out of range"
+
+#: ucsheet:rsnoobject
+msgctxt "uCsheet.rsNoObject"
+msgid "物がありません"
+msgstr "No object"
+
+#: ucsheet:rsedit
+msgctxt "uCsheet.rsEdit"
+msgid "編集(&E)..."
+msgstr "&Edit..."
+
+#: ucsheet:rsorder
+msgctxt "uCsheet.rsORder"
+msgid "順序(&R)"
+msgstr "O&rder"
+
+#: ucsheet:rsbringtofront
+msgctxt "uCsheet.rsBringToFRont"
+msgid "最前面へ移動(&R)"
+msgstr "Bring to F&ront"
+
+#: ucsheet:rsbringforward
+msgctxt "uCsheet.rsBringForward"
+msgid "前面へ移動(&F)"
+msgstr "Bring &Forward"
+
+#: ucsheet:rssendtoback
+msgctxt "uCsheet.rsSendToBacK"
+msgid "最背面へ移動(&K)"
+msgstr "Send to Bac&k"
+
+#: ucsheet:rssendbackward
+msgctxt "uCsheet.rsSendBackward"
+msgid "背面へ移動(&B)"
+msgstr "Send &Backward"
+
+#: ucsdata:rsinvalidcellreference
+msgctxt "uCsData.rsInvalidCellReference"
+msgid "番地「"
+msgstr "Invalid cell reference \""
+
+#: ucsdata:rsmsg
+msgctxt "uCsData.rsMsg"
+msgid "」が正しくありません"
+msgstr "\""
+
+#: ucsdata:rscellcolumndrowdis
+msgctxt "uCsData.rsCellColumnDRowDIs"
+msgid "セル（列 %d・行 %d）は、シートの外です"
+msgstr "Cell (column %d, row %d) is outside the sheet"
+
+#: ucsdata:rsunknownpictureformatpngjpeggif
+msgctxt "uCsData.rsUnknownPictureFormatPngJpegGif"
+msgid "画像の形式が分かりません（png・jpeg・gif・bmp が使えます）"
+msgstr "Unknown picture format (png, jpeg, gif and bmp can be used)"
+
+#: ucsdata:rsobjectjsonisnotanobject
+msgctxt "uCsData.rsObjectJSONIsNotAnObject"
+msgid "物の JSON がオブジェクトではありません"
+msgstr "Object JSON is not an object"
+
+#: ucsdata:rstheparttoshowthisobject
+msgctxt "uCsData.rsThePartToShowThisObject"
+msgid "この図を表示する部品が組み込まれていません"
+msgstr "The part to show this object is not installed"
+
+#: ucsdata:rsnosortkey
+msgctxt "uCsData.rsNoSortKey"
+msgid "並べ替えのキーがありません"
+msgstr "No sort key"
+
+#: ucsdata:rsthekeyrowisoutsidethe
+msgctxt "uCsData.rsTheKeyRowIsOutsideThe"
+msgid "キーの行が範囲の外です"
+msgstr "The key row is outside the range"
+
+#: ucsdata:rsthekeycolumnisoutsidethe
+msgctxt "uCsData.rsTheKeyColumnIsOutsideThe"
+msgid "キーの列が範囲の外です"
+msgstr "The key column is outside the range"
+
+#: ucsdata:rsarangecontainingmergedcellscannot
+msgctxt "uCsData.rsARangeContainingMergedCellsCannot"
+msgid "結合セルを含む範囲は、並べ替えられません"
+msgstr "A range containing merged cells cannot be sorted"
+
+#: ucsdatafile:rssheetshasdrowswhich
+msgctxt "uCsDataFile.rsSheetSHasDRowsWhich"
+msgid "シート「%s」は %d 行あり、%s の上限（%d 行）を超えるので、保存できません。.cxls か CSV で保存してください"
+msgstr "Sheet \"%s\" has %d rows, which exceeds the %s limit (%d rows). Save it as .cxls or CSV instead"
+
+#: ucsdatafile:rsistooshort
+msgctxt "uCsDataFile.rsIsTooShort"
+msgid " の長さが足りません"
+msgstr " is too short"
+
+#: ucsdatafile:rsmsg
+msgctxt "uCsDataFile.rsMsg"
+msgid "「"
+msgstr "\""
+
+#: ucsdatafile:rsismissing
+msgctxt "uCsDataFile.rsIsMissing"
+msgid "」がありません"
+msgstr "\" is missing"
+
+#: ucsdatafile:rsisnotaninteger
+msgctxt "uCsDataFile.rsIsNotAnInteger"
+msgid " が整数ではありません"
+msgstr " is not an integer"
+
+#: ucsdatafile:rsisoutofrange
+msgctxt "uCsDataFile.rsIsOutOfRange"
+msgid " が範囲外です"
+msgstr " is out of range"
+
+#: ucsdatafile:rsisnotanobject
+msgctxt "uCsDataFile.rsIsNotAnObject"
+msgid " がオブジェクトではありません"
+msgstr " is not an object"
+
+#: ucsdatafile:rsisnotanarray
+msgctxt "uCsDataFile.rsIsNotAnArray"
+msgid " が配列ではありません"
+msgstr " is not an array"
+
+#: ucsdatafile:rsisnotastring
+msgctxt "uCsDataFile.rsIsNotAString"
+msgid " が文字ではありません"
+msgstr " is not a string"
+
+#: ucsdatafile:rsisnotanumber
+msgctxt "uCsDataFile.rsIsNotANumber"
+msgid " が数ではありません"
+msgstr " is not a number"
+
+#: ucsdatafile:rsthesheethasnocontent
+msgctxt "uCsDataFile.rsTheSheetHasNoContent"
+msgid "シートの内容がありません"
+msgstr "The sheet has no content"
+
+#: ucsdatafile:rsthereisnostyle
+msgctxt "uCsDataFile.rsThereIsNoStyle"
+msgid "書式が 1 つもありません"
+msgstr "There is no style"
+
+#: ucsdatafile:rshasnonumber
+msgctxt "uCsDataFile.rsHasNoNumber"
+msgid " に数がありません"
+msgstr " has no number"
+
+#: ucsdatafile:rsunknownkind
+msgctxt "uCsDataFile.rsUnknownKind"
+msgid " の種類「"
+msgstr ": unknown kind \""
+
+#: ucsdatafile:rsmsg2
+msgctxt "uCsDataFile.rsMsg2"
+msgid "」が分かりません"
+msgstr "\""
+
+#: ucsdatafile:rskey
+msgctxt "uCsDataFile.rsKey"
+msgid "キー「"
+msgstr "Key \""
+
+#: ucsdatafile:rsisnotaninteger2
+msgctxt "uCsDataFile.rsIsNotAnInteger2"
+msgid "」が整数ではありません"
+msgstr "\" is not an integer"
+
+#: ucsdatafile:rscolumnisoutofrange
+msgctxt "uCsDataFile.rsColumnIsOutOfRange"
+msgid " の列が範囲外です"
+msgstr " column is out of range"
+
+#: ucsdatafile:rsrowisoutofrange
+msgctxt "uCsDataFile.rsRowIsOutOfRange"
+msgid " の行が範囲外です"
+msgstr " row is out of range"
+
+#: ucsdatafile:rsnotacxlsfile
+msgctxt "uCsDataFile.rsNotACxlsFile"
+msgid ".cxls のファイルではありません"
+msgstr "Not a .cxls file"
+
+#: ucsdatafile:rsthecxlscontentisnotvalid
+msgctxt "uCsDataFile.rsTheCxlsContentIsNotValid"
+msgid ".cxls の中身が正しくありません"
+msgstr "The .cxls content is not valid"
+
+#: ucsdatafile:rsnotacxsheetfile
+msgctxt "uCsDataFile.rsNotACXSheetFile"
+msgid "CXSheet の形式ではありません"
+msgstr "Not a CXSheet file"
+
+#: ucsdatafile:rsfileofanewerversion
+msgctxt "uCsDataFile.rsFileOfANewerVersion"
+msgid "新しい版（"
+msgstr "File of a newer version ("
+
+#: ucsdatafile:rsmsg3
+msgctxt "uCsDataFile.rsMsg3"
+msgid "）のファイルです"
+msgstr ")"
+
+#: ucsdatafile:rsthereisnosheet
+msgctxt "uCsDataFile.rsThereIsNoSheet"
+msgid "シートが 1 枚もありません"
+msgstr "There is no sheet"
+
+#: ucsdatafile:rsadefinednameisnotvalid
+msgctxt "uCsDataFile.rsADefinedNameIsNotValid"
+msgid "名前の定義が正しくありません"
+msgstr "A defined name is not valid"
+
+#: ucsdatafile:rsformulasunsupportedreferencesor
+msgctxt "uCsDataFile.rsFormulasUnsupportedReferencesOr"
+msgid "式（未対応の参照・形）"
+msgstr "Formulas (unsupported references or forms)"
+
+#: ucsdatafile:rsformulasunsupportedfunctions
+msgctxt "uCsDataFile.rsFormulasUnsupportedFunctions"
+msgid "式（未対応の関数）"
+msgstr "Formulas (unsupported functions)"
+
+#: ucsdatafile:rssheetname
+msgctxt "uCsDataFile.rsSheetName"
+msgid "シート名「"
+msgstr "Sheet name \""
+
+#: ucsdatafile:rsisnotvalid
+msgctxt "uCsDataFile.rsIsNotValid"
+msgid "」が正しくありません"
+msgstr "\" is not valid"
+
+#: ucsdatafile:rstheextension
+msgctxt "uCsDataFile.rsTheExtension"
+msgid "拡張子「"
+msgstr "The extension \""
+
+#: ucsdatafile:rsisnotsupportedcxlsxlsxxls
+msgctxt "uCsDataFile.rsIsNotSupportedCxlsXlsxXls"
+msgid "」は扱えません（.cxls・.xlsx・.xls・.ods・.csv・.html・.md・.wiki）"
+msgstr "\" is not supported (.cxls .xlsx .xls .ods .csv .html .md .wiki)"
+
+#: ucsdatafile:rsmsg4
+msgctxt "uCsDataFile.rsMsg4"
+msgid "："
+msgstr ": "
+
+#: ucsdatafile:rsmsg5
+msgctxt "uCsDataFile.rsMsg5"
+msgid "（"
+msgstr " ("
+
+#: ucsdatafile:rsmsg6
+msgctxt "uCsDataFile.rsMsg6"
+msgid "）"
+msgstr ")"
+
+#: ucsdatafile:rscannotreadasxlsxzip
+msgctxt "uCsDataFile.rsCannotReadAsXlsxZip"
+msgid "xlsx（zip）として読めません："
+msgstr "Cannot read as xlsx (zip): "
+
+#: ucsdatafile:rscannotreadasxml
+msgctxt "uCsDataFile.rsCannotReadAsXML"
+msgid " が XML として読めません："
+msgstr ": cannot read as XML: "
+
+#: ucsdatafile:rsgradientfillreplacedbyasolid
+msgctxt "uCsDataFile.rsGradientFillReplacedByASolid"
+msgid "グラデーションの塗りつぶし（1 色目の塗りつぶしに直した）"
+msgstr "Gradient fill (replaced by a solid fill of the first color)"
+
+#: ucsdatafile:rslocaledependentbuiltinnumberformat
+msgctxt "uCsDataFile.rsLocaleDependentBuiltInNumberFormat"
+msgid "ロケールで変わる組み込みの表示形式（標準にした）"
+msgstr "Locale-dependent built-in number format (changed to General)"
+
+#: ucsdatafile:rssheetprotectionpasswordnewformat
+msgctxt "uCsDataFile.rsSheetProtectionPasswordNewFormat"
+msgid "シートの保護のパスワード（新しい形式。パスワードなしの保護にした）"
+msgstr "Sheet protection password (new format; protected without password)"
+
+#: ucsdatafile:rsdatavalidation
+msgctxt "uCsDataFile.rsDataValidation"
+msgid "入力規則"
+msgstr "Data validation"
+
+#: ucsdatafile:rstables
+msgctxt "uCsDataFile.rsTables"
+msgid "表（テーブル）"
+msgstr "Tables"
+
+#: ucsdatafile:rsfilters
+msgctxt "uCsDataFile.rsFilters"
+msgid "フィルター"
+msgstr "Filters"
+
+#: ucsdatafile:rssplitpanesnotfrozen
+msgctxt "uCsDataFile.rsSplitPanesNotFrozen"
+msgid "分割（固定でないウィンドウ枠）"
+msgstr "Split panes (not frozen)"
+
+#: ucsdatafile:rsrichtextformattingpartial
+msgctxt "uCsDataFile.rsRichTextFormattingPartial"
+msgid "リッチテキストの書式（文字の一部だけの書式）"
+msgstr "Rich text formatting (partial formatting inside a cell)"
+
+#: ucsdatafile:rspictureschartsandshapes
+msgctxt "uCsDataFile.rsPicturesChartsAndShapes"
+msgid "図・グラフ・図形"
+msgstr "Pictures, charts and shapes"
+
+#: ucsdatafile:rscomments
+msgctxt "uCsDataFile.rsComments"
+msgid "コメント"
+msgstr "Comments"
+
+#: ucsdatafile:rssharedformulasthatcouldnotbe
+msgctxt "uCsDataFile.rsSharedFormulasThatCouldNotBe"
+msgid "共有数式の展開失敗（親のセルだけ式。ほかは結果だけの値にした）"
+msgstr "Shared formulas that could not be expanded (only the parent cell keeps the formula; the others became values)"
+
+#: ucsdatafile:rshyperlinksunknowntarget
+msgctxt "uCsDataFile.rsHyperlinksUnknownTarget"
+msgid "ハイパーリンク（リンク先が分からない）"
+msgstr "Hyperlinks (unknown target)"
+
+#: ucsdatafile:rsconditionalformattingsometypes
+msgctxt "uCsDataFile.rsConditionalFormattingSomeTypes"
+msgid "条件付き書式（一部の種類）"
+msgstr "Conditional formatting (some types)"
+
+#: ucsdatafile:rsarrayformulaswithaninvalidrange
+msgctxt "uCsDataFile.rsArrayFormulasWithAnInvalidRange"
+msgid "配列数式の範囲が正しくない（アンカーだけ持つ）"
+msgstr "Array formulas with an invalid range (only the anchor is kept)"
+
+#: ucsdatafile:rsismissing2
+msgctxt "uCsDataFile.rsIsMissing2"
+msgid " がありません"
+msgstr " is missing"
+
+#: ucsdatafile:rsxlworkbookxmlismissingnot
+msgctxt "uCsDataFile.rsXlWorkbookXmlIsMissingNot"
+msgid "xl/workbook.xml がありません。xlsx ではありません"
+msgstr "xl/workbook.xml is missing. Not an xlsx file"
+
+#: ucsdatafile:rspivottables
+msgctxt "uCsDataFile.rsPivotTables"
+msgid "ピボットテーブル"
+msgstr "Pivot tables"
+
+#: ucsdatafile:rsmacros
+msgctxt "uCsDataFile.rsMacros"
+msgid "マクロ"
+msgstr "Macros"
+
+#: ucsdatafile:rscharts
+msgctxt "uCsDataFile.rsCharts"
+msgid "グラフ"
+msgstr "Charts"
+
+#: ucsdatafile:rscannotreadasodszip
+msgctxt "uCsDataFile.rsCannotReadAsOdsZip"
+msgid "ods（zip）として読めません："
+msgstr "Cannot read as ods (zip): "
+
+#: ucsdatafile:rscontentxmlismissingnotan
+msgctxt "uCsDataFile.rsContentXmlIsMissingNotAn"
+msgid "content.xml がありません。ods ではありません"
+msgstr "content.xml is missing. Not an ods file"
+
+#: ucsdatafile:rsnotaspreadsheetdocument
+msgctxt "uCsDataFile.rsNotASpreadsheetDocument"
+msgid "表計算の文書ではありません"
+msgstr "Not a spreadsheet document"
+
+#: ucsdatafile:rssheetprotectionpasswordshaetc
+msgctxt "uCsDataFile.rsSheetProtectionPasswordSHAEtc"
+msgid "シートの保護のパスワード（SHA など。パスワードなしの保護にした）"
+msgstr "Sheet protection password (SHA etc.; protected without password)"
+
+#: ucsdatafile:rsreferencestootherfiles
+msgctxt "uCsDataFile.rsReferencesToOtherFiles"
+msgid "ほかのファイルへの参照"
+msgstr "References to other files"
+
+#: ucsdatafile:rsbrokenxlsole2compoundfile
+msgctxt "uCsDataFile.rsBrokenXlsOLE2CompoundFile"
+msgid "xls（OLE2 の複合ファイル）の形が正しくありません"
+msgstr "Broken xls (OLE2 compound file)"
+
+#: ucsdatafile:rsnotanxlsfileole2compound
+msgctxt "uCsDataFile.rsNotAnXlsFileOLE2Compound"
+msgid "xls（OLE2 の複合ファイル）ではありません"
+msgstr "Not an xls file (OLE2 compound file)"
+
+#: ucsdatafile:rscellsoutsidethexlssizerows
+msgctxt "uCsDataFile.rsCellsOutsideTheXlsSizeRows"
+msgid "xls の大きさ（65536 行・256 列）の外のセル（書かなかった）"
+msgstr "Cells outside the xls size (65536 rows, 256 columns; not written)"
+
+#: ucsdatafile:rsformulasthatxlscannotholdonly
+msgctxt "uCsDataFile.rsFormulasThatXlsCannotHoldOnly"
+msgid "xls に書けない式（結果の値だけを書いた）"
+msgstr "Formulas that xls cannot hold (only the results were written)"
+
+#: ucsdatafile:rsconditionalformatsthatxlscannot
+msgctxt "uCsDataFile.rsConditionalFormatsThatXlsCannot"
+msgid "xls に書けない条件付き書式（上位・平均・重複・一意・カラースケール・データバー・アイコンセットなど）"
+msgstr "Conditional formats that xls cannot hold (top, average, duplicate, unique, color scale, data bar, icon set, ...)"
+
+#: ucsdatafile:rstextslongerthancharacterstruncated
+msgctxt "uCsDataFile.rsTextsLongerThanCharactersTruncated"
+msgid "32767 文字を超える文字（切り詰めた）"
+msgstr "Texts longer than 32767 characters (truncated)"
+
+#: ucsdatafile:rspicturesnotsupportedinxls
+msgctxt "uCsDataFile.rsPicturesNotSupportedInXls"
+msgid "画像（xls に書けない）"
+msgstr "Pictures (not supported in xls)"
+
+#: ucsdatafile:rsdefinednamesthatxlscannothold
+msgctxt "uCsDataFile.rsDefinedNamesThatXlsCannotHold"
+msgid "xls に書けない名前の定義（中身を書かなかった）"
+msgstr "Defined names that xls cannot hold (left empty)"
+
+#: ucsdatafile:rsthexlsstringtableendstoo
+msgctxt "uCsDataFile.rsTheXlsStringTableEndsToo"
+msgid "xls の文字の表が途中で終わっています"
+msgstr "The xls string table ends too early"
+
+#: ucsdatafile:rsxlsfilesolderthanexcelbiff5
+msgctxt "uCsDataFile.rsXlsFilesOlderThanExcelBIFF5"
+msgid "Excel 5.0/95 より前の形式（BIFF5 など）の xls は読めません（Excel 97〜2003 の形式で保存してください）"
+msgstr "xls files older than Excel 97 (BIFF5, Excel 5.0/95) are not supported"
+
+#: ucsdatafile:rsthexlsfilehasnoworkbook
+msgctxt "uCsDataFile.rsTheXlsFileHasNoWorkbook"
+msgid "xls のブック（Workbook のストリーム）がありません"
+msgstr "The xls file has no Workbook stream"
+
+#: ucsdatafile:rsthexlsworkbookhasnobof
+msgctxt "uCsDataFile.rsTheXlsWorkbookHasNoBOF"
+msgid "xls のブックの始まり（BOF）がありません"
+msgstr "The xls workbook has no BOF record"
+
+#: ucsdatafile:rsencryptedpasswordprotectedxlsfiles
+msgctxt "uCsDataFile.rsEncryptedPasswordProtectedXlsFiles"
+msgid "暗号化（パスワードで保護）された xls は読めません"
+msgstr "Encrypted (password-protected) xls files are not supported"
+
+#: ucsdatafile:rsthexlsfilehasnoworksheet
+msgctxt "uCsDataFile.rsTheXlsFileHasNoWorksheet"
+msgid "xls に、読めるワークシートがありません"
+msgstr "The xls file has no worksheet to read"
+
+#: ucsdatafile:rschartsheetsandmacrosheetsnot
+msgctxt "uCsDataFile.rsChartSheetsAndMacroSheetsNot"
+msgid "グラフのシート・マクロのシート（読まなかった）"
+msgstr "Chart sheets and macro sheets (not read)"
+
+#: ucsdatafile:rsformulasthatcouldnotberead
+msgctxt "uCsDataFile.rsFormulasThatCouldNotBeRead"
+msgid "読めない式（結果の値だけにした）"
+msgstr "Formulas that could not be read (only the results were kept)"
+
+#: ucsdatafile:rsdefinednamesthatcouldnotbe
+msgctxt "uCsDataFile.rsDefinedNamesThatCouldNotBe"
+msgid "読めない名前の定義（読まなかった）"
+msgstr "Defined names that could not be read (skipped)"
+
+#: ucsdatafile:rsconditionalformattingnotsupported
+msgctxt "uCsDataFile.rsConditionalFormattingNotSupported"
+msgid "条件付き書式（HTML に書けない）"
+msgstr "Conditional formatting (not supported in HTML)"
+
+#: ucsdatafile:rsfillpatternsdiagonalbordersand
+msgctxt "uCsDataFile.rsFillPatternsDiagonalBordersAnd"
+msgid "塗りつぶしの模様・斜めの罫線・縮小の書式（HTML に書けない）"
+msgstr "Fill patterns, diagonal borders and shrink-to-fit (not supported in HTML)"
+
+#: ucsdatafile:rssheetprotectionnotsupportedinhtml
+msgctxt "uCsDataFile.rsSheetProtectionNotSupportedInHTML"
+msgid "シートの保護（HTML に書けない）"
+msgstr "Sheet protection (not supported in HTML)"
+
+#: ucsdatafile:rspicturesoutsidethetableorinside
+msgctxt "uCsDataFile.rsPicturesOutsideTheTableOrInside"
+msgid "画像（表の外・結合の中のセル。HTML に書けない）"
+msgstr "Pictures (outside the table or inside a merged cell; not supported in HTML)"
+
+#: ucsdatafile:rscannotreadthefile
+msgctxt "uCsDataFile.rsCannotReadTheFile"
+msgid "ファイルを読めません："
+msgstr "Cannot read the file: "
+
+#: ucsdatafile:rsthemarkdownfilehasnotable
+msgctxt "uCsDataFile.rsTheMarkdownFileHasNoTable"
+msgid "Markdown に表（頭の行と区切りの行 |---|）がありません"
+msgstr "The Markdown file has no table (a header row and a |---| row)"
+
+#: ucsdatafile:rsthewikitexthasnotable
+msgctxt "uCsDataFile.rsTheWikiTextHasNoTable"
+msgid "Wiki の文書に表（{| から |} まで）がありません"
+msgstr "The Wiki text has no table ({| ... |})"
+
+#: ucsdatafile:rsthehtmlfilehasnotable
+msgctxt "uCsDataFile.rsTheHTMLFileHasNoTable"
+msgid "HTML に表（<table>）がありません"
+msgstr "The HTML file has no table (<table>)"
+
+#: ucsdatafile:rsformattingofpartofthetext
+msgctxt "uCsDataFile.rsFormattingOfPartOfTheText"
+msgid "文字の一部の書式（印を消した）"
+msgstr "Formatting of part of the text (marks removed)"
+
+#: ucsdatafile:rspicturesimgunreadable
+msgctxt "uCsDataFile.rsPicturesImgUnreadable"
+msgid "図・画像（<img>。読めないもの）"
+msgstr "Pictures (<img>; unreadable)"
+
+#: ucsdatafile:rscellsoutsidethesheet
+msgctxt "uCsDataFile.rsCellsOutsideTheSheet"
+msgid "シートに入らないセル"
+msgstr "Cells outside the sheet"
+
+#: ucsdatafile:rstablesinsideatablereadas
+msgctxt "uCsDataFile.rsTablesInsideATableReadAs"
+msgid "表の中の表（別のシートにした）"
+msgstr "Tables inside a table (read as separate sheets)"
+
+#: ucsdatafile:rsformulaswrittenasvalues
+msgctxt "uCsDataFile.rsFormulasWrittenAsValues"
+msgid "式（値で書いた）"
+msgstr "Formulas (written as values)"
+
+#: ucsdatafile:rsrichtextwrittenasplaintext
+msgctxt "uCsDataFile.rsRichTextWrittenAsPlainText"
+msgid "リッチテキスト（文字だけ書いた）"
+msgstr "Rich text (written as plain text)"
+
+#: ucsdatafile:rsfillpatternsdiagonalbordersand2
+msgctxt "uCsDataFile.rsFillPatternsDiagonalBordersAnd2"
+msgid "塗りつぶしの模様・斜めの罫線・縮小の書式（Wiki に書けない）"
+msgstr "Fill patterns, diagonal borders and shrink-to-fit (not supported in Wiki)"
+
+#: ucsdatafile:rsformattingmarkdownkeepsonlybold
+msgctxt "uCsDataFile.rsFormattingMarkdownKeepsOnlyBold"
+msgid "書式（Markdown に書けない。太字・斜体・取り消し線・列の配置のほか）"
+msgstr "Formatting (Markdown keeps only bold, italic, strikethrough and column alignment)"
+
+#: ucsdatafile:rslinksinsidetheworkbookwrittenas
+msgctxt "uCsDataFile.rsLinksInsideTheWorkbookWrittenAs"
+msgid "ブックの中へのリンク（文字だけ書いた）"
+msgstr "Links inside the workbook (written as plain text)"
+
+#: ucsheet:rsselectlockedcells
+msgctxt "uCsheet.rsSelectLockedCells"
+msgid "ロックされたセル範囲の選択"
+msgstr "Select locked cells"
+
+#: ucsheet:rsselectunlockedcells
+msgctxt "uCsheet.rsSelectUnlockedCells"
+msgid "ロックされていないセル範囲の選択"
+msgstr "Select unlocked cells"
+
+#: ucsheet:rsformatcells4
+msgctxt "uCsheet.rsFormatCells4"
+msgid "セルの書式設定"
+msgstr "Format cells"
+
+#: ucsheet:rsformatcolumns
+msgctxt "uCsheet.rsFormatColumns"
+msgid "列の書式設定"
+msgstr "Format columns"
+
+#: ucsheet:rsformatrows
+msgctxt "uCsheet.rsFormatRows"
+msgid "行の書式設定"
+msgstr "Format rows"
+
+#: ucsheet:rsinsertcolumns
+msgctxt "uCsheet.rsInsertColumns"
+msgid "列の挿入"
+msgstr "Insert columns"
+
+#: ucsheet:rsinsertrows
+msgctxt "uCsheet.rsInsertRows"
+msgid "行の挿入"
+msgstr "Insert rows"
+
+#: ucsheet:rsinserthyperlinks
+msgctxt "uCsheet.rsInsertHyperlinks"
+msgid "ハイパーリンクの挿入"
+msgstr "Insert hyperlinks"
+
+#: ucsheet:rsdeletecolumns
+msgctxt "uCsheet.rsDeleteColumns"
+msgid "列の削除"
+msgstr "Delete columns"
+
+#: ucsheet:rsdeleterows
+msgctxt "uCsheet.rsDeleteRows"
+msgid "行の削除"
+msgstr "Delete rows"
+
+#: ucsheet:rssort3
+msgctxt "uCsheet.rsSort3"
+msgid "並べ替え"
+msgstr "Sort"
+
+#: ucsheet:rsuseautofilter
+msgctxt "uCsheet.rsUseAutoFilter"
+msgid "オートフィルターの使用"
+msgstr "Use AutoFilter"
+
+#: ucsheet:rssortby
+msgctxt "uCsheet.rsSortBy"
+msgid "最優先されるキー(&1)"
+msgstr "Sort by (&1)"
+
+#: ucsheet:rsthenby
+msgctxt "uCsheet.rsThenBy"
+msgid "次に優先されるキー(&2)"
+msgstr "Then by (&2)"
+
+#: ucsheet:rsthenby2
+msgctxt "uCsheet.rsThenBy2"
+msgid "3 番目のキー(&3)"
+msgstr "Then by (&3)"
+
+#: ucsheet:rscellvaluegreaterthan
+msgctxt "uCsheet.rsCellValueGreaterThan"
+msgid "セルの値が次の値より大きい"
+msgstr "Cell value greater than"
+
+#: ucsheet:rscellvaluelessthan
+msgctxt "uCsheet.rsCellValueLessThan"
+msgid "セルの値が次の値より小さい"
+msgstr "Cell value less than"
+
+#: ucsheet:rscellvaluebetween
+msgctxt "uCsheet.rsCellValueBetween"
+msgid "セルの値が次の値の間"
+msgstr "Cell value between"
+
+#: ucsheet:rscellvalueequalto
+msgctxt "uCsheet.rsCellValueEqualTo"
+msgid "セルの値が次の値に等しい"
+msgstr "Cell value equal to"
+
+#: ucsheet:rstextthatcontains
+msgctxt "uCsheet.rsTextThatContains"
+msgid "次の文字を含む"
+msgstr "Text that contains"
+
+#: ucsheet:rsduplicatevalues
+msgctxt "uCsheet.rsDuplicateValues"
+msgid "重複する値"
+msgstr "Duplicate values"
+
+#: ucsheet:rsuniquevalues
+msgctxt "uCsheet.rsUniqueValues"
+msgid "一意の値"
+msgstr "Unique values"
+
+#: ucsheet:rstopnitems
+msgctxt "uCsheet.rsTopNItems"
+msgid "上位 N 項目"
+msgstr "Top N items"
+
+#: ucsheet:rsbottomnitems
+msgctxt "uCsheet.rsBottomNItems"
+msgid "下位 N 項目"
+msgstr "Bottom N items"
+
+#: ucsheet:rsaboveaverage
+msgctxt "uCsheet.rsAboveAverage"
+msgid "平均より上"
+msgstr "Above average"
+
+#: ucsheet:rsbelowaverage
+msgctxt "uCsheet.rsBelowAverage"
+msgid "平均より下"
+msgstr "Below average"
+
+#: ucsheet:rsblankcells
+msgctxt "uCsheet.rsBlankCells"
+msgid "空白のセル"
+msgstr "Blank cells"
+
+#: ucsheet:rserrorcells
+msgctxt "uCsheet.rsErrorCells"
+msgid "エラーのセル"
+msgstr "Error cells"
+
+#: ucsheet:rsuseaformulaega1
+msgctxt "uCsheet.rsUseAFormulaEGA1"
+msgid "数式を使って決める（例：=$A1>10）"
+msgstr "Use a formula (e.g. =$A1>10)"
+
+#: ucsheet:rscolorscalegreenyellowred
+msgctxt "uCsheet.rsColorScaleGreenYellowRed"
+msgid "カラースケール（緑・黄・赤）"
+msgstr "Color scale (green - yellow - red)"
+
+#: ucsheet:rscolorscalewhitegreen
+msgctxt "uCsheet.rsColorScaleWhiteGreen"
+msgid "カラースケール（白・緑）"
+msgstr "Color scale (white - green)"
+
+#: ucsheet:rsdatabarblue
+msgctxt "uCsheet.rsDataBarBlue"
+msgid "データバー（青）"
+msgstr "Data bar (blue)"
+
+#: ucsheet:rsdatabargreen
+msgctxt "uCsheet.rsDataBarGreen"
+msgid "データバー（緑）"
+msgstr "Data bar (green)"
+
+#: ucsheet:rsdatabarred
+msgctxt "uCsheet.rsDataBarRed"
+msgid "データバー（赤）"
+msgstr "Data bar (red)"
+
+#: ucsheet:rsiconsetarrows
+msgctxt "uCsheet.rsIconSetArrows"
+msgid "アイコンセット（3 つの矢印）"
+msgstr "Icon set (3 arrows)"
+
+#: ucsheet:rsiconsettrafficlights
+msgctxt "uCsheet.rsIconSetTrafficLights"
+msgid "アイコンセット（3 つの信号）"
+msgstr "Icon set (3 traffic lights)"
+
+#: ucsheet:rsiconsetsymbols
+msgctxt "uCsheet.rsIconSetSymbols"
+msgid "アイコンセット（3 つの記号）"
+msgstr "Icon set (3 symbols)"
+
+#: ucsheet:rsiconsetratings
+msgctxt "uCsheet.rsIconSetRatings"
+msgid "アイコンセット（5 段の評価）"
+msgstr "Icon set (5 ratings)"
+
+#: ucsheet:rslightredfillwithdarkred
+msgctxt "uCsheet.rsLightRedFillWithDarkRed"
+msgid "濃い赤の文字、明るい赤の背景"
+msgstr "Light red fill with dark red text"
+
+#: ucsheet:rsyellowfillwithdarkyellowtext
+msgctxt "uCsheet.rsYellowFillWithDarkYellowText"
+msgid "濃い黄色の文字、黄色の背景"
+msgstr "Yellow fill with dark yellow text"
+
+#: ucsheet:rsgreenfillwithdarkgreentext
+msgctxt "uCsheet.rsGreenFillWithDarkGreenText"
+msgid "濃い緑の文字、緑の背景"
+msgstr "Green fill with dark green text"
+
+#: ucsheet:rslightredfill
+msgctxt "uCsheet.rsLightRedFill"
+msgid "明るい赤の背景"
+msgstr "Light red fill"
+
+#: ucsheet:rsredtext
+msgctxt "uCsheet.rsRedText"
+msgid "赤の文字"
+msgstr "Red text"
+
+#: ucsheet:rsbold2
+msgctxt "uCsheet.rsBold2"
+msgid "太字"
+msgstr "Bold"
+
+#: ucsheet:rsgeneral2
+msgctxt "uCsheet.rsGeneral2"
+msgid "標準"
+msgstr "General"
+
+#: ucsheet:rsnumber3
+msgctxt "uCsheet.rsNumber3"
+msgid "数値"
+msgstr "Number"
+
+#: ucsheet:rscurrency2
+msgctxt "uCsheet.rsCurrency2"
+msgid "通貨"
+msgstr "Currency"
+
+#: ucsheet:rsaccounting
+msgctxt "uCsheet.rsAccounting"
+msgid "会計"
+msgstr "Accounting"
+
+#: ucsheet:rsdate3
+msgctxt "uCsheet.rsDate3"
+msgid "日付"
+msgstr "Date"
+
+#: ucsheet:rstime2
+msgctxt "uCsheet.rsTime2"
+msgid "時刻"
+msgstr "Time"
+
+#: ucsheet:rspercentage2
+msgctxt "uCsheet.rsPercentage2"
+msgid "パーセンテージ"
+msgstr "Percentage"
+
+#: ucsheet:rstext2
+msgctxt "uCsheet.rsText2"
+msgid "文字列"
+msgstr "Text"
+
+#: ucsheet:rscustom
+msgctxt "uCsheet.rsCustom"
+msgid "ユーザー定義"
+msgstr "Custom"
+
+#: ucsheet:rslight2
+msgctxt "uCsheet.rsLight2"
+msgid "淡い"
+msgstr "Light"
+
+#: ucsheet:rsmedium3
+msgctxt "uCsheet.rsMedium3"
+msgid "中間"
+msgstr "Medium"
+
+#: ucsheet:rsdark2
+msgctxt "uCsheet.rsDark2"
+msgid "濃い"
+msgstr "Dark"
+
+#: ucsheet:rsbottomborder
+msgctxt "uCsheet.rsBottomBorder"
+msgid "下罫線"
+msgstr "Bottom Border"
+
+#: ucsheet:rstopborder
+msgctxt "uCsheet.rsTopBorder"
+msgid "上罫線"
+msgstr "Top Border"
+
+#: ucsheet:rsleftborder
+msgctxt "uCsheet.rsLeftBorder"
+msgid "左罫線"
+msgstr "Left Border"
+
+#: ucsheet:rsrightborder
+msgctxt "uCsheet.rsRightBorder"
+msgid "右罫線"
+msgstr "Right Border"
+
+#: ucsheet:rsnoborder
+msgctxt "uCsheet.rsNoBorder"
+msgid "枠なし"
+msgstr "No Border"
+
+#: ucsheet:rsallborders
+msgctxt "uCsheet.rsAllBorders"
+msgid "格子"
+msgstr "All Borders"
+
+#: ucsheet:rsoutsideborders
+msgctxt "uCsheet.rsOutsideBorders"
+msgid "外枠"
+msgstr "Outside Borders"
+
+#: ucsheet:rsthickoutsideborders
+msgctxt "uCsheet.rsThickOutsideBorders"
+msgid "太い外枠"
+msgstr "Thick Outside Borders"
+
+#: ucsheet:rsbottomdoubleborder
+msgctxt "uCsheet.rsBottomDoubleBorder"
+msgid "下二重罫線"
+msgstr "Bottom Double Border"
+
+#: ucsheet:rsthickbottomborder
+msgctxt "uCsheet.rsThickBottomBorder"
+msgid "下太罫線"
+msgstr "Thick Bottom Border"
+
+#: ucsheet:rstopandbottomborder
+msgctxt "uCsheet.rsTopAndBottomBorder"
+msgid "上罫線＋下罫線"
+msgstr "Top and Bottom Border"
+
+#: ucsheet:rstopandthickbottomborder
+msgctxt "uCsheet.rsTopAndThickBottomBorder"
+msgid "上罫線＋下太罫線"
+msgstr "Top and Thick Bottom Border"
+
+#: ucsheet:rstopanddoublebottomborder
+msgctxt "uCsheet.rsTopAndDoubleBottomBorder"
+msgid "上罫線＋下二重罫線"
+msgstr "Top and Double Bottom Border"
+
+#: ucsheet:rsmoreborders
+msgctxt "uCsheet.rsMoreBorders"
+msgid "その他の罫線..."
+msgstr "More Borders..."
+
+#: ucsdatafile:rsmergedcellsnotsupportedin
+msgctxt "uCsDataFile.rsMergedCellsNotSupportedIn"
+msgid "結合（%s に書けない）"
+msgstr "Merged cells (not supported in %s)"
+
+#: ucsdatafile:rscommentsnotsupportedin
+msgctxt "uCsDataFile.rsCommentsNotSupportedIn"
+msgid "コメント（%s に書けない）"
+msgstr "Comments (not supported in %s)"
+
+#: ucsdatafile:rscondformatnotsupportedin
+msgctxt "uCsDataFile.rsCondFormatNotSupportedIn"
+msgid "条件付き書式（%s に書けない）"
+msgstr "Conditional formatting (not supported in %s)"
+
+#: ucsdatafile:rspicturesnotsupportedin
+msgctxt "uCsDataFile.rsPicturesNotSupportedIn"
+msgid "画像（%s に書けない）"
+msgstr "Pictures (not supported in %s)"
+
+#: ucsdatafile:rssheetprotectionnotsupportedin
+msgctxt "uCsDataFile.rsSheetProtectionNotSupportedIn"
+msgid "シートの保護（%s に書けない）"
+msgstr "Sheet protection (not supported in %s)"
+
+#: ucsheet:rsfindandreplace
+msgctxt "uCsheet.rsFindAndReplace"
+msgid "検索と置換"
+msgstr "Find and Replace"
+
+#: ucsheet:rsgroupobjs
+msgctxt "uCsheet.rsGroupObjs"
+msgid "グループ化(&G)"
+msgstr "Group(&G)"
+
+#: ucsheet:rsungroupobj
+msgctxt "uCsheet.rsUngroupObj"
+msgid "グループ化を解除(&U)"
+msgstr "Ungroup(&U)"
+

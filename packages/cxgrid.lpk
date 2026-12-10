@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CONFIG>
+  <Package Version="5">
+    <Name Value="cxgrid"/>
+    <Type Value="RunTime"/>
+    <Author Value="aotan083"/>
+    <CompilerOptions>
+      <Version Value="11"/>
+      <SearchPaths>
+        <OtherUnitFiles Value="../source/grid;../source/sheet"/>
+        <UnitOutputDirectory Value="lib/cxgrid/$(TargetCPU)-$(TargetOS)"/>
+      </SearchPaths>
+    </CompilerOptions>
+    <Description Value="CX private runtime package: TCedit, TCgrid, TCeditGrid, TCgDBLink, TCsheet and its parts, TCsDBLink (palette cx/grid; not published)"/>
+    <Version Major="2"/>
+    <Files>
+      <Item>
+        <Filename Value="../source/grid/uCedit.pas"/>
+        <UnitName Value="uCedit"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/grid/uCgrid.pas"/>
+        <UnitName Value="uCgrid"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/grid/uCeditGrid.pas"/>
+        <UnitName Value="uCeditGrid"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/grid/uCgDBLink.pas"/>
+        <UnitName Value="uCgDBLink"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/grid/uCgrid_cell.inc"/>
+        <Type Value="Include"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/grid/uCgrid_draw.inc"/>
+        <Type Value="Include"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/grid/uCgrid_find.inc"/>
+        <Type Value="Include"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/grid/uCgrid_view.inc"/>
+        <Type Value="Include"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheet/uCsheet.pas"/>
+        <UnitName Value="uCsheet"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheet/uCsDBLink.pas"/>
+        <UnitName Value="uCsDBLink"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheet/uCsheet_book.inc"/>
+        <Type Value="Include"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheet/uCsheet_draw.inc"/>
+        <Type Value="Include"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheet/uCsheet_file.inc"/>
+        <Type Value="Include"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheet/uCsheet_format.inc"/>
+        <Type Value="Include"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheet/uCsheet_formula.inc"/>
+        <Type Value="Include"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheet/uCsheet_funcdlg.inc"/>
+        <Type Value="Include"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheet/uCsheet_funchelp.inc"/>
+        <Type Value="Include"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheet/uCsheet_icons.inc"/>
+        <Type Value="Include"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheet/uCsheet_image.inc"/>
+        <Type Value="Include"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheet/uCsheet_obj.inc"/>
+        <Type Value="Include"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheet/uCsPaintLcl.pas"/>
+        <UnitName Value="uCsPaintLcl"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheet/uCsheet_ops.inc"/>
+        <Type Value="Include"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheet/uCsheet_parts.inc"/>
+        <Type Value="Include"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheet/uCsheet_table.inc"/>
+        <Type Value="Include"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheet/uCsheet_undo.inc"/>
+        <Type Value="Include"/>
+      </Item>
+      <Item>
+        <Filename Value="../source/sheet/uCsheet_xlsx.inc"/>
+        <Type Value="Include"/>
+      </Item>
+    </Files>
+    <RequiredPkgs>
+      <Item>
+        <PackageName Value="cxsheetcore"/>
+      </Item>
+      <Item>
+        <PackageName Value="cx"/>
+      </Item>
+      <Item>
+        <PackageName Value="DateTimeCtrls"/>
+      </Item>
+      <Item>
+        <PackageName Value="LCL"/>
+      </Item>
+    </RequiredPkgs>
+    <UsageOptions>
+      <UnitPath Value="$(PkgOutDir)"/>
+    </UsageOptions>
+    <PublishOptions>
+      <Version Value="2"/>
+      <UseFileFilters Value="True"/>
+    </PublishOptions>
+  </Package>
+</CONFIG>

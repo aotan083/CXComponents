@@ -1,0 +1,197 @@
+object Form1: TForm1
+  Left = 300
+  Height = 520
+  Top = 200
+  Width = 980
+  Caption = 'TCeditGrid デモ：住所録'
+  ClientHeight = 520
+  ClientWidth = 980
+  Position = poScreenCenter
+  OnCreate = FormCreate
+  LCLVersion = '5.0.1.0'
+  object PanelTop: TPanel
+    Left = 0
+    Height = 48
+    Top = 0
+    Width = 980
+    Align = alTop
+    BevelOuter = bvNone
+    ClientHeight = 48
+    ClientWidth = 980
+    TabOrder = 0
+    object BtnLoad: TButton
+      Left = 8
+      Height = 32
+      Top = 8
+      Width = 80
+      Caption = '読込'
+      OnClick = BtnLoadClick
+      TabOrder = 0
+    end
+    object BtnAdd: TButton
+      Left = 96
+      Height = 32
+      Top = 8
+      Width = 88
+      Caption = '新規登録'
+      OnClick = BtnAddClick
+      TabOrder = 1
+    end
+    object BtnEdit: TButton
+      Left = 192
+      Height = 32
+      Top = 8
+      Width = 80
+      Caption = '修正'
+      OnClick = BtnEditClick
+      TabOrder = 2
+    end
+    object BtnDelete: TButton
+      Left = 280
+      Height = 32
+      Top = 8
+      Width = 80
+      Caption = '削除'
+      OnClick = BtnDeleteClick
+      TabOrder = 3
+    end
+    object BtnSave: TButton
+      Left = 368
+      Height = 32
+      Top = 8
+      Width = 80
+      Caption = '保管'
+      OnClick = BtnSaveClick
+      TabOrder = 4
+    end
+    object LabelSearch: TLabel
+      Left = 480
+      Height = 20
+      Top = 14
+      Width = 36
+      Caption = '検索：'
+      ParentColor = False
+    end
+    object EdSearch: TEdit
+      Left = 520
+      Height = 28
+      Top = 10
+      Width = 180
+      OnKeyDown = EdSearchKeyDown
+      TabOrder = 5
+    end
+    object ChkRegex: TCheckBox
+      Left = 708
+      Height = 24
+      Top = 12
+      Width = 90
+      Caption = '正規表現'
+      TabOrder = 7
+    end
+    object BtnFind: TButton
+      Left = 806
+      Height = 32
+      Top = 8
+      Width = 90
+      Caption = '次を検索'
+      OnClick = BtnFindClick
+      TabOrder = 6
+    end
+    object LabelInfo: TLabel
+      Left = 908
+      Height = 20
+      Top = 14
+      Width = 60
+      Caption = '0 件'
+      ParentColor = False
+    end
+  end
+  object Grid: TCeditGrid
+    Left = 0
+    Height = 472
+    Top = 48
+    Width = 980
+    Align = alClient
+    ColCount = 9
+    Columns = <
+      item
+        Title.Caption = '項番'
+        Width = 50
+        ReadOnly = True
+        DataType = dtInteger
+      end
+      item
+        Title.Caption = '郵便番号'
+        Width = 90
+        MaxLength = 8
+      end
+      item
+        Title.Caption = '住所'
+        Width = 280
+      end
+      item
+        Title.Caption = '氏名'
+        Width = 110
+        Required = True
+      end
+      item
+        Title.Caption = '年齢'
+        Width = 50
+        DataType = dtInteger
+      end
+      item
+        Title.Caption = '性別'
+        Width = 70
+        InputKind = ikComboBox
+        Items.Strings = (
+          '男'
+          '女'
+          'その他'
+        )
+        ListOnly = True
+      end
+      item
+        Title.Caption = '職業'
+        Width = 100
+        InputKind = ikComboBox
+        Items.Strings = (
+          '会社員'
+          '公務員'
+          '自営業'
+          '学生'
+          '主婦・主夫'
+          'その他'
+        )
+      end
+      item
+        Title.Caption = '勤務地'
+        Width = 170
+      end>
+    FixedCols = 1
+    FixedRows = 2
+    Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goColSizing, goSmoothScroll]
+    TabOrder = 1
+    OnBeforeDelete = GridBeforeDelete
+    OnCommitted = GridCommitted
+    OnCancelEdit = GridCancelEdit
+    OnValidateRow = GridValidateRow
+    ShowFilterRow = True
+    AllowColMove = True
+    AllowAutoFit = True
+    ColumnMenu = True
+    CellMenu = True
+  end
+  object OpenDialog1: TOpenDialog
+    Title = '住所録の CSV を開く'
+    Filter = 'CSV|*.csv|すべて|*.*'
+    Left = 120
+    Top = 120
+  end
+  object SaveDialog1: TSaveDialog
+    Title = '住所録を保管'
+    Filter = 'CSV|*.csv'
+    DefaultExt = '.csv'
+    Left = 200
+    Top = 120
+  end
+end
